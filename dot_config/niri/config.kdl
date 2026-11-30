@@ -1,4 +1,8 @@
 // nlzOS portable Niri configuration. Device-specific output settings stay local.
+environment {
+    XDG_MENU_PREFIX "plasma-"
+}
+
 input {
     keyboard {
         xkb {
