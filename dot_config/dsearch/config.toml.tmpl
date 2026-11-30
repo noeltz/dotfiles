@@ -1,0 +1,11 @@
+# The search service must only be enabled after the installed dsearch version
+# has been checked to interpret an empty extension list as filename-only indexing.
+http_enabled = false
+index_all_files = true
+text_extensions = []
+
+[[index_paths]]
+path = {{ .chezmoi.homeDir | quote }}
+max_depth = 0
+exclude_hidden = true
+extract_exif = false

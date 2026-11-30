@@ -1,0 +1,9 @@
+# Interactive shell settings shared by nlzOS devices.
+[[ -o interactive ]] || return
+
+autoload -Uz compinit
+compinit
+
+if (( $+commands[starship] )); then
+    eval "$(starship init zsh)"
+fi

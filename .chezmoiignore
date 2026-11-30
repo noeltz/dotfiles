@@ -1,0 +1,6 @@
+README.md
+{{- if ne .chezmoi.os "linux" }}
+.config/environment.d/60-nlzos.conf
+.config/dsearch/config.toml
+.config/niri/config.kdl
+{{- end }}
