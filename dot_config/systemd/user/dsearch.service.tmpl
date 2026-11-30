@@ -1,0 +1,15 @@
+[Unit]
+Description=Dux Search filesystem index for the Niri desktop session
+Documentation=https://duxlabs.dev/docs/dsearch/installation
+PartOf=niri.service
+After=niri.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/dsearch serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dsearch
