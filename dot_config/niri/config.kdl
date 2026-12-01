@@ -1,4 +1,8 @@
 // nlzOS defaults. Systemd starts DMS and Dux Search.
+hotkey-overlay {
+    skip-at-startup
+}
+
 include "nlzos/input.kdl"
 include "nlzos/layout.kdl"
 include "nlzos/windowrules.kdl"
