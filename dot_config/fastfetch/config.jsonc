@@ -1,0 +1,20 @@
+{
+  // ANSI foreground slots: Kitty resolves them through the current DMS palette.
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/nlzos.txt",
+    "padding": { "right": 3 },
+    "color": { "1": "36", "2": "96", "3": "35" }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "94" }
+  },
+  "modules": [
+    { "type": "os", "key": "OS  ", "format": "{name}" },
+    { "type": "wm", "key": "Desk", "format": "{pretty-name} / {protocol-name}" },
+    { "type": "terminal", "key": "Term", "format": "{pretty-name}" },
+    { "type": "memory", "key": "RAM ", "format": "{used} / {total}" },
+    { "type": "uptime", "key": "Up  " }
+  ]
+}
