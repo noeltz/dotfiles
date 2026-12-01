@@ -1,9 +1,33 @@
-# nlzOS dotfiles
+# Dotfiles
 
-This repository is the chezmoi source for portable user settings shared by
-nlzOS devices. It is under development and is not yet a complete desktop
-configuration. Machine-specific state, generated themes, search indexes and
-secrets are kept outside this repository.
+Reusable, chezmoi-managed user settings. You can use them on nlzOS or another
+distribution without running the nlzOS installer. Install the tools you want
+through your own distribution. These dotfiles do not install system packages
+or enable services on their own.
+
+## Connect to chezmoi
+
+If you don't already have a source checkout, run:
+
+```bash
+chezmoi init https://github.com/noeltz/dotfiles.git
+```
+
+This connects the source without applying it. Review `chezmoi diff`, back up
+any local edits, and start with individual files, for example
+`chezmoi apply ~/.config/starship.toml`. If you already manage dotfiles from
+another repo, keep that source intact and review this repo separately.
+
+The [nlzOS post-setup installer](https://github.com/noeltz/nlzOS) already
+connects this source and applies selected defaults from `main` on a fresh
+setup. No separate `chezmoi init` is needed there.
+
+Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
+and DMS. On Linux, only apply the Niri and Dux Search files if you use those
+tools. The desktop-wide environment file is opt-in: apply it with
+`NLZOS_DESKTOP=1` only if you want the nlzOS Wayland, QtEngine and Plasma menu
+settings. Generated themes, machine-specific state and secrets stay outside
+the repo.
 
 The installer must verify the installed Dux Search version's handling of an
 empty `text_extensions` list before enabling the search service. The template
@@ -28,7 +52,8 @@ out of `nlzos/` so they survive an explicit dotfiles reapply.
 ## Optional personal tools
 
 Proton Pass CLI is not part of the nlzOS Base install. To install it, apply
-these dotfiles with chezmoi, then run `install-proton-pass-cli`. The wrapper
+the wrapper with `NLZOS_PERSONAL_TOOLS=1 chezmoi apply ~/.local/bin/install-proton-pass-cli`,
+then run `~/.local/bin/install-proton-pass-cli`. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
 

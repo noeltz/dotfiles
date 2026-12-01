@@ -1,8 +1,11 @@
 README.md
 {{- if ne .chezmoi.os "linux" }}
-.config/environment.d/60-nlzos.conf
 .config/dsearch/config.toml
-.config/niri/config.kdl
+.config/niri/**
+.config/systemd/user/dsearch.service
+{{- end }}
+{{- if or (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1") }}
+.config/environment.d/60-nlzos.conf
 {{- end }}
 {{- if ne (env "NLZOS_PERSONAL_TOOLS") "1" }}
 .local/bin/install-proton-pass-cli
