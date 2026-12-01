@@ -9,6 +9,22 @@ The installer must verify the installed Dux Search version's handling of an
 empty `text_extensions` list before enabling the search service. The template
 does not enable a service by itself.
 
+## Niri customization
+
+Under `~/.config/niri/`, `config.kdl` loads the managed `nlzos/` defaults,
+then the DMS-generated colors, layout and Alt-Tab fragments, then your
+optional `custom/` fragments. Put personal shortcuts in `custom/binds.kdl`
+and machine-specific displays in `custom/outputs.kdl`. For example:
+
+```kdl
+binds {
+    Mod+B { spawn "firefox"; }
+}
+```
+
+The installer does not manage `custom/` or `dms/`. Keep personal edits
+out of `nlzos/` so they survive an explicit dotfiles reapply.
+
 ## Optional personal tools
 
 Proton Pass CLI is not part of the nlzOS Base install. To install it, apply
