@@ -31,3 +31,17 @@ Proton Pass CLI is not part of the nlzOS Base install. To install it, apply
 these dotfiles with chezmoi, then run `install-proton-pass-cli`. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
+
+## Zsh, Starship and Sheldon
+
+Kitty launches interactive Zsh without changing the account login shell.
+The prompt lives in `~/.config/starship.toml`; personal aliases or keybindings
+can go in unmanaged `~/.config/zsh/local.zsh`. Ctrl+R searches history,
+Ctrl+T picks files, and `z` jumps to familiar directories. Approve a project's
+`.envrc` yourself with `direnv allow` only after reviewing it.
+
+After applying the dotfiles, run `~/.local/bin/nlzos-zsh-setup` once to fetch
+both pinned plugins and generate the local bundle, then open a fresh terminal.
+Run it again after changing the plugin list or clearing the cache. Interactive
+startup never invokes Sheldon; before setup, the prompt and builtin editing
+still work without autosuggestions or highlighting.

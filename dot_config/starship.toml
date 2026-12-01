@@ -1,0 +1,32 @@
+# A compact, two-line prompt with no Nerd Font requirement.
+add_newline = false
+command_timeout = 500
+format = "$directory$git_branch$git_status$cmd_duration$status$line_break$character"
+
+[directory]
+style = "bold #89dceb"
+format = "[$path]($style)[$read_only]($read_only_style) "
+truncation_length = 4
+read_only = " (ro)"
+
+[git_branch]
+style = "bold #cba6f7"
+symbol = "git:"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold #f9e2af"
+format = '([$all_status$ahead_behind]($style) )'
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration](#a6adc8) "
+
+[status]
+disabled = false
+symbol = "exit:"
+format = "[$symbol$status](bold #f38ba8) "
+
+[character]
+success_symbol = "[❯](bold #a6e3a1)"
+error_symbol = "[❯](bold #f38ba8)"
