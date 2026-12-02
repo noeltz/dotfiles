@@ -24,9 +24,16 @@ platform-appropriate files.
 
 The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses only the
 **bootstrap** profile from the latest default branch. It applies the selected
-CLI and desktop defaults once, overwrites those files if needed, and leaves
+standard CLI and desktop defaults, overwrites those files if needed, and leaves
 chezmoi disconnected. It skips users who already have a source directory.
-Use the normal connection steps above when you want the personal profile.
+Use the normal connection steps above when you want personal extras such as
+the Proton Pass helper. Applying that profile does not sign you in to anything.
+
+On Linux, both profiles install the latest patched Nerdwand Mono TTFs into
+`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono` before applying
+Alacritty's font setting. The first install needs `curl`, `unzip`, and
+Fontconfig; subsequent applies reuse the installed font. To refresh it from
+upstream, remove that font directory and apply again.
 
 Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
 and DMS. On Linux, only apply the Niri and Dux Search files if you use those

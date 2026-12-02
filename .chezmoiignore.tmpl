@@ -2,8 +2,17 @@ README.md
 {{- if eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
 **
 !.config
+{{- if eq .chezmoi.os "linux" }}
+!install-nerdwand-mono.sh
+{{- end }}
 {{- if eq (env "NLZOS_CLI") "1" }}
 !.zshrc
+!.config/fastfetch
+!.config/fastfetch/config.jsonc
+!.config/fastfetch/nlzos.txt
+!.local
+!.local/bin
+!.local/bin/nlzos-zsh-setup
 !.config/zsh
 !.config/zsh/editing.zsh
 !.config/zsh/integrations.zsh
@@ -12,6 +21,10 @@ README.md
 !.config/sheldon/plugins.toml
 {{- end }}
 {{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
+!.config/alacritty
+!.config/alacritty/alacritty.toml
+!.config/kitty
+!.config/kitty/kitty.conf
 !.config/environment.d
 !.config/environment.d/60-nlzos.conf
 !.config/niri
@@ -27,6 +40,8 @@ README.md
 {{- end }}
 {{- else }}
 {{- if ne .chezmoi.os "linux" }}
+install-nerdwand-mono.sh
+.config/alacritty/alacritty.toml
 .config/dsearch/config.toml
 .config/niri/**
 .config/systemd/user/dsearch.service
