@@ -21,6 +21,10 @@ README.md
 !.config/sheldon/plugins.toml
 {{- end }}
 {{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
+!set-desktop-fonts.sh
+!.config/dms
+!.config/dms/config.d
+!.config/dms/config.d/00-nlzos-fonts.json
 !.config/alacritty
 !.config/alacritty/alacritty.toml
 !.config/kitty
@@ -39,7 +43,9 @@ README.md
 !.config/niri/nlzos/binds/window-management.kdl
 {{- end }}
 {{- else }}
+set-desktop-fonts.sh
 {{- if ne .chezmoi.os "linux" }}
+.config/dms/config.d/00-nlzos-fonts.json
 install-nerdwand-mono.sh
 .config/alacritty/alacritty.toml
 .config/dsearch/config.toml

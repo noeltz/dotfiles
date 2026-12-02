@@ -35,6 +35,11 @@ Alacritty's font setting. The first install needs `curl`, `unzip`, and
 Fontconfig; subsequent applies reuse the installed font. To refresh it from
 upstream, remove that font directory and apply again.
 
+Desktop bootstrap also sets the user's GSettings, GTK 3/4, and QtEngine font
+families without replacing existing themes or font sizes. DMS reads the three
+font roles from `~/.config/dms/config.d/00-nlzos-fonts.json`; a later drop-in can
+override them. Restart DMS and reopen applications to see the changes.
+
 Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
 and DMS. On Linux, only apply the Niri and Dux Search files if you use those
 tools. Review the desktop-wide environment file before applying it on other
