@@ -1,4 +1,4 @@
-// nlzOS defaults. Systemd starts DMS and Dux Search.
+// nlzOS defaults. The packaged Niri session starts DMS via systemd.
 hotkey-overlay {
     skip-at-startup
 }

@@ -1,6 +1,0 @@
-binds {
-    Mod+Return hotkey-overlay-title="Kitty terminal" { spawn "kitty"; }
-    Mod+E hotkey-overlay-title="Dolphin file manager" { spawn "dolphin"; }
-    Mod+B hotkey-overlay-title="Brave Origin browser" { spawn "brave-origin"; }
-    Mod+Shift+E hotkey-overlay-title="Kate text editor" { spawn "kate"; }
-}

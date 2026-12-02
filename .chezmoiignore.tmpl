@@ -1,0 +1,35 @@
+README.md
+{{- if eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
+**
+!.config
+{{- if eq (env "NLZOS_CLI") "1" }}
+!.zshrc
+!.config/zsh
+!.config/zsh/editing.zsh
+!.config/zsh/integrations.zsh
+!.config/starship.toml
+!.config/sheldon
+!.config/sheldon/plugins.toml
+{{- end }}
+{{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
+!.config/environment.d
+!.config/environment.d/60-nlzos.conf
+!.config/niri
+!.config/niri/config.kdl
+!.config/niri/nlzos
+!.config/niri/nlzos/input.kdl
+!.config/niri/nlzos/layout.kdl
+!.config/niri/nlzos/windowrules.kdl
+!.config/niri/nlzos/binds
+!.config/niri/nlzos/binds/apps.kdl
+!.config/niri/nlzos/binds/dms.kdl
+!.config/niri/nlzos/binds/window-management.kdl
+{{- end }}
+{{- else }}
+{{- if ne .chezmoi.os "linux" }}
+.config/dsearch/config.toml
+.config/niri/**
+.config/systemd/user/dsearch.service
+.config/environment.d/60-nlzos.conf
+{{- end }}
+{{- end }}

@@ -18,16 +18,21 @@ any local edits, and start with individual files, for example
 `chezmoi apply ~/.config/starship.toml`. If you already manage dotfiles from
 another repo, keep that source intact and review this repo separately.
 
-The [nlzOS post-setup installer](https://github.com/noeltz/nlzOS) already
-connects this source and applies selected defaults from `main` on a fresh
-setup. No separate `chezmoi init` is needed there.
+Normal chezmoi use defaults to the **personal** profile: the shared defaults
+plus personal configurations and scripts. Run `chezmoi apply` to apply all
+platform-appropriate files.
+
+The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses only the
+**bootstrap** profile from the latest default branch. It applies the selected
+CLI and desktop defaults once, overwrites those files if needed, and leaves
+chezmoi disconnected. It skips users who already have a source directory.
+Use the normal connection steps above when you want the personal profile.
 
 Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
 and DMS. On Linux, only apply the Niri and Dux Search files if you use those
-tools. The desktop-wide environment file is opt-in: apply it with
-`NLZOS_DESKTOP=1` only if you want the nlzOS Wayland, QtEngine and Plasma menu
-settings. Generated themes, machine-specific state and secrets stay outside
-the repo.
+tools. Review the desktop-wide environment file before applying it on other
+Linux desktops. Generated themes, machine-specific state and secrets stay
+outside the repo.
 
 The installer must verify the installed Dux Search version's handling of an
 empty `text_extensions` list before enabling the search service. The template
@@ -51,9 +56,9 @@ out of `nlzos/` so they survive an explicit dotfiles reapply.
 
 ## Optional personal tools
 
-Proton Pass CLI is not part of the nlzOS Base install. To install it, apply
-the wrapper with `NLZOS_PERSONAL_TOOLS=1 chezmoi apply ~/.local/bin/install-proton-pass-cli`,
-then run `~/.local/bin/install-proton-pass-cli`. The wrapper
+Proton Pass CLI is not part of the nlzOS bootstrap. The personal profile
+installs the executable wrapper, but does not run it. To install the CLI,
+run `~/.local/bin/install-proton-pass-cli` yourself. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
 
