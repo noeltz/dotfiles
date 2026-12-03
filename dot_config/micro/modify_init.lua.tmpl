@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import re
+import sys
+
+watcher = {{ includeTemplate "micro-theme-watch.lua" . | toJson }}.rstrip("\r\n").encode() + b"\n"
+original = sys.stdin.buffer.read()
+block = rb"(?ms)^-- BEGIN nlzOS Micro theme watcher\r?\n.*?^-- END nlzOS Micro theme watcher(?:\r?\n|\Z)"
+updated, count = re.subn(block, lambda _: watcher, original)
+if not count:
+    updated = original + (b"\n" if original and not original.endswith(b"\n") else b"") + watcher
+sys.stdout.buffer.write(updated)

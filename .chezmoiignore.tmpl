@@ -3,8 +3,8 @@ README.md
 **
 !.config
 !configure-micro.py
-!.config/nlzos
-!.config/nlzos/micro-theme-watch.lua
+!.config/micro
+!.config/micro/init.lua
 {{- if eq .chezmoi.os "linux" }}
 !install-nerdwand-mono.sh
 {{- end }}
@@ -25,8 +25,8 @@ README.md
 {{- end }}
 {{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
 !set-desktop-fonts.sh
-!register-cli-themes.py
 !.config/matugen
+!.config/matugen/config.toml
 !.config/matugen/templates
 !.config/matugen/templates/nlzos-starship.toml
 !.config/matugen/templates/nlzos-dms.micro
@@ -54,7 +54,7 @@ README.md
 set-desktop-fonts.sh
 {{- if ne .chezmoi.os "linux" }}
 .config/dms/config.d/00-nlzos-fonts.json
-register-cli-themes.py
+.config/matugen/config.toml
 .config/matugen/templates/nlzos-starship.toml
 .config/matugen/templates/nlzos-dms.micro
 install-nerdwand-mono.sh

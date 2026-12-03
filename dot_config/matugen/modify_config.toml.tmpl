@@ -5,12 +5,13 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import tomllib
 
-config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+config = Path({{ .chezmoi.destDir | toJson }}) / ".config"
 matugen = config / "matugen"
 path = matugen / "config.toml"
-text = path.read_text() if path.exists() else "[config]\n"
+text = sys.stdin.read() or "[config]\n"
 templates = tomllib.loads(text).get("templates", {})
 outputs = {
     "nlzos_starship": ("nlzos-starship.toml", config / "nlzos/starship.toml"),
@@ -22,7 +23,6 @@ outputs = {
 }
 updated = text
 for name, (source, output) in outputs.items():
-    output.parent.mkdir(parents=True, exist_ok=True)
     if name not in templates:
         updated += (
             f"\n[templates.{name}]\n"
@@ -51,6 +51,5 @@ for name, (source, output) in outputs.items():
                         continue
             raise SystemExit(f"Could not safely migrate {name} in {path}")
 
-if not path.exists() or updated != text:
-    tomllib.loads(updated)
-    path.write_text(updated)
+tomllib.loads(updated)
+sys.stdout.write(updated)
