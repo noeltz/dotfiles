@@ -2,6 +2,7 @@ README.md
 {{- if eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
 **
 !.config
+!configure-micro.py
 {{- if eq .chezmoi.os "linux" }}
 !install-nerdwand-mono.sh
 {{- end }}

@@ -17,16 +17,6 @@ else
 fi
 
 export EDITOR=${EDITOR:-micro}
-if (( $+commands[micro] )); then
-    micro() {
-        local dir=${MICRO_CONFIG_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/micro}
-        if [[ -s $dir/colorschemes/nlzos-dms.micro ]]; then
-            command micro -colorscheme nlzos-dms "$@"
-        else
-            command micro "$@"
-        fi
-    }
-fi
 
 if (( $+commands[eza] )); then
     alias ll='eza -lah --group-directories-first'
