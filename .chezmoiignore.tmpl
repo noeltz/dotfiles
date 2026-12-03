@@ -22,6 +22,11 @@ README.md
 {{- end }}
 {{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
 !set-desktop-fonts.sh
+!register-cli-themes.py
+!.config/matugen
+!.config/matugen/templates
+!.config/matugen/templates/nlzos-starship.toml
+!.config/matugen/templates/nlzos-dms.micro
 !.config/dms
 !.config/dms/config.d
 !.config/dms/config.d/00-nlzos-fonts.json
@@ -46,6 +51,9 @@ README.md
 set-desktop-fonts.sh
 {{- if ne .chezmoi.os "linux" }}
 .config/dms/config.d/00-nlzos-fonts.json
+register-cli-themes.py
+.config/matugen/templates/nlzos-starship.toml
+.config/matugen/templates/nlzos-dms.micro
 install-nerdwand-mono.sh
 .config/alacritty/alacritty.toml
 .config/dsearch/config.toml

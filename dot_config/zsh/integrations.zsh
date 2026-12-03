@@ -6,9 +6,26 @@ fi
 (( ! $+commands[zoxide] )) || eval "$(zoxide init zsh)"
 (( ! $+commands[direnv] )) || eval "$(direnv hook zsh)"
 if (( $+commands[starship] )); then
+    _nlz_theme=${XDG_CONFIG_HOME:-$HOME/.config}/nlzos/starship.toml
+    if [[ -z ${STARSHIP_CONFIG:-} && -s $_nlz_theme ]]; then
+        export STARSHIP_CONFIG=$_nlz_theme
+    fi
+    unset _nlz_theme
     eval "$(starship init zsh)"
 else
     PROMPT='%~ %# '
+fi
+
+export EDITOR=${EDITOR:-micro}
+if (( $+commands[micro] )); then
+    micro() {
+        local dir=${MICRO_CONFIG_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/micro}
+        if [[ -s $dir/colorschemes/nlzos-dms.micro ]]; then
+            command micro -colorscheme nlzos-dms "$@"
+        else
+            command micro "$@"
+        fi
+    }
 fi
 
 if (( $+commands[eza] )); then
