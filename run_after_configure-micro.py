@@ -25,7 +25,7 @@ if data.get("colorscheme") != "matugen":
     data["colorscheme"] = "matugen"
     settings.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
-watcher = (Path.home() / ".config/nlzos/micro-theme-watch.lua").read_bytes()
+watcher = (Path.home() / ".config/nlzos/micro-theme-watch.lua").read_bytes().rstrip(b"\r\n") + b"\n"
 init = micro / "init.lua"
 original = init.read_bytes() if init.exists() else b""
 block = rb"(?ms)^-- BEGIN nlzOS Micro theme watcher\r?\n.*?^-- END nlzOS Micro theme watcher(?:\r?\n|\Z)"
