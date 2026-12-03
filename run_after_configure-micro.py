@@ -4,11 +4,12 @@
 import json
 import os
 from pathlib import Path
+import re
 
 config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 micro = Path(os.environ.get("MICRO_CONFIG_HOME") or config / "micro")
 settings = micro / "settings.json"
-scheme = micro / "colorschemes/nlzos-dms.micro"
+scheme = micro / "colorschemes/matugen.micro"
 data = json.loads(settings.read_text()) if settings.exists() else {}
 if not isinstance(data, dict):
     raise SystemExit(f"Expected a JSON object in {settings}; leaving it unchanged")
@@ -20,6 +21,16 @@ try:
 except FileExistsError:
     pass
 
-if data.get("colorscheme") != "nlzos-dms":
-    data["colorscheme"] = "nlzos-dms"
+if data.get("colorscheme") != "matugen":
+    data["colorscheme"] = "matugen"
     settings.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+watcher = (Path.home() / ".config/nlzos/micro-theme-watch.lua").read_bytes()
+init = micro / "init.lua"
+original = init.read_bytes() if init.exists() else b""
+block = rb"(?ms)^-- BEGIN nlzOS Micro theme watcher\r?\n.*?^-- END nlzOS Micro theme watcher(?:\r?\n|\Z)"
+updated, count = re.subn(block, lambda _: watcher, original)
+if not count:
+    updated = original + (b"\n" if original and not original.endswith(b"\n") else b"") + watcher
+if updated != original:
+    init.write_bytes(updated)
