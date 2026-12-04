@@ -1,4 +1,8 @@
 README.md
+ARCHITECTURE.md
+CODE_STYLE.md
+thoughts
+thoughts/**
 {{- $bootstrap := eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
 {{- if or $bootstrap (not (index . "nlzosPersonal")) }}
 .local/bin/nlzos-personal
@@ -26,7 +30,9 @@ README.md
 {{- end }}
 {{- if or (not $bootstrap) (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1") }}
 set-desktop-fonts.sh
+.chezmoiscripts/set-desktop-fonts.sh
 {{- end }}
 {{- if ne .chezmoi.os "linux" }}
 install-nerdwand-mono.sh
+.chezmoiscripts/install-nerdwand-mono.sh
 {{- end }}
