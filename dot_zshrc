@@ -2,12 +2,17 @@
 [[ -o interactive ]] || return
 
 _nlz_zsh=${XDG_CONFIG_HOME:-$HOME/.config}/zsh
-for _nlz_fragment in editing integrations local; do
+_nlz_cache=${XDG_CACHE_HOME:-$HOME/.cache}/nlzos-zsh
+[[ ! -r $_nlz_cache/completions.zsh ]] || source "$_nlz_cache/completions.zsh"
+
+for _nlz_fragment in editing integrations pickers starship local; do
     [[ ! -r $_nlz_zsh/$_nlz_fragment.zsh ]] || source "$_nlz_zsh/$_nlz_fragment.zsh"
 done
-unset _nlz_zsh _nlz_fragment
 
-# Source the prebuilt bundle last so highlighting can wrap existing widgets.
-_nlz_bundle=${XDG_CACHE_HOME:-$HOME/.cache}/nlzos-zsh/plugins.zsh
-[[ ! -r $_nlz_bundle ]] || source "$_nlz_bundle"
-unset _nlz_bundle
+# The bundle installs fzf-tab before autosuggestions and syntax highlighting.
+[[ ! -r $_nlz_cache/plugins.zsh ]] || source "$_nlz_cache/plugins.zsh"
+if (( $+functions[enable-fzf-tab] )); then
+    # Let fzf-tab capture the common prefix before Zsh opens a menu.
+    zstyle ':completion:*' menu no
+fi
+unset _nlz_zsh _nlz_cache _nlz_fragment

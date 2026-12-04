@@ -4,15 +4,24 @@ set -eu
 umask 077
 config=${XDG_CONFIG_HOME:-$HOME/.config}/sheldon/plugins.toml
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/nlzos-zsh
-command -v sheldon >/dev/null || { echo 'Install the sheldon RPM first.' >&2; exit 1; }
+command -v sheldon >/dev/null || { echo 'Install Sheldon first.' >&2; exit 1; }
 test -r "$config" || { echo "Missing plugin list: $config" >&2; exit 1; }
 mkdir -p -- "$cache"
-tmp=$(mktemp "$cache/.plugins.XXXXXXXX")
-trap 'rm -f -- "$tmp"' EXIT
+tmp=$(mktemp -d "$cache/.plugins.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
 trap 'exit 1' HUP INT TERM
-sheldon --config-file "$config" lock
-sheldon --config-file "$config" source > "$tmp"
-test -s "$tmp"
-zsh -n "$tmp"
-mv -fT -- "$tmp" "$cache/plugins.zsh"
-printf '%s\n' 'Plugin bundle ready. Open a new Zsh shell to load it.'
+for profile in completions widgets; do
+    case "$profile" in
+        completions) bundle=completions.zsh ;;
+        widgets) bundle=plugins.zsh ;;
+    esac
+    sheldon --config-file "$config" --profile "$profile" lock --update
+    sheldon --config-file "$config" --profile "$profile" source > "$tmp/$bundle"
+    test -s "$tmp/$bundle"
+    zsh -n "$tmp/$bundle"
+done
+for bundle in completions.zsh plugins.zsh; do
+    mv -fT -- "$tmp/$bundle" "$cache/$bundle"
+done
+rm -f -- "$cache"/zcompdump-*
+printf '%s\n' 'Plugin bundles ready. Open a new Zsh shell to load them.'

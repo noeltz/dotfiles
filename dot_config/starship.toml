@@ -1,32 +1,83 @@
-# A compact, two-line prompt with no Nerd Font requirement.
+# A two-line prompt with terminal colors or the active Matugen palette.
 add_newline = false
-command_timeout = 500
-format = "$directory$git_branch$git_status$cmd_duration$status$line_break$character"
+command_timeout = 300
+format = """\
+${hostname}\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$conda\
+${env_var.direnv}\
+$cmd_duration\
+$status\
+$line_break\
+$character"""
+
+[hostname]
+ssh_only = true
+ssh_symbol = ""
+format = "[$hostname:]($style) "
+style = "bold blue"
 
 [directory]
-style = "bold #89dceb"
+style = "bold cyan"
 format = "[$path]($style)[$read_only]($read_only_style) "
-truncation_length = 4
+truncation_length = 3
+truncate_to_repo = true
 read_only = " (ro)"
+read_only_style = "yellow"
 
 [git_branch]
-style = "bold #cba6f7"
+style = "bold magenta"
 symbol = "git:"
 format = "[$symbol$branch]($style) "
+truncation_length = 32
+truncation_symbol = "…"
 
 [git_status]
-style = "bold #f9e2af"
-format = '([$all_status$ahead_behind]($style) )'
+style = "yellow"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+conflicted = '!${count}'
+ahead = '↑${count}'
+behind = '↓${count}'
+diverged = '↑${ahead_count}↓${behind_count}'
+untracked = '?${count}'
+stashed = '*${count}'
+modified = '~${count}'
+staged = '+${count}'
+renamed = '»${count}'
+deleted = '-${count}'
+
+[python]
+format = '([py:$virtualenv]($style) )'
+style = "green"
+detect_env_vars = ["VIRTUAL_ENV"]
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[conda]
+format = '[conda:$environment]($style) '
+style = "green"
+ignore_base = true
+
+[env_var.direnv]
+variable = "DIRENV_DIR"
+format = "[direnv]($style) "
+style = "dimmed green"
 
 [cmd_duration]
 min_time = 2000
-format = "[took $duration](#a6adc8) "
+format = "[· $duration]($style) "
+style = "dimmed white"
 
 [status]
 disabled = false
-symbol = "exit:"
-format = "[$symbol$status](bold #f38ba8) "
+symbol = "exit "
+format = "[$symbol$status]($style) "
+style = "bold red"
 
 [character]
-success_symbol = "[❯](bold #a6e3a1)"
-error_symbol = "[❯](bold #f38ba8)"
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
