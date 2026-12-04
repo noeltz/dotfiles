@@ -18,16 +18,27 @@ any local edits, and start with individual files, for example
 `chezmoi apply ~/.config/starship.toml`. If you already manage dotfiles from
 another repo, keep that source intact and review this repo separately.
 
-Normal chezmoi use defaults to the **personal** profile: the shared defaults
-plus personal configurations and scripts. Run `chezmoi apply` to apply all
-platform-appropriate files.
+Normal chezmoi use defaults to the **public** settings for your platform.
+To also manage personal additions, run `chezmoi edit-config` and add this
+setting to the existing `[data]` table (or create it if absent):
+
+```toml
+[data]
+nlzosPersonal = true
+```
+
+Review `chezmoi diff`, then run `chezmoi apply`. Personal additions are safe
+to publish and use separate paths under `~/.local/bin/nlzos-personal/`;
+they do not replace public files. Do not store secrets there.
 
 The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses only the
 **bootstrap** profile from the latest default branch. It applies the selected
-standard CLI and desktop defaults, overwrites those files if needed, and leaves
-chezmoi disconnected. It skips users who already have a source directory.
-Use the normal connection steps above when you want personal extras such as
-the Proton Pass helper. Applying that profile does not sign you in to anything.
+public CLI and desktop defaults and applicable public hooks once per installer
+run. It overwrites selected files without deleting unrelated files, then
+discards the temporary checkout and state. It skips users who already have a
+source directory. Personal additions are never applied by bootstrap.
+New files under an included public app directory, such as Matugen templates,
+do not need individual entries in `.chezmoiignore.tmpl`.
 
 On Linux, both profiles install the latest patched Nerdwand Mono TTFs into
 `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono` before applying
@@ -70,7 +81,7 @@ out of `nlzos/` so they survive an explicit dotfiles reapply.
 
 Proton Pass CLI is not part of the nlzOS bootstrap. The personal profile
 installs the executable wrapper, but does not run it. To install the CLI,
-run `~/.local/bin/install-proton-pass-cli` yourself. The wrapper
+run `~/.local/bin/nlzos-personal/install-proton-pass-cli` yourself. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
 

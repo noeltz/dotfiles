@@ -1,68 +1,32 @@
 README.md
-{{- if eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
-**
-!.config
-!configure-micro.py
-!.config/micro
-!.config/micro/init.lua
-!.config/micro/settings.json
-{{- if eq .chezmoi.os "linux" }}
-!install-nerdwand-mono.sh
+{{- $bootstrap := eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
+{{- if or $bootstrap (not (index . "nlzosPersonal")) }}
+.local/bin/nlzos-personal
+.local/bin/nlzos-personal/**
 {{- end }}
-{{- if eq (env "NLZOS_CLI") "1" }}
-!.zshrc
-!.config/fastfetch
-!.config/fastfetch/config.jsonc
-!.config/fastfetch/nlzos.txt
-!.local
-!.local/bin
-!.local/bin/nlzos-zsh-setup
-!.config/zsh
-!.config/zsh/editing.zsh
-!.config/zsh/integrations.zsh
-!.config/starship.toml
-!.config/sheldon
-!.config/sheldon/plugins.toml
+{{- if and $bootstrap (ne (env "NLZOS_CLI") "1") }}
+.zshrc
+.config/fastfetch/**
+.config/sheldon/**
+.config/starship.toml
+.config/zsh/**
+.local/bin/nlzos-zsh-setup
 {{- end }}
-{{- if and (eq .chezmoi.os "linux") (eq (env "NLZOS_DESKTOP") "1") }}
-!set-desktop-fonts.sh
-!.config/matugen
-!.config/matugen/config.toml
-!.config/matugen/templates
-!.config/matugen/templates/nlzos-starship.toml
-!.config/matugen/templates/nlzos-dms.micro
-!.config/dms
-!.config/dms/config.d
-!.config/dms/config.d/00-nlzos-fonts.json
-!.config/alacritty
-!.config/alacritty/alacritty.toml
-!.config/kitty
-!.config/kitty/kitty.conf
-!.config/environment.d
-!.config/environment.d/60-nlzos.conf
-!.config/niri
-!.config/niri/config.kdl
-!.config/niri/nlzos
-!.config/niri/nlzos/input.kdl
-!.config/niri/nlzos/layout.kdl
-!.config/niri/nlzos/windowrules.kdl
-!.config/niri/nlzos/binds
-!.config/niri/nlzos/binds/apps.kdl
-!.config/niri/nlzos/binds/dms.kdl
-!.config/niri/nlzos/binds/window-management.kdl
-{{- end }}
-{{- else }}
-set-desktop-fonts.sh
-{{- if ne .chezmoi.os "linux" }}
-.config/dms/config.d/00-nlzos-fonts.json
-.config/matugen/config.toml
-.config/matugen/templates/nlzos-starship.toml
-.config/matugen/templates/nlzos-dms.micro
-install-nerdwand-mono.sh
-.config/alacritty/alacritty.toml
-.config/dsearch/config.toml
+{{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) }}
+.config/alacritty/**
+.config/dms/**
+.config/dsearch/**
+.config/environment.d/60-nlzos.conf
+.config/matugen/**
 .config/niri/**
 .config/systemd/user/dsearch.service
-.config/environment.d/60-nlzos.conf
 {{- end }}
+{{- if and $bootstrap (or (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1")) }}
+.config/kitty/**
+{{- end }}
+{{- if or (not $bootstrap) (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1") }}
+set-desktop-fonts.sh
+{{- end }}
+{{- if ne .chezmoi.os "linux" }}
+install-nerdwand-mono.sh
 {{- end }}
