@@ -1,0 +1,10 @@
+{{- $config := joinPath .chezmoi.destDir ".config" -}}
+[config]
+
+[templates.nlzos_starship]
+input_path = {{ joinPath $config "matugen/templates/nlzos-starship.toml" | toJson }}
+output_path = {{ joinPath $config "nlzos/starship.toml" | toJson }}
+
+[templates.nlzos_micro]
+input_path = {{ joinPath $config "matugen/templates/nlzos-dms.micro" | toJson }}
+output_path = {{ joinPath $config "micro/colorschemes/matugen.micro" | toJson }}

@@ -1,4 +1,4 @@
--- BEGIN nlzOS Micro theme watcher
+-- Reload the colorscheme when Matugen regenerates it.
 do
     local micro = import("micro")
     local config = import("micro/config")
@@ -29,4 +29,3 @@ do
     end
     micro.After(1000000000, poll)
 end
--- END nlzOS Micro theme watcher
