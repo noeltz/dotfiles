@@ -3,4 +3,4 @@
 [templates.micro]
 input_path  = "$XDG_CONFIG_HOME/matugen/templates/micro/micro.matugen"
 output_path = "$XDG_CONFIG_HOME/micro/colorschemes/matugen.micro"
-post_hook   = "bash '$XDG_CONFIG_HOME/matugen/templates/micro/apply.sh'"
+post_hook   = "bash $XDG_CONFIG_HOME/matugen/templates/micro/apply.sh"
