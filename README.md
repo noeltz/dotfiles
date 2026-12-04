@@ -90,8 +90,9 @@ set to `~/.local/bin`, without requiring a system-wide install or sudo.
 Zsh uses Micro as `EDITOR` if unset. Desktop bootstrap registers the custom
 Starship and Micro templates in the chezmoi-managed Matugen config.
 With user templates enabled, DMS generates the colors on theme changes.
-New Zsh sessions prefer the generated Starship theme unless `STARSHIP_CONFIG`
-is set. Micro selects `matugen` directly in `settings.json`, including when
+Zsh initializes Starship without overriding `STARSHIP_CONFIG`. The Matugen
+hook adds the generated palette to the active Starship config. Micro selects
+`matugen` directly in `settings.json`, including when
 launched via `$EDITOR`. Before DMS generates colors, that scheme uses Micro's
 built-in Monokai palette. Chezmoi owns Matugen's `config.toml` and Micro's
 `init.lua` and `settings.json`; reapplying does not overwrite generated colors.
