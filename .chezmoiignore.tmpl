@@ -21,6 +21,10 @@ thoughts/**
 .config/environment.d/60-nlzos.conf
 .config/niri/**
 {{- end }}
+{{- if not (includeTemplate "noctalia-enabled" .) }}
+.config/noctalia
+.config/noctalia/**
+{{- end }}
 {{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) (includeTemplate "noctalia-enabled" .) }}
 .config/dms
 .config/dms/**
@@ -42,9 +46,11 @@ Pictures/Wallpapers/default-bg.jpg
 {{- if and $bootstrap (or (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1")) }}
 .config/kitty/**
 {{- end }}
-{{- if or (not $bootstrap) (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1") }}
+{{- $desktopFonts := and (eq .chezmoi.os "linux") (or (and $bootstrap (eq (env "NLZOS_DESKTOP") "1")) (and (not $bootstrap) (eq (index . "nlzosDesktopFonts") true))) }}
+{{- if not $desktopFonts }}
 set-desktop-fonts.sh
 .chezmoiscripts/set-desktop-fonts.sh
+.config/fontconfig/conf.d/60-nlzos-monospace.conf
 {{- end }}
 {{- if ne .chezmoi.os "linux" }}
 install-nerdwand-mono.sh

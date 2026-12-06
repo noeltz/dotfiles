@@ -1,0 +1,38 @@
+[shell]
+font_family = "Nerdwand Mono"
+
+[bar.default]
+position = "left"
+thickness = 34
+margin_ends = 0
+margin_edge = 0
+padding = 4
+widget_spacing = 4
+background_opacity = 1.0
+compositor_blur = false
+border_width = 0
+shadow = false
+radius = 2
+capsule = true
+capsule_radius = 2.0
+concave_edge_corners = false
+auto_hide = false
+reserve_space = true
+font_family = "Nerdwand Mono"
+start = ["launcher", "workspaces", "active_window"]
+center = ["media", "clock"]
+end = ["tray", "clipboard", "notifications", "network", "bluetooth", "battery", "control-center"]
+
+[widget.workspaces]
+style = "regular"
+show_labels = false
+hide_when_empty = false
+
+[widget.clock]
+anchor = true
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.network]
+show_label = false

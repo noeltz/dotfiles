@@ -56,9 +56,20 @@ nlzosDesktopShell = "noctalia"
 
 Review `chezmoi diff` before applying. This selects dotfiles only, not a
 migration: it does not install Noctalia, disable Dux services, or delete
-existing Dux files or state. Noctalia uses upstream shell settings. This
-variant omits DMS, Dux Search, and Matugen files, and Alacritty, Kitty and
+existing Dux files or state. The Noctalia variant omits DMS, Dux Search,
+and Matugen files, and Alacritty, Kitty and
 Micro do not load a DMS-generated theme.
+
+Noctalia loads the managed `~/.config/noctalia/10-nlzos-bar.toml` automatically.
+It sets a compact left bar with square-ish capsules and Nerdwand Mono for
+the shell and bar. An unmanaged `90-local.toml` in the same directory can
+override these defaults. GUI overrides in `~/.local/state/noctalia/settings.toml`
+load last and are not managed by chezmoi.
+
+If you already have a handwritten `bar.toml`, compare it with the managed
+defaults before adopting them: it sorts later and can mask changes from this
+repo. Back it up outside the Noctalia config directory and keep any intentional
+differences in `90-local.toml`. Chezmoi does not remove the old file.
 
 On Linux, both profiles install the latest patched Nerdwand Mono TTFs into
 `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono` before applying
@@ -67,7 +78,16 @@ Fontconfig; subsequent applies reuse the installed font. To refresh it from
 upstream, remove that font directory and apply again.
 
 Desktop bootstrap also sets the user's GSettings, GTK 3/4, and QtEngine font
-families without replacing existing themes or font sizes. In the Dux variant,
+families without replacing existing themes or font sizes. It prefers Nerdwand
+Mono for generic `monospace` requests through Fontconfig, retaining fallback
+fonts. For ordinary Linux chezmoi use, opt in by adding
+`nlzosDesktopFonts = true` to your existing `[data]` table. The hook needs
+`gsettings` with the GNOME desktop schemas, a session D-Bus or
+`dbus-run-session`, and `jq`. Qt applications need the QtEngine platform theme
+installed and selected in their session. Alacritty and Kitty set the font
+explicitly. These settings are per-user and do not change the greeter.
+
+In the Dux variant,
 DMS reads the three font roles from `~/.config/dms/config.d/00-nlzos-fonts.json`;
 a later drop-in can override them. Restart DMS and reopen applications to see
 the changes.
