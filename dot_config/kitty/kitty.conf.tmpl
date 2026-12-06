@@ -1,10 +1,3 @@
 # Start Zsh inside Kitty; the account's login shell stays unchanged.
 shell zsh
 font_family Nerdwand Mono
-{{- if not (includeTemplate "noctalia-enabled" .) }}
-
-# DMS generates these files when terminal theming is enabled.
-globinclude dank-tabs.conf
-globinclude dank-theme.conf
-dynamic_background_opacity yes
-{{- end }}

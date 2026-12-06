@@ -4,55 +4,14 @@ CODE_STYLE.md
 thoughts
 thoughts/**
 {{- $bootstrap := eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" }}
-{{- if or $bootstrap (not (index . "nlzosPersonal")) }}
+{{- $personal := index . "nlzosPersonal" }}
+{{- if or $bootstrap (not (and (kindIs "bool" $personal) $personal)) }}
 .local/bin/nlzos-personal
 .local/bin/nlzos-personal/**
 {{- end }}
-{{- if and $bootstrap (ne (env "NLZOS_CLI") "1") }}
-.zshrc
-.config/fastfetch/**
-.config/sheldon/**
-.config/starship.toml
-.config/zsh/**
-.local/bin/nlzos-zsh-setup
-{{- end }}
-{{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) }}
-.config/alacritty/**
-.config/environment.d/60-nlzos.conf
-.config/niri/**
-{{- end }}
-{{- if not (includeTemplate "noctalia-enabled" .) }}
-.config/noctalia
-.config/noctalia/**
-{{- end }}
-{{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) (includeTemplate "noctalia-enabled" .) }}
-.config/dms
-.config/dms/**
-.local/state/dms
-.local/state/dms/session.json
-Pictures/Wallpapers/default-bg.jpg
-.config/dsearch
-.config/dsearch/**
-.config/matugen
-.config/matugen/**
-.config/systemd/user/dsearch.service
-.config/niri/nlzos/binds/dms.kdl
-{{- end }}
-{{- $stateHome := env "XDG_STATE_HOME" }}
-{{- if and $stateHome (ne (joinPath $stateHome "dms") (joinPath .chezmoi.homeDir ".local/state/dms")) }}
-.local/state/dms
-.local/state/dms/session.json
-{{- end }}
-{{- if and $bootstrap (or (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1")) }}
-.config/kitty/**
-{{- end }}
-{{- $desktopFonts := and (eq .chezmoi.os "linux") (or (and $bootstrap (eq (env "NLZOS_DESKTOP") "1")) (and (not $bootstrap) (eq (index . "nlzosDesktopFonts") true))) }}
-{{- if not $desktopFonts }}
+{{- if ne .chezmoi.os "linux" }}
 set-desktop-fonts.sh
 .chezmoiscripts/set-desktop-fonts.sh
-.config/fontconfig/conf.d/60-nlzos-monospace.conf
-{{- end }}
-{{- if ne .chezmoi.os "linux" }}
 install-nerdwand-mono.sh
 .chezmoiscripts/install-nerdwand-mono.sh
 {{- end }}

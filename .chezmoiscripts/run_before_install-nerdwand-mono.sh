@@ -1,9 +1,16 @@
 #!/bin/sh
 set -eu
 
+[ "$(uname -s)" = Linux ] || exit 0
 fonts=${XDG_DATA_HOME:-$HOME/.local/share}/fonts
 destination=$fonts/nerdwand-mono
 [ ! -f "$destination/NerdwandMono-Regular.ttf" ] || exit 0
+if command -v fc-list >/dev/null && [ -n "$(fc-list 'Nerdwand Mono' --format '%{family}')" ]; then
+    exit 0
+fi
+for tool in curl unzip install fc-cache mktemp; do
+    command -v "$tool" >/dev/null || exit 0
+done
 
 mkdir -p -- "$fonts"
 tmp=$(mktemp -d "$fonts/.nerdwand-mono.XXXXXXXX")

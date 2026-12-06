@@ -1,10 +1,5 @@
-{{- $noctalia := includeTemplate "noctalia-enabled" . -}}
-{{- if $noctalia -}}
 // nlzOS defaults. Start Noctalia with Niri.
 spawn-at-startup "noctalia"
-{{- else -}}
-// nlzOS defaults. The packaged Niri session starts DMS via systemd.
-{{- end }}
 hotkey-overlay {
     skip-at-startup
 }
@@ -14,19 +9,10 @@ include "nlzos/layout.kdl"
 include "nlzos/windowrules.kdl"
 include "nlzos/binds/window-management.kdl"
 include "nlzos/binds/apps.kdl"
-{{- if $noctalia }}
 
 binds {
     Mod+Space hotkey-overlay-title="Application launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 }
-{{- else }}
-include "nlzos/binds/dms.kdl"
-
-// DMS-generated theme and Alt-Tab only; not generated binds, input or outputs.
-include optional=true "dms/colors.kdl"
-include optional=true "dms/layout.kdl"
-include optional=true "dms/alttab.kdl"
-{{- end }}
 
 // User-owned settings, loaded last. The installer does not manage these.
 include optional=true "custom/input.kdl"

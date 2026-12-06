@@ -1,0 +1,9 @@
+[catalog.qtengine]
+name = "QtEngine"
+category = "system"
+
+[templates.qtengine]
+input_path = "qtengine.colors"
+output_path = "$XDG_DATA_HOME/color-schemes/NoctaliaQtEngine.colors"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+hook_async = false

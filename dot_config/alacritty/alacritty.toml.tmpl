@@ -1,7 +1,2 @@
-{{- if not (includeTemplate "noctalia-enabled" .) -}}
-[general]
-import = [{{ joinPath (env "XDG_CONFIG_HOME" | default (joinPath .chezmoi.homeDir ".config")) "alacritty/dank-theme.toml" | quote }}]
-
-{{ end -}}
 [font.normal]
 family = "Nerdwand Mono"
