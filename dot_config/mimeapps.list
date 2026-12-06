@@ -1,0 +1,84 @@
+[Default Applications]
+# Web
+x-scheme-handler/http=brave-origin.desktop;firefox.desktop;
+x-scheme-handler/https=brave-origin.desktop;firefox.desktop;
+text/html=brave-origin.desktop;firefox.desktop;
+application/xhtml+xml=brave-origin.desktop;firefox.desktop;
+
+# Text and source code
+text/plain=org.kde.kwrite.desktop;
+text/markdown=org.kde.kwrite.desktop;
+text/csv=org.kde.kwrite.desktop;
+application/json=org.kde.kwrite.desktop;
+application/xml=org.kde.kwrite.desktop;
+application/yaml=org.kde.kwrite.desktop;
+application/toml=org.kde.kwrite.desktop;
+text/css=org.kde.kwrite.desktop;
+text/javascript=org.kde.kwrite.desktop;
+text/x-shellscript=org.kde.kwrite.desktop;
+text/x-python=org.kde.kwrite.desktop;
+text/x-python3=org.kde.kwrite.desktop;
+text/x-csrc=org.kde.kwrite.desktop;
+text/x-c++src=org.kde.kwrite.desktop;
+text/x-go=org.kde.kwrite.desktop;
+text/rust=org.kde.kwrite.desktop;
+
+# Documents and folders
+application/pdf=okularApplication_pdf.desktop;
+application/epub+zip=okularApplication_epub.desktop;
+image/vnd.djvu=okularApplication_djvu.desktop;
+inode/directory=org.kde.dolphin.desktop;
+
+# Images
+image/jpeg=org.kde.gwenview.desktop;
+image/png=org.kde.gwenview.desktop;
+image/gif=org.kde.gwenview.desktop;
+image/webp=org.kde.gwenview.desktop;
+image/svg+xml=org.kde.gwenview.desktop;
+image/tiff=org.kde.gwenview.desktop;
+image/bmp=org.kde.gwenview.desktop;
+image/avif=org.kde.gwenview.desktop;
+image/heif=org.kde.gwenview.desktop;
+image/jxl=org.kde.gwenview.desktop;
+
+# Archives
+application/zip=org.kde.ark.desktop;
+application/x-7z-compressed=org.kde.ark.desktop;
+application/vnd.rar=org.kde.ark.desktop;
+application/x-tar=org.kde.ark.desktop;
+application/x-compressed-tar=org.kde.ark.desktop;
+application/x-bzip-compressed-tar=org.kde.ark.desktop;
+application/x-xz-compressed-tar=org.kde.ark.desktop;
+application/x-zstd-compressed-tar=org.kde.ark.desktop;
+
+# Audio and video
+audio/mpeg=audacious.desktop;
+audio/flac=audacious.desktop;
+audio/ogg=audacious.desktop;
+audio/wav=audacious.desktop;
+audio/aac=audacious.desktop;
+audio/mp4=audacious.desktop;
+video/mp4=mpv.desktop;
+video/x-matroska=mpv.desktop;
+video/webm=mpv.desktop;
+video/mpeg=mpv.desktop;
+video/quicktime=mpv.desktop;
+video/x-msvideo=mpv.desktop;
+
+[Added Associations]
+# KWrite only advertises text/plain in its desktop entry.
+text/markdown=org.kde.kwrite.desktop;
+text/csv=org.kde.kwrite.desktop;
+application/json=org.kde.kwrite.desktop;
+application/xml=org.kde.kwrite.desktop;
+application/yaml=org.kde.kwrite.desktop;
+application/toml=org.kde.kwrite.desktop;
+text/css=org.kde.kwrite.desktop;
+text/javascript=org.kde.kwrite.desktop;
+text/x-shellscript=org.kde.kwrite.desktop;
+text/x-python=org.kde.kwrite.desktop;
+text/x-python3=org.kde.kwrite.desktop;
+text/x-csrc=org.kde.kwrite.desktop;
+text/x-c++src=org.kde.kwrite.desktop;
+text/x-go=org.kde.kwrite.desktop;
+text/rust=org.kde.kwrite.desktop;

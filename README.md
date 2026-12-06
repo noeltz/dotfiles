@@ -152,10 +152,32 @@ run `~/.local/bin/nlzos-personal/install-proton-pass-cli` yourself. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
 
+## Desktop file associations
+
+Chezmoi manages the entire `~/.config/mimeapps.list` from
+`dot_config/mimeapps.list`. It prefers Brave Origin for web links and HTML
+(Firefox is the fallback), KWrite for text and source files, Okular for PDF and
+supported ebooks, Dolphin for folders, Gwenview for images, Ark for archives,
+Audacious for audio, and mpv for video.
+
+Back up any existing `mimeapps.list` before the first apply and inspect
+`chezmoi diff`. Port any preferences you want to keep into the source file,
+then run `chezmoi apply`. Change future defaults in the source file too:
+reapplying can overwrite changes made in desktop settings. To roll back, stop
+managing the target with `chezmoi forget ~/.config/mimeapps.list` and restore
+your backup.
+
+After applying, check with `xdg-mime query default text/plain` or
+`gio mime application/pdf`, and open a web link, `.txt` file, and PDF from
+the desktop. If the results disagree, check for a desktop-specific file such
+as `~/.config/niri-mimeapps.list` that can take precedence.
+
 ## Zsh, Starship and Sheldon
 
-Zsh uses Micro as `EDITOR` if unset and initializes Starship without overriding
-`STARSHIP_CONFIG`.
+Zsh uses Micro as `EDITOR` when it is unset or empty, including in terminals
+launched from Niri. An explicit `EDITOR` is preserved, and tools that honor an
+inherited `VISUAL` can still prefer it. Zsh initializes Starship without
+overriding `STARSHIP_CONFIG`.
 
 Kitty launches interactive Zsh without changing the account login shell.
 The prompt lives in `~/.config/starship.toml`; personal aliases or keybindings
