@@ -19,11 +19,19 @@ thoughts/**
 {{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) }}
 .config/alacritty/**
 .config/dms/**
+.local/state/dms
+.local/state/dms/session.json
+Pictures/Wallpapers/default-bg.jpg
 .config/dsearch/**
 .config/environment.d/60-nlzos.conf
 .config/matugen/**
 .config/niri/**
 .config/systemd/user/dsearch.service
+{{- end }}
+{{- $stateHome := env "XDG_STATE_HOME" }}
+{{- if and $stateHome (ne (joinPath $stateHome "dms") (joinPath .chezmoi.homeDir ".local/state/dms")) }}
+.local/state/dms
+.local/state/dms/session.json
 {{- end }}
 {{- if and $bootstrap (or (ne .chezmoi.os "linux") (ne (env "NLZOS_DESKTOP") "1")) }}
 .config/kitty/**

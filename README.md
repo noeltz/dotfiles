@@ -51,6 +51,13 @@ families without replacing existing themes or font sizes. DMS reads the three
 font roles from `~/.config/dms/config.d/00-nlzos-fonts.json`; a later drop-in can
 override them. Restart DMS and reopen applications to see the changes.
 
+On Linux, ordinary applies and desktop bootstrap install the bundled image at
+`~/Pictures/Wallpapers/default-bg.jpg` if absent. With the default XDG state
+location, chezmoi also seeds `~/.local/state/dms/session.json` if absent so
+DMS can pick up the wallpaper at startup. Existing DMS session state is left
+alone. Wallpaper selection belongs to DMS session state, not the
+[`config.d/` settings drop-ins](https://duxlabs.dev/docs/dms/managing#drop-in-settings-files).
+
 Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
 and DMS. On Linux, only apply the Niri and Dux Search files if you use those
 tools. Review the desktop-wide environment file before applying it on other
