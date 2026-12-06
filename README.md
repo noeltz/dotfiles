@@ -60,6 +60,11 @@ existing Dux files or state. The Noctalia variant omits DMS, Dux Search,
 and Matugen files, and Alacritty, Kitty and
 Micro do not load a DMS-generated theme.
 
+The login greeter is separate from the Noctalia shell. nlzOS configures
+tuigreet through system-owned greetd settings and launches the packaged
+`niri-session`. These dotfiles start Noctalia only after Niri starts; they do
+not configure `/etc/greetd`.
+
 Noctalia loads the managed `~/.config/noctalia/10-nlzos-bar.toml` automatically.
 It sets a compact left bar with square-ish capsules and Nerdwand Mono for
 the shell and bar. An unmanaged `90-local.toml` in the same directory can
