@@ -100,6 +100,19 @@ enabled = false
 Then restore the previous `theme.colorScheme` without discarding unrelated
 QtEngine settings. The old `nlzosQtEngineTheme` chezmoi key is no longer used.
 
+### KWrite editor colors
+
+Noctalia generates a separate `Noctalia` theme for KWrite's text area and
+syntax highlighting. After applying the dotfiles, reapply the palette in
+Noctalia. In **Settings > Configure KWrite > Color Themes**, choose
+**Noctalia** as the default theme instead of Automatic Selection. Reopen
+KWrite after palette changes to pick up the regenerated theme.
+
+To opt out, switch KWrite back to **Automatic Selection** first, then set
+`enabled = false` under `[theme.templates.user.kwrite]` in your unmanaged
+`~/.config/noctalia/90-local.toml`. You can then remove `noctalia.theme` from
+`org.kde.syntax-highlighting/themes/` in your XDG data directory.
+
 ## Fonts
 
 nlzOS installs Nerdwand Mono system-wide. On ordinary Linux applies, the

@@ -1,0 +1,3 @@
+[theme.templates.user.kwrite]
+input_path = "templates/kwrite/noctalia.theme"
+output_path = "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/noctalia.theme"
