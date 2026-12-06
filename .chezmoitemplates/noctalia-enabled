@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "linux" -}}
+  {{- if eq (env "NLZOS_DOTFILES_PROFILE") "bootstrap" -}}
+    {{- if and (eq (env "NLZOS_DESKTOP") "1") (eq (env "NLZOS_DESKTOP_SHELL") "noctalia") -}}true{{- end -}}
+  {{- else if eq (index . "nlzosDesktopShell") "noctalia" -}}
+    true
+  {{- end -}}
+{{- end -}}

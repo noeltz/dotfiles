@@ -18,15 +18,21 @@ thoughts/**
 {{- end }}
 {{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) }}
 .config/alacritty/**
+.config/environment.d/60-nlzos.conf
+.config/niri/**
+{{- end }}
+{{- if or (ne .chezmoi.os "linux") (and $bootstrap (ne (env "NLZOS_DESKTOP") "1")) (includeTemplate "noctalia-enabled" .) }}
+.config/dms
 .config/dms/**
 .local/state/dms
 .local/state/dms/session.json
 Pictures/Wallpapers/default-bg.jpg
+.config/dsearch
 .config/dsearch/**
-.config/environment.d/60-nlzos.conf
+.config/matugen
 .config/matugen/**
-.config/niri/**
 .config/systemd/user/dsearch.service
+.config/niri/nlzos/binds/dms.kdl
 {{- end }}
 {{- $stateHome := env "XDG_STATE_HOME" }}
 {{- if and $stateHome (ne (joinPath $stateHome "dms") (joinPath .chezmoi.homeDir ".local/state/dms")) }}
