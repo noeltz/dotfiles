@@ -102,11 +102,13 @@ QtEngine settings. The old `nlzosQtEngineTheme` chezmoi key is no longer used.
 
 ## Fonts
 
-On Linux, the font installer puts the patched Nerdwand Mono TTFs into
-`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono` before applying
-Alacritty's font setting. The first install needs `curl`, `unzip`, and
-Fontconfig; subsequent applies reuse the installed font. To refresh it from
-upstream, remove that font directory and apply again.
+nlzOS installs Nerdwand Mono system-wide. On ordinary Linux applies, the
+dotfiles hook reuses an existing system or user copy. Otherwise, it installs
+the latest upstream TTFs into
+`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo. The
+fallback needs `curl`, `unzip`, and Fontconfig and is disabled during nlzOS
+bootstrap. Old user copies are not removed and may still be selected. Check
+the selected file with `fc-match -f '%{file}\n' 'Nerdwand Mono'`.
 
 On Linux, the automatic desktop font hook sets GSettings, GTK 3/4, and
 QtEngine font families where supported, without replacing existing themes
