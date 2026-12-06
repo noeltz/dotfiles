@@ -1,0 +1,37 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "threshold_percent": 75,
+    "prune": true,
+    "tail_turns": 2,
+    "reserved": 20000
+  },
+  "permission": {
+    "doom_loop": "ask",
+    "*": {
+      "*": "allow"
+    }
+  },
+  "agent": {
+    "ask": {
+      "model": "openai/gpt-6.1-terra",
+      "variant": "none"
+    },
+    "code": {
+      "model": "openai/gpt-6.1-terra",
+      "variant": "low"
+    },
+    "plan": {
+      "model": "openai/gpt-6.1-sol",
+      "variant": "medium"
+    },
+    "debug": {
+      "model": "openai/gpt-6.1-sol",
+      "variant": "high"
+    },
+    "compaction": {
+      "model": "openai/gpt-6-luna"
+    }
+  }
+}
