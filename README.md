@@ -42,8 +42,9 @@ It overwrites managed files without deleting unrelated files, then
 discards the temporary checkout and state. It skips users who already have a
 source directory. Personal additions are never applied by bootstrap.
 The installer sets `NLZOS_DOTFILES_PROFILE=bootstrap` to enforce that boundary.
-This source ignores the legacy `NLZOS_CLI`, `NLZOS_DESKTOP`, and
-`NLZOS_DESKTOP_SHELL` selectors retained for older or custom sources.
+The installer no longer passes the legacy `NLZOS_CLI`, `NLZOS_DESKTOP`, and
+`NLZOS_DESKTOP_SHELL` selectors. Installer and dotfiles releases must be
+coordinated: bootstrap fetches the latest default branch, not a local checkout.
 
 ## Noctalia desktop defaults
 
@@ -115,7 +116,7 @@ To opt out, switch KWrite back to **Automatic Selection** first, then set
 
 ## Fonts
 
-nlzOS installs Nerdwand Mono system-wide. On ordinary Linux applies, the
+nlzOS bootstrap does not install Nerdwand Mono. On ordinary Linux applies, the
 dotfiles hook reuses an existing system or user copy. Otherwise, it installs
 the latest upstream TTFs into
 `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo. The
@@ -157,6 +158,23 @@ binds {
 Chezmoi does not manage `custom/`. Keep personal edits
 out of `nlzos/` so they survive an explicit dotfiles reapply.
 
+The shared Noctalia shortcuts use `Mod+L` to lock, `Mod+V` for clipboard,
+and Print, Ctrl+Print, and Shift+Print for fullscreen, region, and window
+screenshots. Fullscreen captures the focused monitor and window captures the
+focused window; capture requires supported compositor protocols. Hardware
+volume, mute, microphone mute, media playback/track, and brightness keys are
+available while locked; clipboard and screenshots are not. Media keys target
+an MPRIS player, and brightness depends on supported hardware and permissions.
+These shortcuts do not configure idle, suspend, or DDC/CI.
+
+The Niri-specific portal preferences select KDE for file choosing, GNOME for
+screen casting, GTK for access and notifications, and GNOME Keyring for secrets.
+Screen casting requires the appropriate Niri session environment and PipeWire.
+Backend preferences do not guarantee runtime fallback, RemoteDesktop, or remote
+input. KDE portal dependencies do not mean a Plasma desktop is started.
+GNOME Keyring is the selected secret service; the KWallet bridge setting disables
+KSecretD rather than migrating existing wallets.
+
 ## Optional personal tools
 
 Proton Pass CLI is not part of the nlzOS bootstrap. Explicit personal opt-in
@@ -171,7 +189,8 @@ Chezmoi manages the entire `~/.config/mimeapps.list` from
 `dot_config/mimeapps.list`. It prefers Brave Origin for web links and HTML
 (Firefox is the fallback), KWrite for text and source files, Okular for PDF and
 supported ebooks, Dolphin for folders, Gwenview for images, Ark for archives,
-Audacious for audio, and mpv for video.
+Audacious for audio, and Haruna for video with mpv as an alternative. `Mod+B`
+also launches Brave Origin.
 
 Back up any existing `mimeapps.list` before the first apply and inspect
 `chezmoi diff`. Port any preferences you want to keep into the source file,
