@@ -10,7 +10,7 @@ if [[ -o zle && -t 0 ]] && (( $+commands[fzf] )); then
 defer = '''
 {% for file in files %}if [[ -o zle && -t 0 ]]; then
     # Keep errors visible and avoid rerunning prompt and directory hooks.
-    zsh-defer +2 -d -m -p source "{{ file }}"
+    zsh-defer -2 -d -m -p source "{{ file }}"
 else
     source "{{ file }}"
 fi

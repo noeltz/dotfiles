@@ -1,11 +1,12 @@
 # A two-line prompt with terminal colors or the active Matugen palette.
 add_newline = false
-command_timeout = 300
+command_timeout = 500
 format = """\
 ${hostname}\
 $directory\
 $git_branch\
 $git_status\
+$git_state\
 $python\
 $conda\
 ${env_var.direnv}\
@@ -48,6 +49,10 @@ modified = '~${count}'
 staged = '+${count}'
 renamed = '»${count}'
 deleted = '-${count}'
+
+[git_state]
+format = '([$state( $progress_current/$progress_total)]($style) )'
+style = "bold yellow"
 
 [python]
 format = '([py:$virtualenv]($style) )'
