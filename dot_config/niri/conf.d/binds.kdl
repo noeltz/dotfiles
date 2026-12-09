@@ -16,8 +16,8 @@ binds {
     Mod+8 hotkey-overlay-title="Switch to workspace 8" { focus-workspace 8; }
     Mod+9 hotkey-overlay-title="Switch to workspace 9" { focus-workspace 9; }
 
-    Mod+Period hotkey-overlay-title="Switch to previous workspace"  { focus-workspace-down; }
-    Mod+Comma  hotkey-overlay-title="Switch to next workspace" { focus-workspace-up; }
+    Mod+Down hotkey-overlay-title="Switch to previous workspace"  { focus-workspace-down; }
+    Mod+Up  hotkey-overlay-title="Switch to next workspace" { focus-workspace-up; }
 
     Mod+Shift+1 hotkey-overlay-title="Move window to workspace 1" { move-column-to-workspace 1; }
     Mod+Shift+2 hotkey-overlay-title="Move window to workspace 2" { move-column-to-workspace 2; }
