@@ -3,7 +3,7 @@
 //////////////////
 
 animations {
-    // off
+    off
     slowdown 3.0
 
     workspace-switch {
