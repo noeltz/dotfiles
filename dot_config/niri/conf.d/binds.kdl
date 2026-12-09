@@ -37,8 +37,8 @@ binds {
 // ============
     Mod+Left  hotkey-overlay-title="Focus window to the left" { focus-column-left; }
     Mod+Right hotkey-overlay-title="Focus window to the right"   { focus-column-right; }
-    Mod+Down  hotkey-overlay-title="Focus window below"        { focus-window-down; }
-    Mod+Up    hotkey-overlay-title="Focus window above"       { focus-window-up; }
+   // Mod+Down  hotkey-overlay-title="Focus window below"        { focus-window-down; }
+   // Mod+Up    hotkey-overlay-title="Focus window above"       { focus-window-up; }
 
     Mod+A hotkey-overlay-title="Focus first window" { focus-column-first; }
     Mod+S hotkey-overlay-title="Focus last window"  { focus-column-last; }
