@@ -1,0 +1,172 @@
+  /////////////
+ /// BINDS ///
+/////////////
+
+binds {
+// =========
+// workspace
+// =========
+    Mod+1 hotkey-overlay-title="Switch to workspace 1" { focus-workspace 1; }
+    Mod+2 hotkey-overlay-title="Switch to workspace 2" { focus-workspace 2; }
+    Mod+3 hotkey-overlay-title="Switch to workspace 3" { focus-workspace 3; }
+    Mod+4 hotkey-overlay-title="Switch to workspace 4" { focus-workspace 4; }
+    Mod+5 hotkey-overlay-title="Switch to workspace 5" { focus-workspace 5; }
+    Mod+6 hotkey-overlay-title="Switch to workspace 6" { focus-workspace 6; }
+    Mod+7 hotkey-overlay-title="Switch to workspace 7" { focus-workspace 7; }
+    Mod+8 hotkey-overlay-title="Switch to workspace 8" { focus-workspace 8; }
+    Mod+9 hotkey-overlay-title="Switch to workspace 9" { focus-workspace 9; }
+
+    Mod+Period hotkey-overlay-title="Switch to previous workspace"  { focus-workspace-down; }
+    Mod+Comma  hotkey-overlay-title="Switch to next workspace" { focus-workspace-up; }
+
+    Mod+Shift+1 hotkey-overlay-title="Move window to workspace 1" { move-column-to-workspace 1; }
+    Mod+Shift+2 hotkey-overlay-title="Move window to workspace 2" { move-column-to-workspace 2; }
+    Mod+Shift+3 hotkey-overlay-title="Move window to workspace 3" { move-column-to-workspace 3; }
+    Mod+Shift+4 hotkey-overlay-title="Move window to workspace 4" { move-column-to-workspace 4; }
+    Mod+Shift+5 hotkey-overlay-title="Move window to workspace 5" { move-column-to-workspace 5; }
+    Mod+Shift+6 hotkey-overlay-title="Move window to workspace 6" { move-column-to-workspace 6; }
+    Mod+Shift+7 hotkey-overlay-title="Move window to workspace 7" { move-column-to-workspace 7; }
+    Mod+Shift+8 hotkey-overlay-title="Move window to workspace 8" { move-column-to-workspace 8; }
+    Mod+Shift+9 hotkey-overlay-title="Move window to workspace 9" { move-column-to-workspace 9; }
+
+    Mod+Shift+Period hotkey-overlay-title="Move window to previous workspace"  { move-window-to-workspace-down; }
+    Mod+Shift+Comma  hotkey-overlay-title="Move window to next workspace" { move-window-to-workspace-up; }
+
+// ============
+// window focus
+// ============
+    Mod+Left  hotkey-overlay-title="Focus window to the left" { focus-column-left; }
+    Mod+Right hotkey-overlay-title="Focus window to the right"   { focus-column-right; }
+    Mod+Down  hotkey-overlay-title="Focus window below"        { focus-window-down; }
+    Mod+Up    hotkey-overlay-title="Focus window above"       { focus-window-up; }
+
+    Mod+A hotkey-overlay-title="Focus first window" { focus-column-first; }
+    Mod+S hotkey-overlay-title="Focus last window"  { focus-column-last; }
+
+// ===========
+// move window
+// ===========
+    Mod+Shift+Left  hotkey-overlay-title="Move window left" { move-column-left; }
+    Mod+Shift+Right hotkey-overlay-title="Move window right"   { move-column-right; }
+    Mod+Shift+Down  hotkey-overlay-title="Move window down"    { move-window-down; }
+    Mod+Shift+Up    hotkey-overlay-title="Move window up"   { move-window-up; }
+
+    Mod+Ctrl+Left  hotkey-overlay-title="Move floating window left" { spawn-sh "~/.config/niri/scripts/move_float_niri.sh left 10 0"; }
+    Mod+Ctrl+Right hotkey-overlay-title="Move floating window right"   { spawn-sh "~/.config/niri/scripts/move_float_niri.sh right 10 0"; }
+    Mod+Ctrl+Down  hotkey-overlay-title="Move floating window down"    { spawn-sh "~/.config/niri/scripts/move_float_niri.sh down 10 30"; }
+    Mod+Ctrl+Up    hotkey-overlay-title="Move floating window up"   { spawn-sh "~/.config/niri/scripts/move_float_niri.sh up 10 1"; }
+
+    Mod+Shift+A hotkey-overlay-title="Move window to the beginning" { move-column-to-first; }
+    Mod+Shift+S hotkey-overlay-title="Move window to the end"     { move-column-to-last; }
+
+    Mod+C hotkey-overlay-title="Center window on screen"           { center-window; }
+    Mod+V hotkey-overlay-title="Center visible windows on screen" { center-visible-columns; }
+
+// =============
+// resize window
+// =============
+    Mod+Minus       hotkey-overlay-title="Decrease window width"  { set-column-width "-10%"; }
+    Mod+Plus        hotkey-overlay-title="Increase window width"   { set-column-width "+10%"; }
+    Mod+Apostrophe  hotkey-overlay-title="Decrease window height" { set-window-height "-10%"; }
+    Mod+Exclamdown  hotkey-overlay-title="Increase window height"  { set-window-height "+10%"; }
+
+    Mod+Touchpadscrollleft  hotkey-overlay-title="Decrease window width"  { set-column-width "+1%"; }
+    Mod+Touchpadscrollright hotkey-overlay-title="Increase window width"   { set-column-width "-1%"; }
+    Mod+Touchpadscrolldown  hotkey-overlay-title="Increase window height"  { set-window-height "+1%"; }
+    Mod+Touchpadscrollup    hotkey-overlay-title="Decrease window height" { set-window-height "-1%"; }
+
+    Mod+R        hotkey-overlay-title="Cycle through preset window widths"  { switch-preset-column-width; }
+    Mod+T        hotkey-overlay-title="Cycle through preset window heights" { switch-preset-window-height; }
+    Mod+Shift+R  hotkey-overlay-title="Reset window height"      { reset-window-height; }
+
+    Mod+M       hotkey-overlay-title="Maximize window"            { maximize-column; }
+    Mod+Shift+M hotkey-overlay-title="Toggle fullscreen"            { fullscreen-window; }
+    Mod+Ctrl+M  hotkey-overlay-title="Toggle windowed fullscreen (fake fullscreen)"      { toggle-windowed-fullscreen; }
+    Mod+Alt+M   hotkey-overlay-title="Maximize window to screen edges" { maximize-window-to-edges; }
+
+// ==============
+// tabbed windows
+// ==============
+    Mod+P hotkey-overlay-title="Toggle tabbed layout"               { toggle-column-tabbed-display; }
+    Mod+U hotkey-overlay-title="Add window from the right"            { consume-window-into-column; }
+    Mod+I hotkey-overlay-title="Expel window to the right"           { expel-window-from-column; }
+    Mod+Y hotkey-overlay-title="Add or expel window on the left" { consume-or-expel-window-left; }
+    Mod+O hotkey-overlay-title="Add or expel window on the right"   { consume-or-expel-window-right; }
+
+// ========
+// floating
+// ========
+    Mod+F       hotkey-overlay-title="Toggle floating window"         { toggle-window-floating; }
+    Mod+Shift+F hotkey-overlay-title="Switch focus between floating and tiled windows" { switch-focus-between-floating-and-tiling; }
+
+// =============
+// miscellaneous
+// =============
+    Mod+Q           hotkey-overlay-title="Close window" repeat=false { close-window; }
+    Mod+Escape      hotkey-overlay-title="Toggle overview"  repeat=false { toggle-overview; }
+    Mod+Ctrl+Escape hotkey-overlay-title="Quit Niri"     repeat=false { quit; }
+    Mod+F1          hotkey-overlay-title="Search keyboard shortcuts"  repeat=false { spawn-sh "kitty --class niri-keys-search ~/.config/niri/scripts/cheatsheet_niri.sh"; }
+
+// ============
+// applications
+// ============
+    Mod+Return  hotkey-overlay-title="Terminal"               repeat=false { spawn-sh "kitty"; }
+    Mod+B       hotkey-overlay-title="Brave Origin"          repeat=false { spawn "brave-origin"; }
+    Mod+Shift+B hotkey-overlay-title="Firefox"                repeat=false { spawn "firefox"; }
+    Mod+E       hotkey-overlay-title="File manager" repeat=false { spawn "dolphin"; }
+
+// =============
+// noctalia
+// =============
+    Mod+Space        hotkey-overlay-title="Open application launcher"           repeat=false { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Shift+Escape hotkey-overlay-title="Open session menu"                     repeat=false { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+Shift+L      hotkey-overlay-title="Lock screen"                        repeat=false { spawn-sh "noctalia msg session lock"; }
+    Mod+N            hotkey-overlay-title="Open notification center"           repeat=false { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+    Mod+Shift+N      hotkey-overlay-title="Clear all notifications"          repeat=false { spawn-sh "noctalia msg notification-clear-history"; }
+    Mod+Shift+C      hotkey-overlay-title="Open control center"                  repeat=false { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Ctrl+C       hotkey-overlay-title="Open calendar"                         repeat=false { spawn-sh "noctalia msg panel-toggle control-center calendar"; }
+    Mod+W            hotkey-overlay-title="Open wallpaper picker"      repeat=false { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+Shift+W      hotkey-overlay-title="Switch to a random wallpaper" repeat=false { spawn-sh "noctalia msg wallpaper-random"; }
+    Mod+Ctrl+W       hotkey-overlay-title="Download wallpaper from Wallhaven" repeat=false { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
+    Mod+Z            hotkey-overlay-title="Toggle caffeine mode"                        repeat=false { spawn-sh "noctalia msg caffeine-toggle"; }
+    Mod+Shift+Z      hotkey-overlay-title="Open clipboard"                       repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+X            hotkey-overlay-title="Toggle status bar"                 repeat=false { spawn-sh "noctalia msg bar-toggle"; }
+    Mod+Shift+X      hotkey-overlay-title="Open Noctalia settings"          repeat=false { spawn-sh "noctalia msg settings-toggle"; }
+
+// ==========
+// multimedia
+// ==========
+    Xf86audioraisevolume hotkey-overlay-title="Increase volume" allow-when-locked=true { spawn-sh "noctalia msg volume-up 5" ; }
+    Xf86audiolowervolume hotkey-overlay-title="Decrease volume" allow-when-locked=true { spawn-sh "noctalia msg volume-down 5"; }
+
+    Xf86audiomute    hotkey-overlay-title="Toggle audio mute"   repeat=false allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    Xf86audiomicmute hotkey-overlay-title="Toggle microphone mute" repeat=false allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+
+    Xf86monbrightnessup   hotkey-overlay-title="Increase brightness" allow-when-locked=true { spawn-sh "noctalia msg brightness-up 5"; }
+    Xf86monbrightnessdown hotkey-overlay-title="Decrease brightness" allow-when-locked=true { spawn-sh "noctalia msg brightness-down 5"; }
+
+    Xf86audioplay  hotkey-overlay-title="Play/pause media" repeat=false allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    Xf86audiostop  hotkey-overlay-title="Stop media playback"           repeat=false allow-when-locked=true { spawn-sh "noctalia msg media stop"; }
+    Xf86audioprev  hotkey-overlay-title="Previous track"               repeat=false allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    Xf86audionext  hotkey-overlay-title="Next track"              repeat=false allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+
+    Print       hotkey-overlay-title="Capture window screenshot"       repeat=false { screenshot-window; }
+    Shift+Print hotkey-overlay-title="Capture screen screenshot"      repeat=false { screenshot-screen; }
+    Ctrl+Print  hotkey-overlay-title="Capture selected area" repeat=false { screenshot; }
+
+}
+
+  //////////////////////
+ /// RECENT WINDOWS ///
+//////////////////////
+
+recent-windows {
+
+    binds {
+        Super+Tab       hotkey-overlay-title="Switch to next window (all apps)"         { next-window     scope="all"; }
+        Super+Shift+Tab hotkey-overlay-title="Switch to previous window (all apps)"          { previous-window scope="all"; }
+        Alt+Tab         hotkey-overlay-title="Switch to next window in the same app" { next-window     scope="all" filter="app-id"; }
+        Alt+Shift+Tab   hotkey-overlay-title="Switch to previous window in the same app"  { previous-window scope="all" filter="app-id"; }
+    }
+
+}

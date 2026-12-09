@@ -1,0 +1,136 @@
+  //////////////
+ /// LAYOUT ///
+//////////////
+
+layout {
+    gaps 8
+    center-focused-column "never"
+    always-center-single-column
+    // empty-workspace-above-first
+    default-column-display "normal"
+
+    preset-column-widths {
+        proportion 0.33
+        proportion 0.50
+        proportion 0.67
+    }
+
+    default-column-width {}
+
+    preset-window-heights {
+        proportion 0.25
+        proportion 0.50
+        proportion 0.75
+        proportion 1.00
+    }
+
+    focus-ring {
+        off
+        width 3
+        active-gradient from="#004687" to="#00ffd2" angle=45
+        inactive-gradient from="#888888" to="#444444" angle=45
+        urgent-gradient from="#930000" to="#ffb4ab" angle=45
+    }
+
+    border {
+        // off
+        width 3
+        active-gradient from="#004687" to="#00ffd2" angle=135 in="oklch shorter hue"
+        inactive-gradient from="#888888" to="#444444" angle=135 in="oklch shorter hue"
+        urgent-gradient from="#930000" to="#ffb4ab" angle=135 in="oklch shorter hue"
+    }
+
+    shadow {
+        on
+        softness 16
+        spread 0
+        offset x=8 y=8
+        draw-behind-window false
+        color "#000000"
+    }
+
+    tab-indicator {
+        // off
+        // hide-when-single-tab
+        place-within-column
+        gap 8
+        width 8
+        length total-proportion=0.5
+        position "left"
+        gaps-between-tabs 4
+        corner-radius 4
+        active-gradient from="#004687" to="#00ffd2" angle=0 in="oklch shorter hue"
+        inactive-gradient from="#888888" to="#444444" angle=0 in="oklch shorter hue"
+        urgent-gradient from="#930000" to="#ffb4ab" angle=0 in="oklch shorter hue"
+    }
+
+    insert-hint {
+        // off
+        gradient from="#00468788" to="#00ffd288" angle=45 in="oklch shorter hue"
+    }
+
+    struts {
+        left 2
+        right 2
+        top 2
+        bottom 2
+    }
+
+    background-color "transparent"
+}
+
+  //////////////////////
+ /// RECENT WINDOWS ///
+//////////////////////
+
+recent-windows {
+
+    // off
+    debounce-ms 1000
+    open-delay-ms 100
+
+    highlight {
+        active-color "#00ffffff"
+        urgent-color "#ffb4abff"
+        padding 16
+        corner-radius 8
+    }
+
+    previews {
+        max-height 516
+        max-scale 0.5
+    }
+
+}
+
+  ///////////////
+ /// INCLUDE ///
+///////////////
+
+include "./conf.d/input.kdl"
+
+include "./conf.d/outputs.kdl"
+
+include "./conf.d/switch-events.kdl"
+
+include "./conf.d/named_workspaces.kdl"
+
+include "./conf.d/miscellaneous.kdl"
+
+include "./conf.d/animations.kdl"
+
+include "./conf.d/gestures.kdl"
+
+include "./conf.d/window_rules.kdl"
+
+include "./conf.d/layer_rules.kdl"
+
+include "./conf.d/debug_options.kdl"
+
+include "./conf.d/binds.kdl"
+
+  ////////////////
+ /// NOCTALIA ///
+////////////////
+
+include optional=true "./noctalia.kdl"
