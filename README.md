@@ -67,7 +67,7 @@ To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 | Terminals | Alacritty and Kitty configuration, Fastfetch |
 | Desktop | Niri defaults with unmanaged `custom/` fragments, Noctalia left bar and theme templates |
 | Fonts | Nerdwand Mono user install, Fontconfig preference, desktop font hook |
-| Desktop integration | Managed `mimeapps.list`, Niri portal preferences |
+| Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Edge Wayland launcher |
 | Personal tools | Opt-in Proton Pass CLI installer |
 
 ## Noctalia desktop defaults
@@ -216,6 +216,22 @@ After applying, check with `xdg-mime query default text/plain` or
 `gio mime application/pdf`, and open a web link, `.txt` file, and PDF from
 the desktop. If the results disagree, check for a desktop-specific file such
 as `~/.config/niri-mimeapps.list` that can take precedence.
+
+## Microsoft Edge
+
+Chezmoi deploys two user-level helpers only when the Edge package is
+present: `~/.local/bin/microsoft-edge-stable` adds
+`--ozone-platform=wayland` for terminal and other bare-name launches,
+and `~/.local/share/applications/microsoft-edge.desktop` adds the same
+flag to the packaged entry so launcher and link launches stay native
+instead of using XWayland. Both are skipped when
+`/usr/bin/microsoft-edge-stable` is absent.
+
+The Edge RPM launcher ignores `~/.config/microsoft-edge-stable-flags.conf`,
+so a flags file has no effect on Tumbleweed. Debloat and telemetry policy
+is system-wide and owned by the nlzOS installer at
+`/etc/opt/edge/policies/managed/nlzos.json`; these dotfiles do not manage
+Edge policies.
 
 ## Shell
 

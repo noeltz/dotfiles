@@ -9,6 +9,10 @@ thoughts/**
 .local/bin/nlzos-personal
 .local/bin/nlzos-personal/**
 {{- end }}
+{{- if not (lookPath "microsoft-edge-stable") }}
+.local/bin/microsoft-edge-stable
+.local/share/applications/microsoft-edge.desktop
+{{- end }}
 {{- if ne .chezmoi.os "linux" }}
 set-desktop-fonts.sh
 .chezmoiscripts/set-desktop-fonts.sh
