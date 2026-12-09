@@ -1,5 +1,24 @@
 [shell]
 font_family = "Nerdwand Mono"
+settings_show_advanced = true
+
+    [shell.launcher]
+    search_position = "top"
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "faithful"
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+transition = [ "fade" ]
+
+    [wallpaper.default]
+    path = "~/Pictures/Wallpapers/default-bg.jpg"
+
+    [wallpaper.last]
+    path = "~/Pictures/Wallpapers/default-bg.jpg"
 
 [bar.default]
 position = "left"
@@ -21,15 +40,53 @@ reserve_space = true
 font_family = "Nerdwand Mono"
 start = ["launcher", "workspaces", "active_window"]
 center = ["media", "clock"]
-end = ["tray", "clipboard", "notifications", "network", "bluetooth", "battery", "control-center"]
+end = [ "tray", "clipboard", "group:g1", "control-center" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "notifications", "network", "bluetooth", "battery" ]
+    opacity = 1.0
+    padding = 6.0
+    radius = 2.0
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[desktop_widgets]
+enabled = false
 
 [widget.workspaces]
-style = "regular"
+active_pill_size = 1.0
+empty_color = "on_primary_container"
 show_labels = false
-hide_when_empty = false
 
 [widget.clock]
 anchor = true
+capsule = false
+font_scale = 1.1
+
+[widget.control-center]
+glyph = "settings"
 
 [widget.media]
 hide_when_no_media = true
