@@ -15,13 +15,14 @@ builtin_ids = [
     "starship",
     "wezterm"
 ]
-community_ids = [ "vivaldi", "zed", "papirus-icons", "yazi", "brave", "brave-origin", "micro", "opencode" ]
+community_ids = [ "vivaldi", "zed", "yazi", "brave", "brave-origin", "micro", "opencode" ]
 
 
 [theme.templates.user.chromium-colors]
 input_path = "templates/chromium-colors/chromium-colors.colors"
 output_path = "$XDG_DATA_HOME/color-schemes/chromium.json"
 post_hook = 'brave-origin --refresh-platform-policy --no-startup-window'
+hook_async = true
 
 [theme.templates.user.qtengine]
 input_path = "templates/qtengine/qtengine.colors"
@@ -36,4 +37,4 @@ output_path = "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/noctalia.theme"
 [theme.templates.user.gtkreload]
 input_path = '/dev/null'
 output_path = '/dev/null'
-post_hook = '$XDG_BIN_HOME/gtkreload'
+#post_hook = '$XDG_BIN_HOME/gtkreload'
