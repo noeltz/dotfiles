@@ -1,4 +1,5 @@
-# A two-line prompt with terminal colors or the active Matugen palette.
+# A two-line prompt using terminal ANSI colors, so it follows the active
+# Noctalia palette.
 add_newline = false
 command_timeout = 500
 format = """\
