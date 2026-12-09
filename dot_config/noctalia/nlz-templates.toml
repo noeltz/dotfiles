@@ -1,0 +1,39 @@
+[theme.templates]
+enable_builtin_templates   = true
+enable_community_templates = true
+builtin_ids = [
+    "alacritty",
+    "btop",
+    "cava",
+    "gtk3",
+    "gtk4",
+    "ghostty",
+    "helix",
+    "kcolorscheme",
+    "kitty",
+    "niri",
+    "starship",
+    "wezterm"
+]
+community_ids = [ "vivaldi", "zed", "papirus-icons", "yazi", "brave", "brave-origin", "micro", "opencode" ]
+
+
+[theme.templates.user.chromium-colors]
+input_path = "templates/chromium-colors/chromium-colors.colors"
+output_path = "$XDG_DATA_HOME/color-schemes/chromium.json"
+post_hook = 'brave-origin --refresh-platform-policy --no-startup-window'
+
+[theme.templates.user.qtengine]
+input_path = "templates/qtengine/qtengine.colors"
+output_path = "$XDG_DATA_HOME/color-schemes/NoctaliaQtEngine.colors"
+post_hook = "bash '{{ config_dir }}/templates/qtengine/apply.sh'"
+hook_async = false
+
+[theme.templates.user.kwrite]
+input_path = "templates/kwrite/noctalia.theme"
+output_path = "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/noctalia.theme"
+
+[theme.templates.user.gtkreload]
+input_path = '/dev/null'
+output_path = '/dev/null'
+post_hook = '$XDG_BIN_HOME/gtkreload'

@@ -1,5 +1,0 @@
-[theme.templates.user.qtengine]
-input_path = "templates/qtengine/qtengine.colors"
-output_path = "$XDG_DATA_HOME/color-schemes/NoctaliaQtEngine.colors"
-post_hook = "bash '{{ config_dir }}/templates/qtengine/apply.sh'"
-hook_async = false
