@@ -3,7 +3,7 @@
 /////////////////////
 
 window-rule {
-    geometry-corner-radius 8 8 8 8
+    geometry-corner-radius 2 2 2 2
     clip-to-geometry true
     draw-border-with-background false
     background-effect {
@@ -11,7 +11,7 @@ window-rule {
         blur true
     }
     popups {
-        geometry-corner-radius 4
+        geometry-corner-radius 2
         background-effect {
             // xray false
             blur true
@@ -32,7 +32,7 @@ window-rule {
 window-rule {
     match is-floating=true
     opacity 1.0
-    geometry-corner-radius 4
+    geometry-corner-radius 2
     border {
         width 2
     }

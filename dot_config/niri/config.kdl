@@ -58,7 +58,7 @@ layout {
         length total-proportion=0.5
         position "left"
         gaps-between-tabs 4
-        corner-radius 4
+        corner-radius 2
         active-gradient from="#004687" to="#00ffd2" angle=0 in="oklch shorter hue"
         inactive-gradient from="#888888" to="#444444" angle=0 in="oklch shorter hue"
         urgent-gradient from="#930000" to="#ffb4ab" angle=0 in="oklch shorter hue"
@@ -93,7 +93,7 @@ recent-windows {
         active-color "#00ffffff"
         urgent-color "#ffb4abff"
         padding 16
-        corner-radius 8
+        corner-radius 2
     }
 
     previews {
