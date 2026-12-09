@@ -1,11 +1,15 @@
-# Dotfiles
+# dotfiles
 
-Reusable, chezmoi-managed user settings. You can use them on nlzOS or another
-distribution without running the nlzOS installer. Install the tools you want
-through your own distribution. These dotfiles do not install system packages
-or enable services on their own.
+Reusable, chezmoi-managed user settings for nlzOS and other Linux systems.
 
-## Connect to chezmoi
+Use them on nlzOS or another distribution without running the nlzOS
+installer. Install the tools you want through your own distribution; these
+dotfiles do not install system packages or enable services on their own.
+
+Related repositories: [nlzOS](https://github.com/noeltz/nlzOS) and
+[nlzOS-packages](https://github.com/noeltz/nlzOS-packages).
+
+## Quick start
 
 If you don't already have a source checkout, run:
 
@@ -13,18 +17,23 @@ If you don't already have a source checkout, run:
 chezmoi init https://github.com/noeltz/dotfiles.git
 ```
 
-This connects the source without applying it. Review `chezmoi diff`, back up
-any local edits, and start with individual files, for example
-`chezmoi apply ~/.config/starship.toml`. If you already manage dotfiles from
-another repo, keep that source intact and review this repo separately.
+This connects the source without applying it.
 
-Chezmoi deploys all **public** configuration files without opt-in, regardless
-of OS or nlzOS package profile. Runtime hooks only run where supported and
-skip integrations whose prerequisites are missing.
+> [!WARNING]
+> Review `chezmoi diff` and back up any local edits before the first apply.
+> Start with individual files, for example
+> `chezmoi apply ~/.config/starship.toml`. If you already manage dotfiles
+> from another repo, keep that source intact and review this repo
+> separately.
 
-Private `nlzos-personal` targets are available only in ordinary, non-bootstrap
-chezmoi use and require explicit opt-in. Run `chezmoi edit-config` and add
-this setting to the existing `[data]` table (or create it if absent):
+Chezmoi deploys all **public** configuration files without opt-in,
+regardless of OS or nlzOS package profile. Runtime hooks only run where
+supported and skip integrations whose prerequisites are missing.
+
+Private `nlzos-personal` targets are available only in ordinary,
+non-bootstrap chezmoi use and require explicit opt-in. Run
+`chezmoi edit-config` and add this setting to the existing `[data]` table
+(or create it if absent):
 
 ```toml
 [data]
@@ -35,60 +44,69 @@ Review `chezmoi diff`, then run `chezmoi apply`. Personal additions are safe
 to publish and use separate paths under `~/.local/bin/nlzos-personal/`;
 they do not replace public files. Do not store secrets there.
 
-The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses the
-latest default branch. It applies the same public CLI and desktop defaults
-and applicable hooks once per installer run, even on a CLI-only install.
-It overwrites managed files without deleting unrelated files, then
-discards the temporary checkout and state. It skips users who already have a
-source directory. Personal additions are never applied by bootstrap.
-The installer sets `NLZOS_DOTFILES_PROFILE=bootstrap` to enforce that boundary.
-The installer no longer passes the legacy `NLZOS_CLI`, `NLZOS_DESKTOP`, and
-`NLZOS_DESKTOP_SHELL` selectors. Installer and dotfiles releases must be
-coordinated: bootstrap fetches the latest default branch, not a local checkout.
+## Daily usage
+
+Apply changes with `chezmoi apply`; re-running only touches managed files.
+Keep personal edits out of the managed `nlzos/` directories and shared
+config files so they survive an explicit dotfiles reapply.
+
+- Shell: aliases and keybindings belong in unmanaged
+  `~/.config/zsh/local.zsh`.
+- Niri: personal shortcuts and displays belong in unmanaged
+  `~/.config/niri/custom/binds.kdl` and `custom/outputs.kdl`.
+- Noctalia: overrides belong in unmanaged
+  `~/.config/noctalia/90-local.toml`.
+
+To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
+
+## What's included
+
+| Area | What you get |
+|---|---|
+| Shell and prompt | Zsh with a Starship prompt, optional Sheldon plugin bundles, Micro as `EDITOR` when unset |
+| Terminals | Alacritty and Kitty configuration, Fastfetch |
+| Desktop | Niri defaults with unmanaged `custom/` fragments, Noctalia left bar and theme templates |
+| Fonts | Nerdwand Mono user install, Fontconfig preference, desktop font hook |
+| Desktop integration | Managed `mimeapps.list`, Niri portal preferences |
+| Personal tools | Opt-in Proton Pass CLI installer |
 
 ## Noctalia desktop defaults
 
-Noctalia is the only public desktop setup. The previous shell and font
-opt-ins (`nlzosDesktopShell` and `nlzosDesktopFonts`) are no longer used.
-Deploying the configuration does not install or activate desktop apps.
-
-The old DMS and Dux Search configs and service, DMS-specific Niri bindings,
-Matugen templates, and DMS state seed are no longer deployed. Alacritty,
-Kitty, and Micro no longer load DMS-generated themes. If you already use
-Dux, stop DMS and remove its startup wiring (such as a Niri or systemd
-autostart entry) before applying the new Niri config. Chezmoi does not
-disable services or delete existing Dux files or state; those are left for
-manual cleanup.
+Noctalia is the only public desktop setup. Deploying the configuration does
+not install or activate desktop apps.
 
 The bundled wallpaper at `~/Pictures/Wallpapers/default-bg.jpg` remains a
-public asset. Chezmoi creates it if absent but does not select it as wallpaper.
+public asset. Chezmoi creates it if absent but does not select it as
+wallpaper.
 
 The login greeter is separate from the Noctalia shell. nlzOS configures
 tuigreet through system-owned greetd settings and launches the packaged
-`niri-session`. These dotfiles start Noctalia only after Niri starts; they do
-not configure `/etc/greetd`.
+`niri-session`. These dotfiles start Noctalia only after Niri starts; they
+do not configure `/etc/greetd`.
 
-Noctalia loads the managed `~/.config/noctalia/10-nlzos-bar.toml` automatically.
-It sets a compact left bar with square-ish capsules and Nerdwand Mono for
-the shell and bar. An unmanaged `90-local.toml` in the same directory can
-override these defaults. GUI overrides in `~/.local/state/noctalia/settings.toml`
-load last and are not managed by chezmoi.
+Noctalia loads the managed `~/.config/noctalia/10-nlzos-bar.toml`
+automatically. It sets a compact left bar with square-ish capsules and
+Nerdwand Mono for the shell and bar. An unmanaged `90-local.toml` in the
+same directory can override these defaults. GUI overrides in
+`~/.local/state/noctalia/settings.toml` load last and are not managed by
+chezmoi.
 
 If you already have a handwritten `bar.toml`, compare it with the managed
-defaults before adopting them: it sorts later and can mask changes from this
-repo. Back it up outside the Noctalia config directory and keep any intentional
-differences in `90-local.toml`. Chezmoi does not remove the old file.
+defaults before adopting them: it sorts later and can mask changes from
+this repo. Back it up outside the Noctalia config directory and keep any
+intentional differences in `90-local.toml`. Chezmoi does not remove the old
+file.
 
 ### Live QtEngine colors
 
-Chezmoi deploys the bundled Noctalia template regardless of profile, without
-a catalog download. No opt-in is needed. Deployment does not install or start
-Noctalia or QtEngine. At runtime, the hook requires QtEngine selected in the
-session and `jq`.
-Back up any existing `~/.config/qtengine/config.json` before applying. Reapply
-the palette in Noctalia and verify `NoctaliaQtEngine.colors` exists in the XDG
-data `color-schemes` directory before opening Qt apps. The template updates
-only QtEngine's scheme selection and refreshes its config after rendering so
+Chezmoi deploys the bundled Noctalia template regardless of profile,
+without a catalog download. No opt-in is needed. Deployment does not install
+or start Noctalia or QtEngine. At runtime, the hook requires QtEngine
+selected in the session and `jq`. Back up any existing
+`~/.config/qtengine/config.json` before applying. Reapply the palette in
+Noctalia and verify `NoctaliaQtEngine.colors` exists in the XDG data
+`color-schemes` directory before opening Qt apps. The template updates only
+QtEngine's scheme selection and refreshes its config after rendering so
 running Qt apps can reload the palette.
 
 To opt out, add this to an unmanaged `~/.config/noctalia/90-local.toml`:
@@ -99,7 +117,7 @@ enabled = false
 ```
 
 Then restore the previous `theme.colorScheme` without discarding unrelated
-QtEngine settings. The old `nlzosQtEngineTheme` chezmoi key is no longer used.
+QtEngine settings.
 
 ### KWrite editor colors
 
@@ -111,18 +129,56 @@ KWrite after palette changes to pick up the regenerated theme.
 
 To opt out, switch KWrite back to **Automatic Selection** first, then set
 `enabled = false` under `[theme.templates.user.kwrite]` in your unmanaged
-`~/.config/noctalia/90-local.toml`. You can then remove `noctalia.theme` from
-`org.kde.syntax-highlighting/themes/` in your XDG data directory.
+`~/.config/noctalia/90-local.toml`. You can then remove `noctalia.theme`
+from `org.kde.syntax-highlighting/themes/` in your XDG data directory.
+
+## Niri
+
+Under `~/.config/niri/`, `config.kdl` loads the managed `nlzos/` defaults,
+including the German keyboard layout and shared navigation and app
+shortcuts. Niri starts Noctalia and opens its launcher with `Mod+Space`. It
+loads optional `custom/` fragments last. Put personal shortcuts in
+`custom/binds.kdl` and machine-specific displays in `custom/outputs.kdl`.
+For example:
+
+```kdl
+binds {
+    Mod+B { spawn "firefox"; }
+}
+```
+
+Chezmoi does not manage `custom/`. Keep personal edits out of `nlzos/` so
+they survive an explicit dotfiles reapply.
+
+The shared Noctalia shortcuts use `Mod+L` to lock, `Mod+V` for clipboard,
+and Print, Ctrl+Print, and Shift+Print for fullscreen, region, and window
+screenshots. Fullscreen captures the focused monitor and window captures
+the focused window; capture requires supported compositor protocols.
+Hardware volume, mute, microphone mute, media playback/track, and
+brightness keys are available while locked; clipboard and screenshots are
+not. Media keys target an MPRIS player, and brightness depends on supported
+hardware and permissions. These shortcuts do not configure idle, suspend,
+or DDC/CI.
+
+The Niri-specific portal preferences select KDE for file choosing, GNOME
+for screen casting, GTK for access and notifications, and GNOME Keyring for
+secrets. Screen casting requires the appropriate Niri session environment
+and PipeWire. Backend preferences do not guarantee runtime fallback,
+RemoteDesktop, or remote input. KDE portal dependencies do not mean a
+Plasma desktop is started. GNOME Keyring is the selected secret service;
+the KWallet bridge setting disables KSecretD rather than migrating existing
+wallets.
 
 ## Fonts
 
-nlzOS bootstrap does not install Nerdwand Mono. On ordinary Linux applies, the
-dotfiles hook reuses an existing system or user copy. Otherwise, it installs
-the latest upstream TTFs into
-`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo. The
-fallback needs `curl`, `unzip`, and Fontconfig and is disabled during nlzOS
-bootstrap. Old user copies are not removed and may still be selected. Check
-the selected file with `fc-match -f '%{file}\n' 'Nerdwand Mono'`.
+nlzOS bootstrap does not install Nerdwand Mono. On ordinary Linux applies,
+the dotfiles hook reuses an existing system or user copy. Otherwise, it
+installs the latest upstream TTFs into
+`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo.
+The fallback needs `curl`, `unzip`, and Fontconfig and is disabled during
+nlzOS bootstrap. Old user copies are not removed and may still be selected.
+Check the selected file with
+`fc-match -f '%{file}\n' 'Nerdwand Mono'`.
 
 On Linux, the automatic desktop font hook sets GSettings, GTK 3/4, and
 QtEngine font families where supported, without replacing existing themes
@@ -131,105 +187,68 @@ independently. GTK integration needs `gsettings`, the GNOME desktop schema,
 and a usable user D-Bus; Qt integration needs QtEngine and `jq`. Missing
 prerequisites skip only the affected integration. Qt applications need
 QtEngine selected in their session to use its settings. The public
-Fontconfig file prefers Nerdwand Mono for generic `monospace` requests while
-retaining fallback fonts. Alacritty and Kitty set the font explicitly.
+Fontconfig file prefers Nerdwand Mono for generic `monospace` requests
+while retaining fallback fonts. Alacritty and Kitty set the font explicitly.
 These are per-user settings and do not change the greeter.
 
-Shell, prompt, Kitty and Fastfetch settings can be used independently of Niri
-and Noctalia. Review the desktop-wide environment file before applying it on
-other desktops. Generated themes, machine-specific state and secrets stay
-outside the repo.
+Shell, prompt, Kitty and Fastfetch settings can be used independently of
+Niri and Noctalia. Review the desktop-wide environment file before applying
+it on other desktops. Generated themes, machine-specific state and secrets
+stay outside the repo.
 
-## Niri customization
-
-Under `~/.config/niri/`, `config.kdl` loads the managed `nlzos/` defaults,
-including the German keyboard layout and shared navigation and app shortcuts.
-Niri starts Noctalia and opens its launcher with `Mod+Space`. It loads
-optional `custom/` fragments last. Put personal
-shortcuts in `custom/binds.kdl` and machine-specific displays in
-`custom/outputs.kdl`. For example:
-
-```kdl
-binds {
-    Mod+B { spawn "firefox"; }
-}
-```
-
-Chezmoi does not manage `custom/`. Keep personal edits
-out of `nlzos/` so they survive an explicit dotfiles reapply.
-
-The shared Noctalia shortcuts use `Mod+L` to lock, `Mod+V` for clipboard,
-and Print, Ctrl+Print, and Shift+Print for fullscreen, region, and window
-screenshots. Fullscreen captures the focused monitor and window captures the
-focused window; capture requires supported compositor protocols. Hardware
-volume, mute, microphone mute, media playback/track, and brightness keys are
-available while locked; clipboard and screenshots are not. Media keys target
-an MPRIS player, and brightness depends on supported hardware and permissions.
-These shortcuts do not configure idle, suspend, or DDC/CI.
-
-The Niri-specific portal preferences select KDE for file choosing, GNOME for
-screen casting, GTK for access and notifications, and GNOME Keyring for secrets.
-Screen casting requires the appropriate Niri session environment and PipeWire.
-Backend preferences do not guarantee runtime fallback, RemoteDesktop, or remote
-input. KDE portal dependencies do not mean a Plasma desktop is started.
-GNOME Keyring is the selected secret service; the KWallet bridge setting disables
-KSecretD rather than migrating existing wallets.
-
-## Optional personal tools
-
-Proton Pass CLI is not part of the nlzOS bootstrap. Explicit personal opt-in
-deploys the executable wrapper, but does not run it. To install the CLI,
-run `~/.local/bin/nlzos-personal/install-proton-pass-cli` yourself. The wrapper
-downloads Proton's official installer over HTTPS and runs it with the target
-set to `~/.local/bin`, without requiring a system-wide install or sudo.
-
-## Desktop file associations
+## File associations
 
 Chezmoi manages the entire `~/.config/mimeapps.list` from
 `dot_config/mimeapps.list`. It prefers Brave Origin for web links and HTML
-(Firefox is the fallback), KWrite for text and source files, Okular for PDF and
-supported ebooks, Dolphin for folders, Gwenview for images, Ark for archives,
-Audacious for audio, and Haruna for video with mpv as an alternative. `Mod+B`
-also launches Brave Origin.
+(Firefox is the fallback), KWrite for text and source files, Okular for PDF
+and supported ebooks, Dolphin for folders, Gwenview for images, Ark for
+archives, Audacious for audio, and Haruna for video with mpv as an
+alternative. `Mod+B` also launches Brave Origin.
 
 Back up any existing `mimeapps.list` before the first apply and inspect
 `chezmoi diff`. Port any preferences you want to keep into the source file,
 then run `chezmoi apply`. Change future defaults in the source file too:
-reapplying can overwrite changes made in desktop settings. To roll back, stop
-managing the target with `chezmoi forget ~/.config/mimeapps.list` and restore
-your backup.
+reapplying can overwrite changes made in desktop settings. To roll back,
+stop managing the target with `chezmoi forget ~/.config/mimeapps.list` and
+restore your backup.
 
 After applying, check with `xdg-mime query default text/plain` or
 `gio mime application/pdf`, and open a web link, `.txt` file, and PDF from
 the desktop. If the results disagree, check for a desktop-specific file such
 as `~/.config/niri-mimeapps.list` that can take precedence.
 
-## Zsh, Starship and Sheldon
+## Shell
+
+### Zsh and Starship
 
 Zsh uses Micro as `EDITOR` when it is unset or empty, including in terminals
-launched from Niri. An explicit `EDITOR` is preserved, and tools that honor an
-inherited `VISUAL` can still prefer it. Zsh initializes Starship without
+launched from Niri. An explicit `EDITOR` is preserved, and tools that honor
+an inherited `VISUAL` can still prefer it. Zsh initializes Starship without
 overriding `STARSHIP_CONFIG`.
 
 Kitty launches interactive Zsh without changing the account login shell.
-The prompt lives in `~/.config/starship.toml`; personal aliases or keybindings
-can go in unmanaged `~/.config/zsh/local.zsh`. With `fzf` installed, Ctrl+T
-inserts selected files into the current command, and Alt+C jumps to a
-directory. For example, type `python ` or `bash ` and press Ctrl+T to pick a
-script. Both pickers search below the current directory and use a compact
-list. They use `fd` when available (respecting its ignore rules), or `find`
-otherwise. With zoxide installed, `z` jumps to familiar directories and
-`zi` lets you pick one interactively. Approve a project's `.envrc` yourself
-with `direnv allow` only after reviewing it.
+The prompt lives in `~/.config/starship.toml`; personal aliases or
+keybindings can go in unmanaged `~/.config/zsh/local.zsh`. With `fzf`
+installed, Ctrl+T inserts selected files into the current command, and
+Alt+C jumps to a directory. For example, type `python ` or `bash ` and press
+Ctrl+T to pick a script. Both pickers search below the current directory and
+use a compact list. They use `fd` when available (respecting its ignore
+rules), or `find` otherwise. With zoxide installed, `z` jumps to familiar
+directories and `zi` lets you pick one interactively. Approve a project's
+`.envrc` yourself with `direnv allow` only after reviewing it.
+
+### Sheldon plugins
 
 After applying the dotfiles, run `~/.local/bin/nlzos-zsh-setup` once if you
 want the plugins. It fetches the latest commits from their upstream default
 branches and generates two local shell scripts for Zsh to load at startup.
 Open a fresh Zsh shell to load them. Run setup again to update the plugins,
-apply changes to `plugins.toml`, or rebuild after clearing Sheldon’s data
-or Zsh’s cache. Zsh reads the generated scripts directly, so opening a
-terminal requires no Sheldon process or network access. The shell and
-Starship also work before plugin setup.
+apply changes to `plugins.toml`, or rebuild after clearing Sheldon's data or
+Zsh's cache. Zsh reads the generated scripts directly, so opening a terminal
+requires no Sheldon process or network access. The shell and Starship also
+work before plugin setup.
+
+### Completion and pickers
 
 The bundle adds extra completions before Zsh initializes its completion
 system. With `fzf` installed, type `cd ` or `cd path/` and press Tab for a
@@ -237,9 +256,10 @@ compact, searchable list of matching directories. Use the arrow keys or
 type to filter, then press Enter to insert the selection. Without `fzf`,
 Tab uses Zsh's native completion menu. Autosuggestions and command
 highlighting load once the interactive line editor is idle. Zsh audits
-completion directories on startup and
-reuses a compiled completion dump. History and generated files use XDG state
-and cache directories.
+completion directories on startup and reuses a compiled completion dump.
+History and generated files use XDG state and cache directories.
+
+### Prompt
 
 The prompt shows a shortened path and Git branch, with counts for changes
 when present. Slow commands and failures add their duration or exit code
@@ -248,3 +268,31 @@ environments, non-base Conda environments, and loaded direnv projects add
 short labels. Starship uses terminal colors. The shell caches Starship's
 initialization script and refreshes it when the executable changes.
 `STARSHIP_CONFIG` still takes precedence when set.
+
+## Personal tools
+
+Proton Pass CLI is not part of the nlzOS bootstrap. Explicit personal opt-in
+deploys the executable wrapper, but does not run it. To install the CLI, run
+`~/.local/bin/nlzos-personal/install-proton-pass-cli` yourself. The wrapper
+downloads Proton's official installer over HTTPS and runs it with the target
+set to `~/.local/bin`, without requiring a system-wide install or sudo.
+
+## How the nlzOS installer uses this repo
+
+The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses the latest
+default branch. It applies the same public CLI and desktop defaults and
+applicable hooks once per installer run, even on a CLI-only install. It
+overwrites managed files without deleting unrelated files, then discards
+the temporary checkout and state. It skips users who already have a source
+directory. Personal additions are never applied by bootstrap. The installer
+sets `NLZOS_DOTFILES_PROFILE=bootstrap` to enforce that boundary.
+
+Installer and dotfiles releases must be coordinated: bootstrap fetches the
+latest default branch, not a local checkout.
+
+## Notes for existing setups
+
+If you already use Dux, stop DMS and remove its startup wiring (such as a
+Niri or systemd autostart entry) before applying the new Niri config.
+Chezmoi does not disable services or delete existing Dux files or state;
+those are left for manual cleanup.
