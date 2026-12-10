@@ -21,7 +21,7 @@ community_ids = [ "vivaldi", "zed", "yazi", "brave", "brave-origin", "micro", "o
 [theme.templates.user.chromium-colors]
 input_path = "templates/chromium-colors/chromium-colors.colors"
 output_path = "$XDG_DATA_HOME/color-schemes/chromium.json"
-post_hook = 'brave-origin --refresh-platform-policy --no-startup-window'
+post_hook = "bash '{{ config_dir }}/templates/chromium-colors/apply.sh'"
 hook_async = true
 
 [theme.templates.user.qtengine]

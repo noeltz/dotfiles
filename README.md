@@ -132,6 +132,20 @@ To opt out, switch KWrite back to **Automatic Selection** first, then set
 `~/.config/noctalia/90-local.toml`. You can then remove `noctalia.theme`
 from `org.kde.syntax-highlighting/themes/` in your XDG data directory.
 
+### Browser colors
+
+Noctalia renders the palette's secondary color into
+`color-schemes/chromium.json`. The `chromium-colors` hook then writes that
+color into the `color.json` policy file of each installed Chromium-family
+browser and asks running browsers to reload their policy. `02_browser_theme.sh`
+in the nlzOS installer creates those policy files and hands them to the
+desktop user, so palette changes need no elevation; a browser the installer
+did not prepare is skipped.
+
+Chromium, Chrome, and Brave apply the color. Microsoft Edge reports
+`BrowserThemeColor` as an unknown policy on Linux, so its `color.json` has no
+effect there until Edge implements the policy.
+
 ## Niri
 
 Under `~/.config/niri/`, `config.kdl` loads the managed `nlzos/` defaults,
