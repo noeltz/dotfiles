@@ -4,6 +4,7 @@
 
 spawn-sh-at-startup "noctalia"
 // spawn-sh-at-startup "~/.config/scripts/setup_portals_niri.sh"
+spawn-sh-at-startup "python3 ~/.config/niri/scripts/niri_tilemod.py"
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
