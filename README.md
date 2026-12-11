@@ -128,6 +128,20 @@ enabled = false
 Then restore the previous `theme.colorScheme` without discarding unrelated
 QtEngine settings.
 
+### File dialogs
+
+QtEngine's platform theme provides no native file dialog, so Qt apps fall
+back to `QFileDialog`, which ignores `kdeglobals`. The dotfiles hook sets
+`misc.dialogTheme = "kde"` in `~/.config/qtengine/config.json`; Qt apps then
+use the KDE platform theme's `KFileWidget`, which reads
+`[KFileDialog Settings] Show hidden files=true` from `~/.config/kdeglobals`.
+Kate, KWrite, and other Qt apps show hidden files by default.
+
+To change it manually, toggle **Show Hidden Files** in the dialog's Options
+menu (the gear button), or edit both `misc.dialogTheme` and
+`[KFileDialog Settings] Show hidden files`. Restart running Qt apps after
+changing the dialog theme.
+
 ### KWrite editor colors
 
 Noctalia generates a separate `Noctalia` theme for KWrite's text area and
