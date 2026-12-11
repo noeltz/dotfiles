@@ -1,0 +1,10 @@
+[catalog.brave-ntp]
+name = "Brave NTP"
+category = "browser"
+
+[templates.brave-ntp]
+input_path = "ntp-prefs.json"
+output_path = "$XDG_DATA_HOME/nlzos/brave-ntp-prefs.json"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+hook_async = false
+requires_path = "~/.config/BraveSoftware/Brave-Origin"

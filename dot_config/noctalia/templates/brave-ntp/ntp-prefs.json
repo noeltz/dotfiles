@@ -1,0 +1,23 @@
+{
+  "brave": {
+    "new_tab_page": {
+      "background": {
+        "type": "color",
+        "random": false,
+        "selected_value": "{{colors.surface.default.hex}}"
+      },
+      "show_background_image": true,
+      "show_branded_background_image": false,
+      "hide_all_widgets": false,
+      "show_clock": true,
+      "show_stats": false,
+      "show_rewards": false,
+      "show_brave_vpn": false,
+      "show_brave_news": false,
+      "show_together": false
+    },
+    "today": {
+      "opted_in": false
+    }
+  }
+}

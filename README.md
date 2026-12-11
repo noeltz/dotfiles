@@ -171,6 +171,21 @@ Chromium, Chrome, and Brave apply the color. Microsoft Edge reports
 `BrowserThemeColor` as an unknown policy on Linux, so its `color.json` has no
 effect there until Edge implements the policy.
 
+### Brave Origin
+
+The community `brave-origin` Noctalia template paints the chrome UI and
+generates an NTP background image, but Brave uses its own background pref
+when the image toggle is off. The `brave-ntp` template sets
+`brave.new_tab_page.background` to the palette surface color, keeps the
+search box and clock, and hides stats, rewards, news, VPN, and Together
+widgets. Its hook writes `Preferences` only while Brave Origin is stopped;
+quit it and re-apply the theme after a palette change.
+
+Static privacy policies disable Rewards, Wallet, VPN, Leo, News, Talk, P3A,
+stats, and Web Discovery. The installer prepares
+`/etc/brave/policies/managed/brave-privacy.json`; the dotfiles hook fills
+it. Check `brave://policy` for the active set.
+
 ## Niri
 
 Under `~/.config/niri/`, `config.kdl` loads the managed `conf.d/` fragments,
