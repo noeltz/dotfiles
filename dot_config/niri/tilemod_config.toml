@@ -11,17 +11,3 @@ autostack_into_row_gaps = false # or true or "strict"
 right_to_left = false
 action_maximize = "MaximizeColumn" # or "MaximizeWindowToEdges" or "FullscreenWindow"
 disabled = false
-
-# Always stack 2x2x2x2... on workspace index 2
-[workspaces.idx.2]
-column_bounds = [1, 255] # Auto-stack active on all columns
-num_stack = 2
-
-# Open right-to-left on monitor named 'HDMI-A-5' and disable stacking
-[outputs.name.HDMI-A-5]
-right_to_left = true
-num_stack = 0
-
-# Disable tilemod on workspace with ID 3
-[workspaces.id.3]
-disabled=true
