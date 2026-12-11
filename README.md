@@ -97,15 +97,22 @@ this repo. Back it up outside the Noctalia config directory and keep any
 intentional differences in `90-local.toml`. Chezmoi does not remove the old
 file.
 
+While Noctalia is running, applying the dotfiles reapplies the theme
+templates from the current palette (`config-reload`, then `templates-apply`),
+so template or theme-config edits take effect without a manual reapply. If
+Noctalia is not running during the apply, reapply the palette in Noctalia.
+
 ### Live QtEngine colors
 
 Chezmoi deploys the bundled Noctalia template regardless of profile,
 without a catalog download. No opt-in is needed. Deployment does not install
 or start Noctalia or QtEngine. At runtime, the hook requires QtEngine
 selected in the session and `jq`. Back up any existing
-`~/.config/qtengine/config.json` before applying. Reapply the palette in
-Noctalia and verify `NoctaliaQtEngine.colors` exists in the XDG data
-`color-schemes` directory before opening Qt apps. The template updates only
+`~/.config/qtengine/config.json` before applying. While Noctalia is running,
+the apply hook reapplies the templates, so no manual reapply is needed; if
+Noctalia was not running during the apply, reapply the palette in Noctalia.
+Verify `NoctaliaQtEngine.colors` exists in the XDG data `color-schemes`
+directory before opening Qt apps. The template updates only
 QtEngine's scheme selection and refreshes its config after rendering so
 running Qt apps can reload the palette.
 
@@ -122,10 +129,12 @@ QtEngine settings.
 ### KWrite editor colors
 
 Noctalia generates a separate `Noctalia` theme for KWrite's text area and
-syntax highlighting. After applying the dotfiles, reapply the palette in
-Noctalia. In **Settings > Configure KWrite > Color Themes**, choose
-**Noctalia** as the default theme instead of Automatic Selection. Reopen
-KWrite after palette changes to pick up the regenerated theme.
+syntax highlighting. The apply hook regenerates it from the current palette
+while Noctalia is running; if Noctalia was not running during the apply,
+reapply the palette in Noctalia. In **Settings > Configure KWrite > Color
+Themes**, choose **Noctalia** as the default theme instead of Automatic
+Selection. Reopen KWrite after palette changes to pick up the regenerated
+theme.
 
 To opt out, switch KWrite back to **Automatic Selection** first, then set
 `enabled = false` under `[theme.templates.user.kwrite]` in your unmanaged
