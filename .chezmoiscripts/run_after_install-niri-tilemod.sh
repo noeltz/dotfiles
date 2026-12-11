@@ -1,7 +1,6 @@
 #!/bin/sh
 set -eu
 
-[ "${NLZOS_DOTFILES_PROFILE:-}" != bootstrap ] || exit 0
 [ "$(uname -s)" = Linux ] || exit 0
 for tool in curl sha256sum mktemp install date; do
     command -v "$tool" >/dev/null || exit 0
@@ -40,9 +39,13 @@ if [ -f "$destination" ]; then
     backup=$destination.$(date -u +%Y%m%d-%H%M%S).bak
     cp -p -- "$destination" "$backup"
     echo "niri_tilemod: backed up local copy to $backup" >&2
+    action=updated
+else
+    action=installed
 fi
 
 install -d -m 0755 -- "${destination%/*}"
 install -m 0755 -- "$tmp/upstream.py" "$destination"
 mkdir -p -- "${state%/*}"
 printf '%s\n' "$upstream_hash" > "$state"
+echo "niri_tilemod: ${action} from upstream" >&2
