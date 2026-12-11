@@ -179,7 +179,9 @@ when the image toggle is off. The `brave-ntp` template sets
 `brave.new_tab_page.background` to the palette surface color, keeps the
 search box and clock, and hides stats, rewards, news, VPN, and Together
 widgets. Its hook writes `Preferences` only while Brave Origin is stopped;
-quit it and re-apply the theme after a palette change.
+when it is running, the write is deferred until it exits, so the next launch
+uses the new color. The watcher logs to
+`~/.local/state/noctalia/brave-ntp/apply.log`.
 
 Static privacy policies disable Rewards, Wallet, VPN, Leo, News, Talk, P3A,
 stats, and Web Discovery. The installer prepares
