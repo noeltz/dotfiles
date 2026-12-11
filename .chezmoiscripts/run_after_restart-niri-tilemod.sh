@@ -9,9 +9,18 @@ done
 
 # Only an already-running instance is restarted; never start one outside a niri session.
 pat='^python3 .*niri_tilemod\.py'
-pgrep -f "$pat" >/dev/null 2>&1 || exit 0
-[ -n "${NIRI_SOCKET:-}" ] || exit 0
+if ! pgrep -f "$pat" >/dev/null 2>&1; then
+    echo 'niri_tilemod: not running, restart skipped' >&2
+    exit 0
+fi
+if [ -z "${NIRI_SOCKET:-}" ]; then
+    echo 'niri_tilemod: no NIRI_SOCKET, restart skipped' >&2
+    exit 0
+fi
 
 wrapper=${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/restart_tilemod_niri.sh
-[ -f "$wrapper" ] || exit 0
+if [ ! -f "$wrapper" ]; then
+    echo 'niri_tilemod: restart wrapper missing, skipped' >&2
+    exit 0
+fi
 sh "$wrapper" >&2 || echo 'niri_tilemod: restart failed' >&2

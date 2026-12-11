@@ -7,8 +7,14 @@ set -eu
 command -v noctalia >/dev/null || exit 0
 
 # No-op unless a Noctalia instance is running.
-noctalia msg color-scheme-get >/dev/null 2>&1 || exit 0
-noctalia msg config-reload >/dev/null 2>&1 || exit 0
+if ! noctalia msg color-scheme-get >/dev/null 2>&1; then
+    echo 'noctalia: not running, theme reapply skipped' >&2
+    exit 0
+fi
+if ! noctalia msg config-reload >/dev/null 2>&1; then
+    echo 'noctalia: config reload failed, theme reapply skipped' >&2
+    exit 0
+fi
 if ! noctalia msg templates-apply >/dev/null 2>&1; then
     echo 'noctalia: theme templates could not be reapplied' >&2
     exit 0
