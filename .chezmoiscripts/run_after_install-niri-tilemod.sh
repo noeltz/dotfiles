@@ -27,6 +27,7 @@ fi
 
 if [ -f "$destination" ]; then
     if [ "$upstream_hash" = "$recorded" ]; then
+        echo "niri_tilemod: up to date" >&2
         exit 0
     fi
     local_hash=$(sha256sum "$destination")
@@ -34,6 +35,7 @@ if [ -f "$destination" ]; then
     if [ "$upstream_hash" = "$local_hash" ]; then
         mkdir -p -- "${state%/*}"
         printf '%s\n' "$upstream_hash" > "$state"
+        echo "niri_tilemod: up to date" >&2
         exit 0
     fi
     backup=$destination.$(date -u +%Y%m%d-%H%M%S).bak
