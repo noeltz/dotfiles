@@ -15,7 +15,7 @@ layout {
         proportion 0.67
     }
 
-    default-column-width {}
+    default-column-width { proportion 0.5; }
 
     preset-window-heights {
         proportion 0.25

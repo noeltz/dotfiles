@@ -1,6 +1,6 @@
 [default]
 num_stack = 2
-column_bounds = [2, 2] # column start/end range where auto-stacking occurs
+column_bounds = [2, 255] # column start/end range where auto-stacking occurs
 maximize_solos_on_open = true
 maximize_solos_on_close = true
 collapse_solos_on_open = true
