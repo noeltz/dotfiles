@@ -8,10 +8,16 @@ for tool in pgrep pkill setsid sleep python3; do
 done
 
 # Only an already-running instance is restarted; never start one outside a niri session.
+# `sudo -H -u` strips NIRI_SOCKET, so recover it from the running instance's environment.
 pat='^python3 .*niri_tilemod\.py'
-if ! pgrep -f "$pat" >/dev/null 2>&1; then
+pid=$(pgrep -f "$pat" 2>/dev/null | head -n1)
+if [ -z "$pid" ]; then
     echo 'niri_tilemod: not running, restart skipped' >&2
     exit 0
+fi
+if [ -r "/proc/$pid/environ" ]; then
+    NIRI_SOCKET=$(tr '\0' '\n' < "/proc/$pid/environ" | sed -n 's/^NIRI_SOCKET=//p' | head -n1)
+    [ -z "$NIRI_SOCKET" ] || export NIRI_SOCKET
 fi
 if [ -z "${NIRI_SOCKET:-}" ]; then
     echo 'niri_tilemod: no NIRI_SOCKET, restart skipped' >&2
