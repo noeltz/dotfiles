@@ -6,7 +6,8 @@ family='Nerdwand Mono'
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 command -v fc-list >/dev/null || exit 0
 faces=$(fc-list "$family" --format '%{family}') || exit 0
-[ -n "$faces" ] || exit 0
+[ -n "$faces" ] ||
+    { echo 'Desktop fonts: skipped (Nerdwand Mono not installed)' >&2; exit 0; }
 
 gtk_ready() {
     for tool in gsettings gdbus awk sed mktemp; do
@@ -90,21 +91,31 @@ set_gtk_fonts() {
     done
 }
 
+applied=
 schema=org.gnome.desktop.interface
 if gtk_ready; then
     set_gtk_fonts
+    applied=1
 fi
 
-command -v jq >/dev/null && command -v mktemp >/dev/null && qtengine_available || exit 0
-file=$config/qtengine/config.json
-mkdir -p -- "${file%/*}"
-tmp=$(mktemp "${file}.XXXXXXXX")
-trap 'rm -f -- "$tmp"' EXIT
-if [ -e "$file" ] || [ -L "$file" ]; then input=$file; else input=/dev/null; fi
-jq -es --arg family "$family" --arg input "$input" '
-    (if $input == "/dev/null" then {}
-     elif length == 1 and (.[0] | type == "object") then .[0]
-     else error("expected one QtEngine configuration object") end)
-    | .theme.font.family = $family | .theme.fontFixed.family = $family
-' "$input" > "$tmp"
-cat -- "$tmp" > "$file"
+if command -v jq >/dev/null && command -v mktemp >/dev/null && qtengine_available; then
+    file=$config/qtengine/config.json
+    mkdir -p -- "${file%/*}"
+    tmp=$(mktemp "${file}.XXXXXXXX")
+    trap 'rm -f -- "$tmp"' EXIT
+    if [ -e "$file" ] || [ -L "$file" ]; then input=$file; else input=/dev/null; fi
+    jq -es --arg family "$family" --arg input "$input" '
+        (if $input == "/dev/null" then {}
+         elif length == 1 and (.[0] | type == "object") then .[0]
+         else error("expected one QtEngine configuration object") end)
+        | .theme.font.family = $family | .theme.fontFixed.family = $family
+    ' "$input" > "$tmp"
+    cat -- "$tmp" > "$file"
+    applied=1
+fi
+
+if [ -n "$applied" ]; then
+    echo 'Desktop fonts: applied Nerdwand Mono settings' >&2
+else
+    echo 'Desktop fonts: nothing to do' >&2
+fi
