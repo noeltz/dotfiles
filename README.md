@@ -47,15 +47,15 @@ they do not replace public files. Do not store secrets there.
 ## Daily usage
 
 Apply changes with `chezmoi apply`; re-running only touches managed files.
-Keep personal edits out of the managed `nlzos/` directories and shared
-config files so they survive an explicit dotfiles reapply.
+Keep personal edits out of managed files and shared config files so they
+survive an explicit dotfiles reapply.
 
 - Shell: aliases and keybindings belong in unmanaged
   `~/.config/zsh/local.zsh`.
-- Niri: personal shortcuts and displays belong in unmanaged
-  `~/.config/niri/custom/binds.kdl` and `custom/outputs.kdl`.
+- Niri: `conf.d/` is fully managed and has no unmanaged override include;
+  change personal shortcuts or displays in the source fragments.
 - Noctalia: overrides belong in unmanaged
-  `~/.config/noctalia/90-local.toml`.
+  `~/.config/noctalia/zz-local.toml`.
 
 To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 
@@ -65,7 +65,7 @@ To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 |---|---|
 | Shell and prompt | Zsh with a Starship prompt, optional Sheldon plugin bundles, Micro as `EDITOR` when unset |
 | Terminals | Alacritty and Kitty configuration, Fastfetch |
-| Desktop | Niri defaults with unmanaged `custom/` fragments, Noctalia left bar and theme templates |
+| Desktop | Niri defaults in managed `conf.d/` fragments, Noctalia left bar and theme templates |
 | Fonts | Nerdwand Mono user install, Fontconfig preference, desktop font hook |
 | Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Edge Wayland launcher |
 | Personal tools | Opt-in Proton Pass CLI installer |
@@ -84,18 +84,20 @@ tuigreet through system-owned greetd settings and launches the packaged
 `niri-session`. These dotfiles start Noctalia only after Niri starts; they
 do not configure `/etc/greetd`.
 
-Noctalia loads the managed `~/.config/noctalia/10-nlzos-bar.toml`
-automatically. It sets a compact left bar with square-ish capsules and
-Nerdwand Mono for the shell and bar. An unmanaged `90-local.toml` in the
-same directory can override these defaults. GUI overrides in
-`~/.local/state/noctalia/settings.toml` load last and are not managed by
-chezmoi.
+Noctalia merges every `*.toml` in `~/.config/noctalia/` in filename order,
+with later names taking precedence, then overlays
+`~/.local/state/noctalia/settings.toml`. The managed `nlz-noctalia.toml`
+sets a compact left bar with square-ish capsules and Nerdwand Mono for the
+shell and bar; `nlz-templates.toml` registers the theme templates. An
+unmanaged `zz-local.toml` in the same directory loads after both and can
+override them. GUI overrides in `~/.local/state/noctalia/settings.toml`
+load last and are not managed by chezmoi.
 
 If you already have a handwritten `bar.toml`, compare it with the managed
-defaults before adopting them: it sorts later and can mask changes from
-this repo. Back it up outside the Noctalia config directory and keep any
-intentional differences in `90-local.toml`. Chezmoi does not remove the old
-file.
+defaults before adopting them: it sorts before `nlz-noctalia.toml`, so
+managed keys win where they overlap. Back it up outside the Noctalia config
+directory and move intentional differences to `zz-local.toml`. Chezmoi does
+not remove the old file.
 
 While Noctalia is running, applying the dotfiles reapplies the theme
 templates from the current palette (`config-reload`, then `templates-apply`),
@@ -116,7 +118,7 @@ directory before opening Qt apps. The template updates only
 QtEngine's scheme selection and refreshes its config after rendering so
 running Qt apps can reload the palette.
 
-To opt out, add this to an unmanaged `~/.config/noctalia/90-local.toml`:
+To opt out, add this to an unmanaged `~/.config/noctalia/zz-local.toml`:
 
 ```toml
 [theme.templates.user.qtengine]
@@ -138,7 +140,7 @@ theme.
 
 To opt out, switch KWrite back to **Automatic Selection** first, then set
 `enabled = false` under `[theme.templates.user.kwrite]` in your unmanaged
-`~/.config/noctalia/90-local.toml`. You can then remove `noctalia.theme`
+`~/.config/noctalia/zz-local.toml`. You can then remove `noctalia.theme`
 from `org.kde.syntax-highlighting/themes/` in your XDG data directory.
 
 ### Browser colors
@@ -157,26 +159,17 @@ effect there until Edge implements the policy.
 
 ## Niri
 
-Under `~/.config/niri/`, `config.kdl` loads the managed `nlzos/` defaults,
+Under `~/.config/niri/`, `config.kdl` loads the managed `conf.d/` fragments,
 including the German keyboard layout and shared navigation and app
-shortcuts. Niri starts Noctalia and opens its launcher with `Mod+Space`. It
-loads optional `custom/` fragments last. Put personal shortcuts in
-`custom/binds.kdl` and machine-specific displays in `custom/outputs.kdl`.
-For example:
+shortcuts. Niri starts Noctalia and opens its launcher with `Mod+Space`.
+There is no unmanaged `custom/` fragment include. Personal shortcuts and
+displays must be changed in the source `conf.d/` fragments and applied
+through chezmoi.
 
-```kdl
-binds {
-    Mod+B { spawn "firefox"; }
-}
-```
-
-Chezmoi does not manage `custom/`. Keep personal edits out of `nlzos/` so
-they survive an explicit dotfiles reapply.
-
-The shared Noctalia shortcuts use `Mod+L` to lock, `Mod+V` for clipboard,
-and Print, Ctrl+Print, and Shift+Print for fullscreen, region, and window
-screenshots. Fullscreen captures the focused monitor and window captures
-the focused window; capture requires supported compositor protocols.
+The shared Noctalia shortcuts use `Mod+Shift+L` to lock and `Mod+Shift+Z`
+for the clipboard. Print captures the focused window, Shift+Print the
+focused screen, and Ctrl+Print a selected region; capture requires
+supported compositor protocols.
 Hardware volume, mute, microphone mute, media playback/track, and
 brightness keys are available while locked; clipboard and screenshots are
 not. Media keys target an MPRIS player, and brightness depends on supported

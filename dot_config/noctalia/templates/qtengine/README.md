@@ -18,9 +18,10 @@ Back up any existing QtEngine `config.json` and note its current scheme
 selection (which may be `DankMatugen.colors`). Chezmoi deploys the bundle
 for every profile without an opt-in. It does not install or start Noctalia
 or QtEngine.
-The top-level `30-nlzos-qtengine.toml` registers it locally; no catalog
-download or built-in KColorScheme toggle is needed. The nested manifest
-describes the standalone bundle, not a second local registration.
+The managed `nlz-templates.toml` registers it locally under
+`[theme.templates.user.qtengine]`; no catalog download or built-in
+KColorScheme toggle is needed. The nested manifest describes the standalone
+bundle, not a second local registration.
 
 Reapply the current theme in Noctalia and verify the generated scheme exists
 before launching Qt apps. To verify live updates, leave Dolphin and KWrite
@@ -30,7 +31,7 @@ without restarting.
 ## Roll back
 
 For the chezmoi deployment, disable the user template in a later-loading
-Noctalia config file such as `90-local.toml`:
+Noctalia config file such as `zz-local.toml`:
 
 ```toml
 [theme.templates.user.qtengine]
