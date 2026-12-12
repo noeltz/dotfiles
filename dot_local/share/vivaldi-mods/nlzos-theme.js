@@ -32,7 +32,14 @@
         ["--nlz-window-bg", "colorWindowBg"],
     ];
 
+    // themePrivate.import repaints but does not update the stored theme
+    // entry, so persist the same colors for cold start. Re-import and
+    // re-persist once more shortly after window start to beat Vivaldi's
+    // own store load racing the mod's first pass.
+    const STARTUP_IMPORTS = 2;
+
     let lastZip = "";
+    let startupImports = 0;
     let busy = false;
 
     // Diagnostics readable without DevTools console: inspect
@@ -98,6 +105,25 @@
         return COLORS.every(([cssVar, property]) => String(theme[property]).toLowerCase() === colors[cssVar]);
     }
 
+    // Persist the palette as the stored Noctalia theme so a cold start
+    // renders the right colors before the mod's first import.
+    async function persistTheme(colors) {
+        const wrap = await vivaldi.prefs.get("vivaldi.themes.user");
+        const list = wrap && Array.isArray(wrap.value) ? wrap.value.map((entry) => ({ ...entry })) : [];
+        const theme = list.find((entry) => entry && entry.id === THEME_ID);
+        if (!theme) return;
+        let changed = false;
+        for (const [cssVar, property] of COLORS) {
+            if (String(theme[property]).toLowerCase() !== colors[cssVar]) {
+                theme[property] = colors[cssVar];
+                changed = true;
+            }
+        }
+        if (!changed) return;
+        theme.version = (Number(theme.version) || 1) + 1;
+        await vivaldi.prefs.set({ path: "vivaldi.themes.user", value: list });
+    }
+
     async function tick() {
         if (busy) return;
         busy = true;
@@ -110,10 +136,13 @@
             const palette = await readPaletteCss();
             state.lastZipLen = palette.zip.length;
             const changed = palette.zip !== lastZip;
-            if (changed || !(await storedThemeMatchesPalette(palette.colors))) {
+            const startupShot = startupImports < STARTUP_IMPORTS;
+            if (changed || startupShot || !(await storedThemeMatchesPalette(palette.colors))) {
                 await importTheme(palette.zip);
-                state.lastResult = changed ? "imported" : "re-imported after drift";
+                await persistTheme(palette.colors);
                 lastZip = palette.zip;
+                if (startupShot) startupImports++;
+                state.lastResult = changed ? "imported" : startupShot ? "startup import" : "re-imported after drift";
                 console.info("nlzos-theme: live palette imported");
             } else {
                 state.lastResult = "in sync";

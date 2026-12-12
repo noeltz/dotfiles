@@ -293,9 +293,14 @@ that is what the stack drives:
 - `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
   `window.html` by the nlzOS installer, polls the served CSS-mods file every
   two seconds and calls `vivaldi.themePrivate.import` when the embedded zip
-  changed — or when Vivaldi's own store drifted from the palette (a startup
-  race that the mod heals within seconds). The chrome repaints while the
-  browser runs: no restart, no clicks.
+  changed, plus twice at every window start (the startup pair beats
+  Vivaldi's own store load). The import repaints but does not persist, so
+  the mod also writes the stored theme via `vivaldi.prefs` for the next
+  cold start. The chrome repaints while the browser runs: no restart, no
+  clicks.
+- `colorWindowBg` paints the window background behind the transparent
+  toolbars, so the palette maps it to `surface` like `colorBg`; mapping it
+  to `surface_dim` made the chrome look darker than themed content pages.
 - Diagnostics: `window.__nlzosTheme` in the `vivaldi://inspect` console of
   any window shows tick count, last result, and recent errors.
 

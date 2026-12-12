@@ -26,6 +26,19 @@
   that URL is blocked and was dropped. The mod publishes
   `window.__nlzosTheme` diagnostics because the silent fail-safe design
   made the first field report undiagnosable.
+- 2026-12-12: `colorWindowBg` paints the `#browser` window background behind
+  the transparent toolbars (proven by importing a theme with a distinctive
+  window color); it is not exposed as a CSS variable. Mapping it to
+  `surface_dim` made the chrome read darker than themed content, so the
+  palette maps it to `surface`, same as `colorBg`. Rejected alternatives:
+  `surface_container_low` (still darker than content) and dropping the
+  field (changes Vivaldi's default window shading).
+- 2026-12-12: `themePrivate.import` repaints live but does not update
+  `vivaldi.themes.user`; measured on 8.3.1. The mod therefore persists the
+  same colors with `vivaldi.prefs.set` after each import, and imports twice
+  right after window start to beat Vivaldi's own store load. Without the
+  persistence the drift check re-imported every tick; with it the steady
+  state is "in sync".
 - 2026-12-12: The hook shares the community template's theme id
   (`c9d015eb-…`) so cold start and live import update one Noctalia theme;
   its own version counter lives under `~/.local/state/nlzos/vivaldi-live/`
