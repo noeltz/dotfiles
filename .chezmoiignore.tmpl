@@ -9,9 +9,9 @@ thoughts/**
 .local/bin/nlzos-personal
 .local/bin/nlzos-personal/**
 {{- end }}
-{{- if not (lookPath "microsoft-edge-stable") }}
-.local/bin/microsoft-edge-stable
-.local/share/applications/microsoft-edge.desktop
+{{- if not (lookPath "vivaldi-stable") }}
+.local/bin/vivaldi-stable
+.local/share/applications/vivaldi-stable.desktop
 {{- end }}
 {{- if ne .chezmoi.os "linux" }}
 set-desktop-fonts.sh

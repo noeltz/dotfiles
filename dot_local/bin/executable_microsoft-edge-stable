@@ -1,3 +1,0 @@
-#!/bin/sh
-# Keep Microsoft Edge on Wayland when a launch path omits the flag.
-exec /usr/bin/microsoft-edge-stable --ozone-platform=wayland "$@"

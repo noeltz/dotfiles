@@ -67,7 +67,7 @@ To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 | Terminals | Alacritty and Kitty configuration, Fastfetch |
 | Desktop | Niri defaults in managed `conf.d/` fragments, Noctalia left bar and theme templates |
 | Fonts | Nerdwand Mono user install, Fontconfig preference, desktop font hook |
-| Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Edge Wayland launcher |
+| Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Vivaldi Wayland launcher |
 | Personal tools | Opt-in Proton Pass CLI installer |
 
 ## Noctalia desktop defaults
@@ -167,9 +167,10 @@ in the nlzOS installer creates those policy files and hands them to the
 desktop user, so palette changes need no elevation; a browser the installer
 did not prepare is skipped.
 
-Chromium, Chrome, and Brave apply the color. Microsoft Edge reports
-`BrowserThemeColor` as an unknown policy on Linux, so its `color.json` has no
-effect there until Edge implements the policy.
+Chromium, Chrome, and Brave apply the color. The installer's
+`02_vivaldi.sh` prepares Vivaldi's file after installing the browser;
+Vivaldi's custom interface is not expected to use `BrowserThemeColor`, so
+check `vivaldi://policy` after a palette change.
 
 ### Brave Origin
 
@@ -264,21 +265,19 @@ After applying, check with `xdg-mime query default text/plain` or
 the desktop. If the results disagree, check for a desktop-specific file such
 as `~/.config/niri-mimeapps.list` that can take precedence.
 
-## Microsoft Edge
+## Vivaldi
 
-Chezmoi deploys two user-level helpers only when the Edge package is
-present: `~/.local/bin/microsoft-edge-stable` adds
-`--ozone-platform=wayland` for terminal and other bare-name launches,
-and `~/.local/share/applications/microsoft-edge.desktop` adds the same
-flag to the packaged entry so launcher and link launches stay native
-instead of using XWayland. Both are skipped when
-`/usr/bin/microsoft-edge-stable` is absent.
+Chezmoi deploys two user-level helpers only when the Vivaldi package is
+present: `~/.local/bin/vivaldi-stable` adds `--ozone-platform=wayland` for
+terminal and other bare-name launches, and
+`~/.local/share/applications/vivaldi-stable.desktop` adds the same flag to
+the packaged entry so launcher and link launches stay native instead of
+using XWayland. Both are skipped when `/usr/bin/vivaldi-stable` is absent.
 
-The Edge RPM launcher ignores `~/.config/microsoft-edge-stable-flags.conf`,
-so a flags file has no effect on Tumbleweed. Debloat and telemetry policy
-is system-wide and owned by the nlzOS installer at
-`/etc/opt/edge/policies/managed/nlzos.json`; these dotfiles do not manage
-Edge policies.
+The nlzOS installer owns the browser: `02_vivaldi.sh` installs the official
+RPM, and the package's post-install script adds Vivaldi's own update
+repository. These dotfiles manage no Vivaldi policies; the browser is
+configured in its own settings.
 
 ## Shell
 
