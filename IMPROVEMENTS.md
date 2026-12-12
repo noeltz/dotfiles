@@ -53,6 +53,12 @@
   dialog text names the Noctalia theme; other theme imports are left
   alone. No API option suppresses the preview (the Settings UI calls
   `import({dataBlob})` exactly like the mod).
+- 2026-12-12: The manual CSS-mod settings are no longer a user step: nlzOS
+  `07_vivaldi_mods.sh` seeds the `vivaldi-css-mods@1` experiment in
+  `Local State` and `vivaldi.appearance.css_ui_mods_directory` in every
+  profile while Vivaldi is stopped, verified on a clean profile. The
+  documented manual steps remain only as a fallback for systems where the
+  installer ran while Vivaldi was open.
 - 2026-12-12: The hook shares the community template's theme id
   (`c9d015eb-…`) so cold start and live import update one Noctalia theme;
   its own version counter lives under `~/.local/state/nlzos/vivaldi-live/`
@@ -72,9 +78,5 @@
 
 ## Deferred
 
-- Remove the one-time manual setup (experiment toggle + folder picker) by
-  pre-seeding `vivaldi.appearance.css_ui_mods_directory` and the experiment
-  flag in `Preferences` while Vivaldi is closed (the directory key was
-  observed live; the experiments key is still unidentified).
 - No dedicated Vivaldi NTP template; the Noctalia community `vivaldi`
   template (already enabled in `nlz-templates.toml`) covers UI theming.

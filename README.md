@@ -313,6 +313,11 @@ One-time setup, which no script can perform for you:
    `~/.config/vivaldi-mods`.
 3. Restart Vivaldi once.
 
+nlzOS seeds both settings before the first start, so on a fresh system no
+manual step is needed. Only if Vivaldi was already running when the
+installer ran do you still set them once by hand; rerunning nlzOS while
+Vivaldi is quit also fixes it.
+
 nlzOS `07_vivaldi_mods.sh` maintains the injection: a systemd path unit
 re-applies it whenever a Vivaldi update replaces `window.html` or chezmoi
 updates the mod script. Web page content is not themed. Cold start stays
