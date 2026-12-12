@@ -124,6 +124,31 @@
         await vivaldi.prefs.set({ path: "vivaldi.themes.user", value: list });
     }
 
+    // Vivaldi opens a modal "Theme Preview" dialog for an imported theme
+    // update and reverts the colors when it expires unconfirmed. Accept it
+    // automatically so palette changes never need a click.
+    function acceptThemePreview() {
+        return new Promise((resolve) => {
+            const deadline = Date.now() + 6000;
+            const attempt = () => {
+                const dialog = [...document.querySelectorAll(".modal-wrapper")]
+                    .find((el) => /Noctalia/.test(el.textContent || ""));
+                const confirm = dialog && dialog.querySelector("input[type=submit]");
+                if (confirm) {
+                    confirm.click();
+                    resolve(true);
+                    return;
+                }
+                if (Date.now() > deadline) {
+                    resolve(false);
+                    return;
+                }
+                setTimeout(attempt, 200);
+            };
+            attempt();
+        });
+    }
+
     async function tick() {
         if (busy) return;
         busy = true;
@@ -139,6 +164,7 @@
             const startupShot = startupImports < STARTUP_IMPORTS;
             if (changed || startupShot || !(await storedThemeMatchesPalette(palette.colors))) {
                 await importTheme(palette.zip);
+                await acceptThemePreview();
                 await persistTheme(palette.colors);
                 lastZip = palette.zip;
                 if (startupShot) startupImports++;

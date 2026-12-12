@@ -39,6 +39,13 @@
   right after window start to beat Vivaldi's own store load. Without the
   persistence the drift check re-imported every tick; with it the steady
   state is "in sync".
+- 2026-12-12: `themePrivate.import` of an existing theme shows Vivaldi's
+  modal **Theme Preview** ("updated theme, would you like to install and
+  apply?") which reverts the colors when its ~30 s countdown expires. The
+  mod auto-accepts it by clicking the modal's `input[type=submit]` when the
+  dialog text names the Noctalia theme; other theme imports are left
+  alone. No API option suppresses the preview (the Settings UI calls
+  `import({dataBlob})` exactly like the mod).
 - 2026-12-12: The hook shares the community template's theme id
   (`c9d015eb-…`) so cold start and live import update one Noctalia theme;
   its own version counter lives under `~/.local/state/nlzos/vivaldi-live/`
