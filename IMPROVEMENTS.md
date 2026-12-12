@@ -39,6 +39,13 @@
   right after window start to beat Vivaldi's own store load. Without the
   persistence the drift check re-imported every tick; with it the steady
   state is "in sync".
+- 2026-12-12: Latency measured after the theme-preview fix: Noctalia's
+  wallpaper palette extraction ~0.4 s, full template re-apply ~0.25 s, the
+  community vivaldi hook ~0.22 s, the vivaldi-live hook ~0.1 s. The mod's
+  poll was the largest controllable term; halved it to 1 s (measured
+  hook-to-repaint 0.14-1.12 s) and made the preview auto-accept a
+  non-blocking watch (every 500 ms) so a missing dialog can no longer
+  stall ticks for 6 s, which was the >5 s case.
 - 2026-12-12: `themePrivate.import` of an existing theme shows Vivaldi's
   modal **Theme Preview** ("updated theme, would you like to install and
   apply?") which reverts the colors when its ~30 s countdown expires. The

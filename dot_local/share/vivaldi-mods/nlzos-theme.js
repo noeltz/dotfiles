@@ -19,7 +19,7 @@
     "use strict";
 
     const MODS_CSS_URL = "chrome://vivaldi-data/css-mods/css";
-    const POLL_MS = 2000;
+    const POLL_MS = 1000;
     const ZIP_VAR = "--nlz-zip";
     // Community-template theme identity; import updates this entry in place.
     const THEME_ID = "c9d015eb-e046-45f4-8e7a-d6118a07696b";
@@ -126,27 +126,13 @@
 
     // Vivaldi opens a modal "Theme Preview" dialog for an imported theme
     // update and reverts the colors when it expires unconfirmed. Accept it
-    // automatically so palette changes never need a click.
+    // automatically; the watch runs independently so a missing dialog never
+    // stalls a poll tick.
     function acceptThemePreview() {
-        return new Promise((resolve) => {
-            const deadline = Date.now() + 6000;
-            const attempt = () => {
-                const dialog = [...document.querySelectorAll(".modal-wrapper")]
-                    .find((el) => /Noctalia/.test(el.textContent || ""));
-                const confirm = dialog && dialog.querySelector("input[type=submit]");
-                if (confirm) {
-                    confirm.click();
-                    resolve(true);
-                    return;
-                }
-                if (Date.now() > deadline) {
-                    resolve(false);
-                    return;
-                }
-                setTimeout(attempt, 200);
-            };
-            attempt();
-        });
+        const dialog = [...document.querySelectorAll(".modal-wrapper")]
+            .find((el) => /Noctalia/.test(el.textContent || ""));
+        const confirm = dialog && dialog.querySelector("input[type=submit]");
+        if (confirm) confirm.click();
     }
 
     async function tick() {
@@ -164,7 +150,6 @@
             const startupShot = startupImports < STARTUP_IMPORTS;
             if (changed || startupShot || !(await storedThemeMatchesPalette(palette.colors))) {
                 await importTheme(palette.zip);
-                await acceptThemePreview();
                 await persistTheme(palette.colors);
                 lastZip = palette.zip;
                 if (startupShot) startupImports++;
@@ -186,5 +171,6 @@
     // The first tick imports even matching colors, so a theme that drifted
     // (manual edit, stale Preferences) self-heals on window start.
     setInterval(tick, POLL_MS);
+    setInterval(acceptThemePreview, 500);
     tick();
 })();

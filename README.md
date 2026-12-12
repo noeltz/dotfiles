@@ -292,7 +292,7 @@ that is what the stack drives:
   base64 as `--nlz-zip` in `noctalia-import.css`, next to the palette.
 - `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
   `window.html` by the nlzOS installer, polls the served CSS-mods file every
-  two seconds and calls `vivaldi.themePrivate.import` when the embedded zip
+  second and calls `vivaldi.themePrivate.import` when the embedded zip
   changed, plus twice at every window start (the startup pair beats
   Vivaldi's own store load). Vivaldi asks to confirm an imported theme
   update with a modal **Theme Preview** that reverts the colors when it
