@@ -10,40 +10,44 @@
 - 2026-12-12: The desktop override omits `StartupWMClass` because the RPM's
   shipped entry has none and Wayland reports the app id as `Vivaldi`;
   inventing a class risks icon and startup matching mismatches.
-- 2026-12-12: Live Vivaldi palette sync is an injected UI mod
-  (`~/.local/share/vivaldi-mods/nlzos-theme.js`) that writes Vivaldi's
-  native theme storage keys, not CSS variable overrides: only the storage
-  route repaints the running chrome reliably and survives UI refactors.
-  Rejected: CDP push (Chromium 136+ ignores `--remote-debugging-port` on
-  the default profile; the `vivaldi://inspect` route raises an
-  approval prompt per connection) and manual ZIP import (manual step per
+- 2026-12-12: Live palette sync drives `vivaldi.themePrivate.import` from
+  an injected UI mod, with the theme zip embedded base64 in the CSS-mods
+  folder and a stored-theme-vs-palette drift check per tick. Mechanism
+  verified at runtime on Vivaldi 8.3.1 (live re-import repaints; startup
+  drift self-heals). Rejected after measurement: `chrome.storage.local`
+  color keys (empty in 8.x; the old modding route predates the 6.2 UI
+  rewrite), `vivaldi.prefs.set` (persists but never repaints), the
+  `BrowserThemeColor` policy (unsupported by Vivaldi), CDP push on the
+  default profile (Chromium 136+ ignores the flag; the `vivaldi://inspect`
+  route prompts per connection), and manual ZIP import (a click per
   change).
-- 2026-12-12: The mod reads the palette from the CSS-mods URL with two
-  transports (cache-busted `fetch`, fallback one-shot `<link>` +
-  computed custom properties) because neither freshness nor permissions
-  were spike-tested before implementation; the owner validates live on
-  this machine.
-- 2026-12-12: Palette sync applies only while the `Noctalia` theme is
-  current, mirroring the community template's name and 8.x color mapping;
-  the `chromium-colors` hook dropped its Vivaldi entries because the
-  community template README (tested on 8.2) confirms Vivaldi ignores
-  `BrowserThemeColor`. The `color.json` path risk noted below is resolved.
+- 2026-12-12: Transport is the cache-busted `<link>` reload of
+  `chrome://vivaldi-data/css-mods/css` (freshness measured); `fetch()` on
+  that URL is blocked and was dropped. The mod publishes
+  `window.__nlzosTheme` diagnostics because the silent fail-safe design
+  made the first field report undiagnosable.
+- 2026-12-12: The hook shares the community template's theme id
+  (`c9d015eb-…`) so cold start and live import update one Noctalia theme;
+  its own version counter lives under `~/.local/state/nlzos/vivaldi-live/`
+  and skips writes when colors are unchanged. The `chromium-colors` hook
+  dropped its Vivaldi entries (policy unsupported).
 
 ## Risks
 
-- The storage keys (`BROWSER_COLOR_*`, `THEMES_USER` shape) and the
-  `chrome://vivaldi-data/css-mods/css` endpoint are Vivaldi-private;
-  evidence predates or matches 8.3 but is not yet observed live on this
-  install. The mod fails safe (no writes when anything is missing or
-  unresolved), so a mismatch means silent no-sync, not breakage.
-  Feedback from the owner's manual test settles it.
-- Vivaldi major updates can rename keys, change the theme schema, or move
-  `window.html`; the mod and the nlzOS injector then need re-validation.
+- `themePrivate.import`, the `css-mods` data URL, and the theme schema are
+  Vivaldi-private; validated on 8.3.1 only. A major update can break the
+  import route or the anchor the `window.html` patch relies on. The mod
+  fails safe (no imports on any error) and the nlzOS injector refuses to
+  patch without its `</body>` anchor, so breakage means stale colors, not
+  an unusable browser — but re-validation is due after major releases.
+- The mods folder is shared with any user CSS mods; the `noctalia-*.css`
+  names are reserved by this setup.
 
 ## Deferred
 
-- Pre-enabling the CSS-mods experiment and folder via a `Preferences`
-  edit while Vivaldi is closed (keys not yet identified) to remove the
-  one-time manual setup.
+- Remove the one-time manual setup (experiment toggle + folder picker) by
+  pre-seeding `vivaldi.appearance.css_ui_mods_directory` and the experiment
+  flag in `Preferences` while Vivaldi is closed (the directory key was
+  observed live; the experiments key is still unidentified).
 - No dedicated Vivaldi NTP template; the Noctalia community `vivaldi`
   template (already enabled in `nlz-templates.toml`) covers UI theming.

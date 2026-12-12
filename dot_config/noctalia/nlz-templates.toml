@@ -27,6 +27,8 @@ hook_async = true
 [theme.templates.user.vivaldi-live]
 input_path = "templates/vivaldi-live/palette.css"
 output_path = "$XDG_CONFIG_HOME/vivaldi-mods/noctalia-palette.css"
+post_hook = "bash '{{ config_dir }}/templates/vivaldi-live/apply.sh'"
+hook_async = false
 
 [theme.templates.user.brave-ntp]
 input_path = "templates/brave-ntp/ntp-prefs.json"

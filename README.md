@@ -280,20 +280,24 @@ configured in its own settings.
 
 ### Live palette sync
 
-Vivaldi reads its native theme from `Preferences` only at startup and does
-not support Chromium's `BrowserThemeColor` policy, so the Noctalia palette
-reaches the running browser through an injected UI mod:
+Vivaldi reads its native theme from `Preferences` only at startup, ignores
+Chromium's `BrowserThemeColor` policy, and does not repaint from
+`chrome.storage` or `Preferences` writes (measured on Vivaldi 8.3). The one
+API that repaints the running chrome is Vivaldi's native theme import, so
+that is what the stack drives:
 
 - The `vivaldi-live` Noctalia template renders the palette into
-  `~/.config/vivaldi-mods/noctalia-palette.css` (custom properties only).
+  `~/.config/vivaldi-mods/noctalia-palette.css` (custom properties).
+- Its hook packs the same colors into a Vivaldi theme archive and embeds it
+  base64 as `--nlz-zip` in `noctalia-import.css`, next to the palette.
 - `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
-  `window.html` by the nlzOS installer, polls that folder every two seconds
-  and writes changed colors into Vivaldi's theme storage, so the browser
-  chrome repaints while it runs — no restart, no clicks.
-- Sync applies only while the **Noctalia** theme is selected; choosing
-  another theme pauses the mod until you switch back.
-- Cold start stays covered by the community `vivaldi` template, which writes
-  the theme into `Preferences` while Vivaldi is closed.
+  `window.html` by the nlzOS installer, polls the served CSS-mods file every
+  two seconds and calls `vivaldi.themePrivate.import` when the embedded zip
+  changed — or when Vivaldi's own store drifted from the palette (a startup
+  race that the mod heals within seconds). The chrome repaints while the
+  browser runs: no restart, no clicks.
+- Diagnostics: `window.__nlzosTheme` in the `vivaldi://inspect` console of
+  any window shows tick count, last result, and recent errors.
 
 One-time setup, which no script can perform for you:
 
@@ -304,9 +308,12 @@ One-time setup, which no script can perform for you:
 
 nlzOS `07_vivaldi_mods.sh` maintains the injection: a systemd path unit
 re-applies it whenever a Vivaldi update replaces `window.html` or chezmoi
-updates the mod script. Web page content is not themed. The mod relies on
-Vivaldi's private storage keys, validated against Vivaldi 8.3; a future
-major version may need it adjusted.
+updates the mod script. Web page content is not themed. Cold start stays
+covered by the community `vivaldi` template, which writes the theme into
+`Preferences` while Vivaldi is closed; the mod shares its theme id, so both
+writers update one Noctalia theme. The mod relies on Vivaldi's private
+`themePrivate` API and the CSS-mods data URL, validated against Vivaldi
+8.3.1; a future major version may need it adjusted.
 
 ## Shell
 

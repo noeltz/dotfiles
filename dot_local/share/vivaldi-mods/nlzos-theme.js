@@ -1,62 +1,49 @@
 /*
  * nlzOS live palette sync for Vivaldi.
  *
- * Vivaldi reads its native theme from Preferences only at startup and does
- * not support Chromium's BrowserThemeColor policy, so the Noctalia palette
- * reaches the running browser through this UI mod. It polls the CSS
- * modification folder (noctalia-palette.css, rendered by the vivaldi-live
- * Noctalia template) and writes changed colors into the browser-ui storage
- * keys Vivaldi's own theme controls use, so the chrome repaints live.
+ * Vivaldi 8.x repaints the running chrome only through its native theme
+ * import (vivaldi.themePrivate.import); chrome.storage and Preferences
+ * writes were verified not to trigger a repaint, and Vivaldi ignores
+ * Chromium's BrowserThemeColor policy. So: the vivaldi-live Noctalia
+ * template renders the palette into noctalia-palette.css, and its hook
+ * embeds the same colors as a base64 theme zip (--nlz-zip) in
+ * noctalia-import.css inside the CSS-mods folder. This mod polls the
+ * served CSS, and re-imports whenever the embedded zip changes.
  *
  * Source of truth: dotfiles ~/.local/share/vivaldi-mods/nlzos-theme.js.
  * Injection is maintained by nlzOS /usr/local/lib/nlzos/vivaldi-inject.sh.
- * Fail-safe by design: unknown palette, missing storage, or a foreign
- * active theme means no writes at all.
+ * Fail-safe by design: missing palette, unconfigured mods folder, or a
+ * changed private API means no imports at all.
  */
 (() => {
     "use strict";
 
-    // Community template's theme name and id are fixed; the mod mirrors it.
-    const THEME_NAME = "Noctalia";
     const MODS_CSS_URL = "chrome://vivaldi-data/css-mods/css";
     const POLL_MS = 2000;
-    const HEX = /^#[0-9a-fA-F]{6}$/;
-
-    // [storage key, theme property, palette CSS variable]; mapping follows
-    // noctalia-dev/community-templates vivaldi/settings.json (Vivaldi 8.x).
-    const PALETTE = [
-        ["BROWSER_COLOR_BG", "colorBg", "--nlz-bg"],
-        ["BROWSER_COLOR_FG", "colorFg", "--nlz-fg"],
-        ["BROWSER_COLOR_ACCENT_BG", "colorAccentBg", "--nlz-accent-bg"],
-        ["BROWSER_COLOR_HIGHLIGHT_BG", "colorHighlightBg", "--nlz-highlight-bg"],
-        ["BROWSER_COLOR_WINDOW_BG", "colorWindowBg", "--nlz-window-bg"],
+    const ZIP_VAR = "--nlz-zip";
+    // Community-template theme identity; import updates this entry in place.
+    const THEME_ID = "c9d015eb-e046-45f4-8e7a-d6118a07696b";
+    // [palette CSS variable, theme property] for drift detection.
+    const COLORS = [
+        ["--nlz-bg", "colorBg"],
+        ["--nlz-fg", "colorFg"],
+        ["--nlz-accent-bg", "colorAccentBg"],
+        ["--nlz-highlight-bg", "colorHighlightBg"],
+        ["--nlz-window-bg", "colorWindowBg"],
     ];
-    const STORAGE_KEYS = ["THEME_CURRENT", "THEMES_USER"].concat(PALETTE.map((entry) => entry[0]));
 
-    function parse(text) {
-        const values = {};
-        for (const [, , cssVar] of PALETTE) {
-            const match = text.match(new RegExp(cssVar + "\\s*:\\s*(#[0-9a-fA-F]{6})"));
-            if (!match) return null;
-            values[cssVar] = match[1].toLowerCase();
-        }
-        return values;
-    }
+    let lastZip = "";
+    let busy = false;
 
-    // Transport 1: fetch the served mod CSS directly, cache-busted so file
-    // changes show up instead of the startup snapshot.
-    async function readViaFetch() {
-        const response = await fetch(MODS_CSS_URL + "?ts=" + Date.now(), { cache: "no-store" });
-        if (!response.ok) throw new Error("css-mods fetch status " + response.status);
-        const values = parse(await response.text());
-        if (!values) throw new Error("palette variables not found in css-mods");
-        return values;
-    }
+    // Diagnostics readable without DevTools console: inspect
+    // window.__nlzosTheme in vivaldi://inspect or the browser console.
+    const state = { started: Date.now(), ticks: 0, lastResult: "", lastZipLen: 0, errors: [] };
+    window.__nlzosTheme = state;
 
-    // Transport 2: one-shot <link> with a cache-busted URL, then computed
-    // custom properties. Stylesheet loads bypass fetch's cross-origin rules
-    // and computed styles are readable regardless of stylesheet origin.
-    function readViaLink() {
+    // Stylesheet loads bypass fetch's chrome:// restrictions, and computed
+    // custom properties are readable from any loaded stylesheet. The
+    // cache-busted URL re-reads the folder contents on every poll.
+    function readPaletteCss() {
         return new Promise((resolve, reject) => {
             const link = document.createElement("link");
             link.rel = "stylesheet";
@@ -66,98 +53,83 @@
             };
             link.onload = () => {
                 const style = getComputedStyle(document.documentElement);
-                const values = {};
-                for (const [, , cssVar] of PALETTE) {
+                const zip = style.getPropertyValue(ZIP_VAR).trim().replace(/^"|"$/g, "");
+                if (!zip) return finish(reject, new Error(ZIP_VAR + " empty"));
+                const colors = {};
+                for (const [cssVar] of COLORS) {
                     const value = style.getPropertyValue(cssVar).trim().toLowerCase();
-                    if (!HEX.test(value)) return finish(reject, new Error(cssVar + " unresolved"));
-                    values[cssVar] = value;
+                    if (!/^#[0-9a-f]{6}$/.test(value)) return finish(reject, new Error(cssVar + " unresolved"));
+                    colors[cssVar] = value;
                 }
-                finish(resolve, values);
+                finish(resolve, { zip, colors });
             };
-            link.onerror = () => finish(reject, new Error("css-mods link load failed"));
+            link.onerror = () => finish(reject, new Error("css-mods load failed"));
             document.head.append(link);
             link.href = MODS_CSS_URL + "?ts=" + Date.now();
+            setTimeout(() => finish(reject, new Error("css-mods load timeout")), 4000);
         });
     }
 
-    function readStorage() {
-        return new Promise((resolve) => {
+    function importTheme(base64) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error("import timeout")), 5000);
             try {
-                chrome.storage.local.get(STORAGE_KEYS, (result) => resolve(result));
+                vivaldi.themePrivate.import({ dataBlob: bytes.buffer }, (result) => {
+                    clearTimeout(timer);
+                    resolve(result);
+                });
             } catch (error) {
-                resolve(null);
+                clearTimeout(timer);
+                reject(error);
             }
         });
     }
 
-    function apply(ui, palette) {
-        const patch = {};
-        for (const [key, , cssVar] of PALETTE) {
-            const current = typeof ui[key] === "string" ? ui[key].toLowerCase() : "";
-            if (current !== palette[cssVar]) patch[key] = palette[cssVar];
-        }
-
-        // Keep the Noctalia theme entry in sync so the Settings UI and the
-        // Preferences snapshot written on exit match the live colors.
-        let themes = ui.THEMES_USER;
-        const storedAsString = typeof themes === "string";
-        if (storedAsString) {
-            try {
-                themes = JSON.parse(themes);
-            } catch (error) {
-                themes = [];
-            }
-        }
-        if (Array.isArray(themes)) {
-            const theme = themes.find((entry) => entry && entry.name === THEME_NAME);
-            if (theme) {
-                let themeChanged = false;
-                for (const [, property, cssVar] of PALETTE) {
-                    const current = typeof theme[property] === "string" ? theme[property].toLowerCase() : "";
-                    if (current !== palette[cssVar]) {
-                        theme[property] = palette[cssVar];
-                        themeChanged = true;
-                    }
-                }
-                if (themeChanged) {
-                    patch.THEMES_USER = storedAsString ? JSON.stringify(themes) : themes;
-                }
-            }
-        }
-
-        if (Object.keys(patch).length) chrome.storage.local.set(patch);
-        return Object.keys(patch).length > 0;
+    // Vivaldi's own store load can land after the mod's startup import and
+    // leave stale colors behind; comparing the stored theme against the
+    // palette lets every tick heal that drift without a browser restart.
+    async function storedThemeMatchesPalette(colors) {
+        const wrap = await vivaldi.prefs.get("vivaldi.themes.user");
+        const theme = wrap && wrap.value && wrap.value.find((entry) => entry && entry.id === THEME_ID);
+        if (!theme) return false;
+        return COLORS.every(([cssVar, property]) => String(theme[property]).toLowerCase() === colors[cssVar]);
     }
-
-    let readPalette = readViaFetch;
-    let announced = false;
-    let busy = false;
 
     async function tick() {
         if (busy) return;
         busy = true;
+        state.ticks++;
         try {
-            if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) return;
-            const ui = await readStorage();
-            // Respect a manually chosen theme: sync only while Noctalia is current.
-            if (!ui || ui.THEME_CURRENT !== THEME_NAME) return;
-            const palette = await readPalette();
-            const changed = apply(ui, palette);
-            if (!announced) {
-                announced = true;
-                console.info(changed
-                    ? "nlzos-theme: live palette sync active"
-                    : "nlzos-theme: live palette sync active (already in sync)");
+            if (typeof vivaldi === "undefined" || !vivaldi.themePrivate) {
+                state.lastResult = "vivaldi.themePrivate unavailable";
+                return;
+            }
+            const palette = await readPaletteCss();
+            state.lastZipLen = palette.zip.length;
+            const changed = palette.zip !== lastZip;
+            if (changed || !(await storedThemeMatchesPalette(palette.colors))) {
+                await importTheme(palette.zip);
+                state.lastResult = changed ? "imported" : "re-imported after drift";
+                lastZip = palette.zip;
+                console.info("nlzos-theme: live palette imported");
+            } else {
+                state.lastResult = "in sync";
             }
         } catch (error) {
-            // Rotate transports on failure; a permanently failing pair means
-            // the mod idles without touching anything.
-            readPalette = readPalette === readViaFetch ? readViaLink : readViaFetch;
+            // The mods folder, the served CSS, or the private API may be
+            // unavailable; staying user-silent is the contract.
+            state.lastResult = "error: " + (error && error.message || String(error));
+            if (state.errors.length < 20) state.errors.push(state.lastResult);
         } finally {
             busy = false;
         }
     }
 
+    // The first tick imports even matching colors, so a theme that drifted
+    // (manual edit, stale Preferences) self-heals on window start.
     setInterval(tick, POLL_MS);
     tick();
 })();
