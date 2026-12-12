@@ -327,6 +327,19 @@ writers update one Noctalia theme. The mod relies on Vivaldi's private
 `themePrivate` API and the CSS-mods data URL, validated against Vivaldi
 8.3.1; a future major version may need it adjusted.
 
+### Start Page and search defaults
+
+The installer seeds a search-only Start Page: widgets, navigation
+shortcuts and add buttons are disabled in `Preferences`, the search field
+stays, and `~/.config/vivaldi-mods/nlzos-ntp.css` hides the speed dial grid
+(the only part without a preference). Seeded values are written only when
+absent, so later adjustments in Quick Settings survive reruns.
+
+Search-engine GUIDs are generated per profile, so the Google default is set
+once by `nlzos-theme.js` on first start — for both the address bar and the
+Start Page search field — and recorded in `chrome.storage.local`; engine
+changes made afterwards are never overridden.
+
 ## Shell
 
 ### Zsh and Starship

@@ -26,6 +26,19 @@
   that URL is blocked and was dropped. The mod publishes
   `window.__nlzosTheme` diagnostics because the silent fail-safe design
   made the first field report undiagnosable.
+- 2026-12-12: Start Page predefined as search-only. Preferences cover
+  widgets (`vivaldi.dashboard.widgets=[]`), navigation hiding, navigation
+  shortcuts off, add buttons off; the speed dial grid has no preference
+  (checked in `prefs_definitions.json`), so `nlzos-ntp.css` hides it in the
+  CSS-mods folder. Values are seeded only when absent.
+- 2026-12-12: Google as default search: `default_search_provider_data`
+  in Preferences is accepted but does not change the effective default, and
+  engine GUIDs (`default_search_provider.guid`) are per-profile, so neither
+  can be seeded pre-start. `nlzos-theme.js` sets both the browser and Start
+  Page search defaults to Google by name on first start and records a
+  marker in `chrome.storage.local`; later user choices stand. Verified on a
+  seeded profile: address bar and Start Page report Google via
+  `vivaldi.searchEngines`.
 - 2026-12-12: `colorWindowBg` paints the `#browser` window background behind
   the transparent toolbars (proven by importing a theme with a distinctive
   window color); it is not exposed as a CSS variable. Mapping it to

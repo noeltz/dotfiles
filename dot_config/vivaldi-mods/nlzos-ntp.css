@@ -1,0 +1,10 @@
+/* nlzOS: keep the Vivaldi Start Page to the search field only.
+ * Widgets and add buttons are disabled by Vivaldi preferences seeded by the
+ * installer; the speed dial grid has no preference, so it is hidden here.
+ * The class names are Vivaldi UI internals (8.3), re-checked after major
+ * updates. */
+.startpage .SpeedDials-Wrapper,
+.startpage .Dashboard,
+.startpage .SpeedDial-Add-Buttons {
+    display: none !important;
+}

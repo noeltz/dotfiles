@@ -41,6 +41,35 @@
     let lastZip = "";
     let startupImports = 0;
     let busy = false;
+    let searchSeeded = false;
+
+    // One-time default search engine seeding. Engine GUIDs are per-profile,
+    // so this cannot be pre-seeded from files; the mod sets Google by name
+    // on first start and records a marker, so later user choices are never
+    // overridden.
+    chrome.storage.local.get(["nlzos_search_default_seeded"], (state) => {
+        searchSeeded = !!(state && state.nlzos_search_default_seeded);
+    });
+
+    async function ensureGoogleSearchDefault() {
+        if (searchSeeded || typeof vivaldi === "undefined" || !vivaldi.searchEngines) return;
+        try {
+            const data = await vivaldi.searchEngines.getTemplateUrls();
+            const google = (data.templateUrls || []).find((engine) => engine.name === "Google");
+            if (!google) return;
+            const defaults = vivaldi.searchEngines.DefaultType || {};
+            const types = [defaults.DEFAULT_SEARCH, defaults.DEFAULT_SEARCH_FIELD].filter(Boolean);
+            const needed = types.filter((type) => data[type] !== google.guid);
+            if (needed.length) {
+                await Promise.all(needed.map((type) => vivaldi.searchEngines.setDefault(type, google.guid)));
+                console.info("nlzos-theme: Google set as default search engine");
+            }
+            searchSeeded = true;
+            chrome.storage.local.set({ nlzos_search_default_seeded: true });
+        } catch (error) {
+            // Retried on the next tick; the marker stops repeats once seeded.
+        }
+    }
 
     // Diagnostics readable without DevTools console: inspect
     // window.__nlzosTheme in vivaldi://inspect or the browser console.
@@ -140,6 +169,7 @@
         busy = true;
         state.ticks++;
         try {
+            await ensureGoogleSearchDefault();
             if (typeof vivaldi === "undefined" || !vivaldi.themePrivate) {
                 state.lastResult = "vivaldi.themePrivate unavailable";
                 return;
