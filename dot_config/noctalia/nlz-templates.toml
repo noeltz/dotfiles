@@ -24,6 +24,10 @@ output_path = "$XDG_DATA_HOME/color-schemes/chromium.json"
 post_hook = "bash '{{ config_dir }}/templates/chromium-colors/apply.sh'"
 hook_async = true
 
+[theme.templates.user.vivaldi-live]
+input_path = "templates/vivaldi-live/palette.css"
+output_path = "$XDG_CONFIG_HOME/vivaldi-mods/noctalia-palette.css"
+
 [theme.templates.user.brave-ntp]
 input_path = "templates/brave-ntp/ntp-prefs.json"
 output_path = "$XDG_DATA_HOME/nlzos/brave-ntp-prefs.json"

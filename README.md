@@ -67,7 +67,7 @@ To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 | Terminals | Alacritty and Kitty configuration, Fastfetch |
 | Desktop | Niri defaults in managed `conf.d/` fragments, Noctalia left bar and theme templates |
 | Fonts | Nerdwand Mono user install, Fontconfig preference, desktop font hook |
-| Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Vivaldi Wayland launcher |
+| Desktop integration | Managed `mimeapps.list`, Niri portal preferences, Vivaldi Wayland launcher, live Vivaldi palette mod |
 | Personal tools | Opt-in Proton Pass CLI installer |
 
 ## Noctalia desktop defaults
@@ -167,10 +167,9 @@ in the nlzOS installer creates those policy files and hands them to the
 desktop user, so palette changes need no elevation; a browser the installer
 did not prepare is skipped.
 
-Chromium, Chrome, and Brave apply the color. The installer's
-`02_vivaldi.sh` prepares Vivaldi's file after installing the browser;
-Vivaldi's custom interface is not expected to use `BrowserThemeColor`, so
-check `vivaldi://policy` after a palette change.
+Chromium, Chrome, and Brave apply the color. Vivaldi does not support
+`BrowserThemeColor` at all; its palette sync is the `vivaldi-live`
+template and UI mod described under "Vivaldi".
 
 ### Brave Origin
 
@@ -278,6 +277,36 @@ The nlzOS installer owns the browser: `02_vivaldi.sh` installs the official
 RPM, and the package's post-install script adds Vivaldi's own update
 repository. These dotfiles manage no Vivaldi policies; the browser is
 configured in its own settings.
+
+### Live palette sync
+
+Vivaldi reads its native theme from `Preferences` only at startup and does
+not support Chromium's `BrowserThemeColor` policy, so the Noctalia palette
+reaches the running browser through an injected UI mod:
+
+- The `vivaldi-live` Noctalia template renders the palette into
+  `~/.config/vivaldi-mods/noctalia-palette.css` (custom properties only).
+- `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
+  `window.html` by the nlzOS installer, polls that folder every two seconds
+  and writes changed colors into Vivaldi's theme storage, so the browser
+  chrome repaints while it runs — no restart, no clicks.
+- Sync applies only while the **Noctalia** theme is selected; choosing
+  another theme pauses the mod until you switch back.
+- Cold start stays covered by the community `vivaldi` template, which writes
+  the theme into `Preferences` while Vivaldi is closed.
+
+One-time setup, which no script can perform for you:
+
+1. Enable **Allow for using CSS modifications** in `vivaldi://experiments`.
+2. Settings → Appearance → Custom UI Modifications → select
+   `~/.config/vivaldi-mods`.
+3. Restart Vivaldi once.
+
+nlzOS `07_vivaldi_mods.sh` maintains the injection: a systemd path unit
+re-applies it whenever a Vivaldi update replaces `window.html` or chezmoi
+updates the mod script. Web page content is not themed. The mod relies on
+Vivaldi's private storage keys, validated against Vivaldi 8.3; a future
+major version may need it adjusted.
 
 ## Shell
 
