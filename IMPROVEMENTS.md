@@ -2,6 +2,10 @@
 
 ## Decisions
 
+- 2026-12-13: `.chezmoiignore.tmpl` excludes the root `IMPROVEMENTS.md`, so the
+  project ledger is no longer deployed to `$HOME`. The deployed copy was stale
+  and has been removed. `AGENTS.md` is still not excluded; project instructions
+  belong in this source only after adding it there too.
 - 2026-12-13: chezmoi no longer deploys `~/.config/micro/settings.json`. Noctalia's
   community `micro` template writes both the colorscheme file and the
   `colorscheme` key, so a managed copy with `default` made every dotfiles apply
