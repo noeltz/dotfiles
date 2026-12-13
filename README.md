@@ -2,6 +2,10 @@
 
 Reusable, chezmoi-managed user settings for nlzOS and other Linux systems.
 
+**Goal:** the user-level half of that desktop, deployed under the sudo
+caller's home: one wallpaper-derived palette applied across every application
+that can consume it, plus Noctalia and whichever Wayland compositor is in use.
+
 Use them on nlzOS or another distribution without running the nlzOS
 installer. Install the tools you want through your own distribution; these
 dotfiles do not install system packages or enable services on their own.
