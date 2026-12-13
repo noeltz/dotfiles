@@ -42,11 +42,12 @@ output_path = "$XDG_DATA_HOME/color-schemes/NoctaliaQtEngine.colors"
 post_hook = "bash '{{ config_dir }}/templates/qtengine/apply.sh'"
 hook_async = false
 
+[theme.templates.user.gtk-accent]
+input_path = "templates/gtk-accent/accent.colors"
+output_path = "$XDG_DATA_HOME/nlzos/gtk-accent"
+post_hook = "bash '{{ config_dir }}/templates/gtk-accent/apply.sh'"
+hook_async = false
+
 [theme.templates.user.kwrite]
 input_path = "templates/kwrite/noctalia.theme"
 output_path = "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/noctalia.theme"
-
-[theme.templates.user.gtkreload]
-input_path = '/dev/null'
-output_path = '/dev/null'
-#post_hook = '$XDG_BIN_HOME/gtkreload'

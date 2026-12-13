@@ -132,6 +132,23 @@ enabled = false
 Then restore the previous `theme.colorScheme` without discarding unrelated
 QtEngine settings.
 
+### GTK accent
+
+GTK3 and non-libadwaita GTK4 applications follow the palette through
+Noctalia's builtin `gtk3` and `gtk4` templates, which write
+`~/.config/gtk-3.0/noctalia.css` and `~/.config/gtk-4.0/noctalia.css` and make
+`gtk.css` import them. GTK reads those files when an application starts, so a
+running GTK application keeps its colors until it restarts.
+
+libadwaita applications take their accent from the settings portal instead,
+which exposes `org.gnome.desktop.interface accent-color` as one of nine fixed
+colors. The `gtk-accent` template renders the palette primary and its hook
+writes the closest named accent with `gsettings`; neutral colors map to
+`slate`. The accent therefore approximates the palette rather than matching
+it exactly. The hook leaves the key alone when `gsettings` or the schema is
+missing, and it does not set `color-scheme`, which Noctalia owns through
+`[theme].sync_color_scheme`.
+
 ### File dialogs
 
 QtEngine's platform theme provides no native file dialog, so Qt apps fall

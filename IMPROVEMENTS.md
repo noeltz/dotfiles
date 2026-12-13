@@ -2,6 +2,33 @@
 
 ## Decisions
 
+- 2026-12-13: chezmoi no longer deploys `~/.config/micro/settings.json`. Noctalia's
+  community `micro` template writes both the colorscheme file and the
+  `colorscheme` key, so a managed copy with `default` made every dotfiles apply
+  strip the palette until the next template application. One writer now owns the
+  file.
+- 2026-12-13: Removed the second palette engine's remains: the empty
+  `dot_config/matugen/` and `dot_config/dms/` source directories, the host's
+  `~/.config/matugen`, `~/.config/dms`, and `matugen.micro` colorscheme, the
+  DMS-era GTK files (`colors.css`, `dank-colors.css`, `window_decorations.css`,
+  `assets/`, `gtk-theme.dms-backup`), and their imports in both `gtk.css`
+  files. Those imports pulled static DMS-era colours into every GTK app and
+  contradicted the single-palette rule; Noctalia's `noctalia.css` import is the
+  only one left.
+- 2026-12-13: libadwaita accent closed through the settings portal.
+  `templates/gtk-accent` renders the palette primary and its hook sets
+  `org.gnome.desktop.interface accent-color`, because libadwaita apps take
+  their accent from that enum (nine names, read through
+  `xdg-desktop-portal`) and ignore `gtk-4.0` CSS. The palette colour is mapped
+  to the nearest hue, and neutrals map to `slate`. Rejected: relying on the
+  `@define-color accent_*` values Noctalia already writes, which libadwaita
+  does not use for its accent; and a custom portal backend, which is far
+  larger than the gap.
+- 2026-12-13: Removed the inert `gtkreload` user template. GTK reads its CSS
+  when a process starts and Noctalia's builtin `gtk` apply script only appends
+  the import and selects the `adw-gtk3` variant, so no helper can repaint a
+  running GTK application.
+
 - 2026-12-12: Edge helpers replaced by Vivaldi equivalents: a
   `~/.local/bin/vivaldi-stable` Wayland wrapper and a
   `vivaldi-stable.desktop` override, same pattern as Edge had. Chezmoi
@@ -79,6 +106,14 @@
   dropped its Vivaldi entries (policy unsupported).
 
 ## Risks
+
+- Noctalia drops or awaits post-hooks left over from a superseded theme
+  change, and inline hooks wait behind background ones, including
+  `chromium-colors` refreshing browsers with a 5 s timeout. Rapid successive
+  palette changes can therefore leave a channel (accent, QtEngine, Vivaldi,
+  Brave) on an older palette until the next change. Measured on Noctalia
+  5.7.0: about 10 s from `theme-mode-toggle` to a settled accent. Verify hook
+  results by waiting for the value to settle, not with a short fixed sleep.
 
 - `themePrivate.import`, the `css-mods` data URL, and the theme schema are
   Vivaldi-private; validated on 8.3.1 only. A major update can break the
