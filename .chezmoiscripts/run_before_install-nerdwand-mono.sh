@@ -1,8 +1,6 @@
 #!/bin/sh
 set -eu
 
-[ "${NLZOS_DOTFILES_PROFILE:-}" != bootstrap ] ||
-    { echo 'Nerdwand Mono: skipped during bootstrap' >&2; exit 0; }
 [ "$(uname -s)" = Linux ] || exit 0
 for tool in curl unzip install fc-cache fc-list mktemp; do
     command -v "$tool" >/dev/null || exit 0

@@ -30,23 +30,27 @@ This connects the source without applying it.
 > from another repo, keep that source intact and review this repo
 > separately.
 
-Chezmoi deploys all **public** configuration files without opt-in,
-regardless of OS or nlzOS package profile. Runtime hooks only run where
-supported and skip integrations whose prerequisites are missing.
+A connected checkout works without the nlzOS installer. Shared configuration
+is available without opt-in. On other Linux distributions, install the apps
+and session services you intend to use separately. Hooks check their local
+prerequisites; integrations such as managed browser policies still need
+system files that a standalone chezmoi apply does not provision.
 
-Private `nlzos-personal` targets are available only in ordinary,
-non-bootstrap chezmoi use and require explicit opt-in. Run
-`chezmoi edit-config` and add this setting to the existing `[data]` table
-(or create it if absent):
+Personal workflows are public source files that deploy only in ordinary
+chezmoi use with explicit opt-in. Run `chezmoi edit-config` and add this
+setting to the existing `[data]` table (or create it if absent):
 
 ```toml
 [data]
-nlzosPersonal = true
+personal = true
 ```
 
-Review `chezmoi diff`, then run `chezmoi apply`. Personal additions are safe
-to publish and use separate paths under `~/.local/bin/nlzos-personal/`;
-they do not replace public files. Do not store secrets there.
+Review `chezmoi diff`, then run `chezmoi apply`. The personal list in
+`.chezmoiignore.tmpl` covers the Kilo configuration, the Proton Pass CLI
+installer wrapper, and the optional Nerdwand Mono download hook. Add new
+personal items to that list at their intended destination paths; scripts in
+`.chezmoiscripts/` are matched without their `run_*` source attributes.
+Opting out does not remove anything already applied. Do not commit secrets.
 
 ## Daily usage
 
@@ -237,8 +241,8 @@ wallets.
 
 ## Fonts
 
-nlzOS bootstrap does not install Nerdwand Mono. On ordinary Linux applies,
-the dotfiles hook reuses an existing system or user copy. Otherwise, it
+The shared defaults do not download Nerdwand Mono. On ordinary Linux applies
+with personal mode enabled, the hook reuses a system or user copy. Otherwise, it
 installs the latest upstream TTFs into
 `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo.
 The fallback needs `curl`, `unzip`, and Fontconfig and is disabled during
@@ -415,7 +419,7 @@ initialization script and refreshes it when the executable changes.
 
 Proton Pass CLI is not part of the nlzOS bootstrap. Explicit personal opt-in
 deploys the executable wrapper, but does not run it. To install the CLI, run
-`~/.local/bin/nlzos-personal/install-proton-pass-cli` yourself. The wrapper
+`~/.local/bin/install-proton-pass-cli` yourself. The wrapper
 downloads Proton's official installer over HTTPS and runs it with the target
 set to `~/.local/bin`, without requiring a system-wide install or sudo.
 
@@ -427,7 +431,9 @@ applicable hooks once per installer run, even on a CLI-only install. It
 overwrites managed files without deleting unrelated files, then discards
 the temporary checkout and state. It skips users who already have a source
 directory. Personal additions are never applied by bootstrap. The installer
-sets `NLZOS_DOTFILES_PROFILE=bootstrap` to enforce that boundary.
+sets `DOTFILES_PROFILE=bootstrap` to enforce that boundary even if personal
+mode is enabled. Re-running the installer does not disconnect or apply an
+existing chezmoi checkout.
 
 Installer and dotfiles releases must be coordinated: bootstrap fetches the
 latest default branch, not a local checkout.

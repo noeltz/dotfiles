@@ -2,7 +2,7 @@
 set -eu
 
 [ "$(uname -s)" = Linux ] || exit 0
-for tool in curl sha256sum mktemp install date; do
+for tool in niri python3 curl sha256sum mktemp install date; do
     command -v "$tool" >/dev/null || exit 0
 done
 
