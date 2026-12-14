@@ -166,6 +166,19 @@ menu (the gear button), or edit both `misc.dialogTheme` and
 `[KFileDialog Settings] Show hidden files`. Restart running Qt apps after
 changing the dialog theme.
 
+The dotfiles also set GTK's `org.gtk.Settings.FileChooser show-hidden` to
+`true` for choosers that honor that schema. Niri routes portal file requests
+through KDE first, with GTK as a fallback.
+
+KDE's portal in Plasma 6.8.4 creates a `QFileDialog` for ordinary
+folder-only requests, such as Vivaldi's CSS UI Mods folder picker. QtEngine
+intentionally does not delegate native dialogs from portal processes, so
+this picker falls back to Qt's dialog and the KDE hidden-files setting does
+not reach it. [KDE changed the portal to use `KFileWidget` directly for folder requests](https://github.com/KDE/xdg-desktop-portal-kde/commit/ffcb51a916571c0c47bcf4ddf7a80bfcff7d7ebd).
+Verify the picker after the distro ships that change. Folder-only pickers
+still exclude regular files, and apps with custom pickers may ignore both
+desktop defaults.
+
 ### KWrite editor colors
 
 Noctalia generates a separate `Noctalia` theme for KWrite's text area and
