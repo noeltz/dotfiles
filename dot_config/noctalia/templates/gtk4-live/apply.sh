@@ -8,10 +8,11 @@ key_path=/org/gnome/desktop/a11y/interface/reduced-motion
 portal=org.freedesktop.portal.Desktop
 appearance=org.freedesktop.appearance
 config=${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0
+import='@import url("noctalia.css");'
 
 [[ -n ${XDG_RUNTIME_DIR:-} && -s $config/noctalia.css ]] || exit 0
-grep -Fq '@import url("noctalia.css");' "$config/gtk.css" 2>/dev/null || exit 0
-for tool in gsettings dconf busctl flock sha256sum; do
+grep -Fq "$import" "$config/gtk.css" 2>/dev/null || exit 0
+for tool in flock sha256sum; do
     command -v "$tool" >/dev/null || exit 0
 done
 
@@ -19,10 +20,55 @@ state=$XDG_RUNTIME_DIR/nlzos-gtk4-live
 mkdir -p -- "$state"
 exec 9>"$state/lock"
 flock -w 2 9
-sum=$(sha256sum <"$config/noctalia.css")
-[[ ! -f $state/applied || $(<"$state/applied") != "$sum" ]] || exit 0
 
 warn() { printf 'gtk4-live: %s\n' "$*" >&2; }
+
+mirror_css() {
+    local destination=$1 tmp
+    tmp=$(mktemp "$destination.XXXXXXXX") || return 1
+    if ! cp -- "$2" "$tmp" || ! mv -fT -- "$tmp" "$destination"; then
+        rm -f -- "$tmp"
+        return 1
+    fi
+    rm -f -- "$state/applied"
+}
+
+mirror_flatpak() {
+    local dir=$HOME/.var/app/$1/config/gtk-4.0 file name
+    [[ ! -L $dir ]] || return 1
+    for name in gtk.css noctalia.css noctalia-extensions.css; do
+        file=$dir/$name
+        [[ ! -L $file && ( ! -e $file || -f $file ) ]] || return 1
+    done
+    [[ ! -e $dir/gtk.css || $(<"$dir/gtk.css") == "$import" ]] || return 1
+    mkdir -p -- "$dir" || return 1
+    for name in noctalia-extensions.css noctalia.css; do
+        cmp -s -- "$config/$name" "$dir/$name" || mirror_css "$dir/$name" "$config/$name" || return 1
+    done
+    if [[ ! -e $dir/gtk.css ]]; then
+        mirror_css "$dir/gtk.css" <(printf '%s\n' "$import") || return 1
+    fi
+}
+
+# Populate all eligible sandboxes before telling GTK to reparse the palette.
+if command -v flatpak >/dev/null && [[ -r $config/noctalia-extensions.css ]]; then
+    while IFS= read -r app; do
+        [[ $app =~ ^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$ ]] || continue
+        flatpak info -- "$app" >/dev/null 2>&1 || continue
+        mirror_flatpak "$app" || warn "could not mirror GTK CSS for $app; check for existing custom CSS"
+    done < "${BASH_SOURCE[0]%/*}/flatpaks"
+fi
+
+sum=$(sha256sum <"$config/noctalia.css")
+if [[ -r $config/noctalia-extensions.css ]]; then
+    sum+=$(sha256sum <"$config/noctalia-extensions.css")
+fi
+[[ ! -f $state/applied || $(<"$state/applied") != "$sum" ]] || exit 0
+
+for tool in gsettings dconf busctl; do
+    command -v "$tool" >/dev/null || exit 0
+done
+
 portal_motion() {
     busctl --user --timeout=250ms call "$portal" /org/freedesktop/portal/desktop \
         org.freedesktop.portal.Settings Read ss "$appearance" "$key"
