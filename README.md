@@ -364,6 +364,14 @@ changes made afterwards are never overridden.
 
 ## Shell
 
+### Bash
+
+`~/.bashrc` uses the shared two-line Starship prompt when available and a
+small ANSI prompt otherwise. Both use the terminal palette; `NO_COLOR`
+or `TERM=dumb` selects a plain prompt. The file only affects interactive
+Bash and doesn't change the default shell. Put local aliases and overrides
+in `~/.config/bash/local.bash`.
+
 ### Zsh and Starship
 
 Zsh uses Micro as `EDITOR` when it is unset or empty, including in terminals

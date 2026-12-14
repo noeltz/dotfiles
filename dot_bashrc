@@ -1,0 +1,20 @@
+# Configuration for interactive Bash shells only.
+[[ $- == *i* ]] || return
+
+shopt -s histappend checkwinsize
+HISTCONTROL=${HISTCONTROL:-ignoreboth}
+PROMPT_DIRTRIM=${PROMPT_DIRTRIM:-3}
+
+# Use the terminal's ANSI palette, not a second set of theme colors.
+if [[ ${TERM:-dumb} == dumb || -n ${NO_COLOR:-} ]]; then
+    PS1='\w\n\$ '
+elif command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+else
+    PS1='\[\e[1;36m\]\w\[\e[0m\]\n\[\e[1;32m\]\$\[\e[0m\] '
+fi
+
+# Machine-local aliases and shell settings, not managed by chezmoi.
+if [[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/bash/local.bash ]]; then
+    source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/local.bash"
+fi
