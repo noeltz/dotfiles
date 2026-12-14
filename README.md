@@ -46,9 +46,9 @@ personal = true
 ```
 
 Review `chezmoi diff`, then run `chezmoi apply`. The personal list in
-`.chezmoiignore.tmpl` covers the Kilo configuration, the Proton Pass CLI
-installer wrapper, and the optional Nerdwand Mono download hook. Add new
-personal items to that list at their intended destination paths; scripts in
+`.chezmoiignore.tmpl` covers the Kilo configuration and the Proton Pass CLI
+installer wrapper. Add new personal items to that list at their intended
+destination paths; scripts in
 `.chezmoiscripts/` are matched without their `run_*` source attributes.
 Opting out does not remove anything already applied. Do not commit secrets.
 
@@ -241,12 +241,12 @@ wallets.
 
 ## Fonts
 
-The shared defaults do not download Nerdwand Mono. On ordinary Linux applies
-with personal mode enabled, the hook reuses a system or user copy. Otherwise, it
-installs the latest upstream TTFs into
-`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo.
-The fallback needs `curl`, `unzip`, and Fontconfig and is disabled during
-nlzOS bootstrap. Old user copies are not removed and may still be selected.
+Nerdwand Mono is a shared default for apps such as Noctalia and Kitty.
+On Linux, including during bootstrap, the hook reuses a system or user copy.
+Otherwise, it installs the latest upstream TTFs into
+`${XDG_DATA_HOME:-$HOME/.local/share}/fonts/nerdwand-mono`, without sudo,
+when `curl`, `unzip`, and Fontconfig are available. Old user copies are not
+removed and may still be selected.
 Check the selected file with
 `fc-match -f '%{file}\n' 'Nerdwand Mono'`.
 
