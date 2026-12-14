@@ -422,6 +422,23 @@ or downloads and runs Proton's official installer over HTTPS. It installs
 only the CLI into `~/.local/bin`, without sudo. Chezmoi does not deploy the
 installer hook as a command on your PATH.
 
+A second personal hook checks `pass-cli info` and, if there is no usable
+session, offers browser login from an interactive terminal. Open the URL
+shown by the CLI and enter any Pass-specific password at its prompt. The
+hook uses no stored credentials or tokens, and skips login without a
+terminal. Declining or a failed login does not stop the apply. To retry
+outside chezmoi, run `pass-cli login`, then `pass-cli info`.
+
+If `gh` and `git` are available, the next personal hook also sets up GitHub.
+It reuses an existing `github.com` login or reads the `password` field of
+`personal` → `github-pat` from an authenticated Proton Pass session and
+passes the token to `gh` over stdin. `gh` controls where the login is saved;
+it can fall back to its local config if the system credential store is
+unavailable. The hook skips if `GH_TOKEN` or `GITHUB_TOKEN` is already set.
+After verifying authentication, it updates global Git `user.name` and
+`user.email` from the account, using GitHub's ID-based noreply address.
+Failures do not stop the apply; the next personal apply can retry.
+
 ## How the nlzOS installer uses this repo
 
 The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses the latest
