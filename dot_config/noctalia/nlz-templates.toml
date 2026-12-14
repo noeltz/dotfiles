@@ -48,6 +48,12 @@ output_path = "$XDG_DATA_HOME/nlzos/gtk-accent"
 post_hook = "bash '{{ config_dir }}/templates/gtk-accent/apply.sh'"
 hook_async = false
 
+[theme.templates.user.gtk4-live]
+input_path = "templates/gtk4-live/palette.colors"
+output_path = "$XDG_DATA_HOME/nlzos/gtk4-live-palette"
+post_hook = "bash '{{ config_dir }}/templates/gtk4-live/apply.sh'"
+hook_async = false
+
 [theme.templates.user.kwrite]
 input_path = "templates/kwrite/noctalia.theme"
 output_path = "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/noctalia.theme"
