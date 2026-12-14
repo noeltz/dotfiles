@@ -196,7 +196,7 @@ template and UI mod described under "Vivaldi".
 
 Brave Origin uses `BrowserThemeColor` for its browser UI. The installer
 also force-installs the nlzOS extension that replaces Brave's stock new-tab
-page and widgets with a plain page. The `chromium-colors` hook publishes
+page and widgets with a minimal search page. The `chromium-colors` hook publishes
 Noctalia's exact surface color to `nlzos-newtab-color.json` before the
 browser policy refresh. The extension listens for managed storage changes,
 so open new tabs update without navigation or a browser restart. Nothing
