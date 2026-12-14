@@ -1,5 +1,5 @@
 [default]
-num_stack = 2
+num_stack = 0 # Disable auto-stacking without disabling Tilemod.
 column_bounds = [2, 255] # column start/end range where auto-stacking occurs
 maximize_solos_on_open = true
 maximize_solos_on_close = true
