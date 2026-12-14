@@ -3,8 +3,11 @@ set -euo pipefail
 
 installer_url='https://proton.me/download/pass-cli/install.sh'
 install_dir="${HOME}/.local/bin"
-tmp_installer="$(mktemp "${TMPDIR:-/tmp}/proton-pass-cli-installer.XXXXXX")"
-trap 'rm -f -- "$tmp_installer"' EXIT
+
+if [[ -x "$install_dir/pass-cli" ]]; then
+    printf 'install-proton-pass-cli: already installed.\n'
+    exit 0
+fi
 
 if ! command -v curl >/dev/null 2>&1; then
     printf 'install-proton-pass-cli: curl is required.\n' >&2
@@ -15,6 +18,8 @@ if ! command -v jq >/dev/null 2>&1; then
     exit 1
 fi
 
+tmp_installer="$(mktemp "${TMPDIR:-/tmp}/proton-pass-cli-installer.XXXXXX")"
+trap 'rm -f -- "$tmp_installer"' EXIT
 mkdir -p -- "$install_dir"
 printf 'Downloading Proton Pass CLI official installer…\n'
 curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \

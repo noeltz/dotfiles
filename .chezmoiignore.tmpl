@@ -9,7 +9,8 @@ thoughts/**
 {{- if or $bootstrap (not (and (kindIs "bool" $personal) $personal)) }}
 .config/kilo
 .config/kilo/**
-.local/bin/install-proton-pass-cli
+.chezmoiscripts/personal
+.chezmoiscripts/personal/**
 {{- end }}
 {{- if not (lookPath "vivaldi-stable") }}
 .local/bin/vivaldi-stable

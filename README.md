@@ -45,12 +45,11 @@ setting to the existing `[data]` table (or create it if absent):
 personal = true
 ```
 
-Review `chezmoi diff`, then run `chezmoi apply`. The personal list in
-`.chezmoiignore.tmpl` covers the Kilo configuration and the Proton Pass CLI
-installer wrapper. Add new personal items to that list at their intended
-destination paths; scripts in
-`.chezmoiscripts/` are matched without their `run_*` source attributes.
-Opting out does not remove anything already applied. Do not commit secrets.
+Review `chezmoi diff`, then run `chezmoi apply`. Put personal hooks under
+`.chezmoiscripts/personal/`; one ignore rule covers the group. For files
+that need specific destinations, such as the Kilo config, list their target
+paths in `.chezmoiignore.tmpl`. Opting out does not remove anything already
+applied. Do not commit secrets.
 
 ## Daily usage
 
@@ -417,11 +416,11 @@ initialization script and refreshes it when the executable changes.
 
 ## Personal tools
 
-Proton Pass CLI is not part of the nlzOS bootstrap. Explicit personal opt-in
-deploys the executable wrapper, but does not run it. To install the CLI, run
-`~/.local/bin/install-proton-pass-cli` yourself. The wrapper
-downloads Proton's official installer over HTTPS and runs it with the target
-set to `~/.local/bin`, without requiring a system-wide install or sudo.
+Proton Pass CLI is not part of the nlzOS bootstrap. On a normal apply with
+`personal = true`, a run-once hook skips an existing `~/.local/bin/pass-cli`
+or downloads and runs Proton's official installer over HTTPS. It installs
+only the CLI into `~/.local/bin`, without sudo. Chezmoi does not deploy the
+installer hook as a command on your PATH.
 
 ## How the nlzOS installer uses this repo
 
