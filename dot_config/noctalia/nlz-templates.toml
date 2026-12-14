@@ -15,7 +15,7 @@ builtin_ids = [
     "starship",
     "wezterm"
 ]
-community_ids = [ "vivaldi", "zed", "yazi", "brave", "brave-origin", "micro", "opencode" ]
+community_ids = [ "vivaldi", "zed", "yazi", "brave", "micro", "opencode" ]
 
 
 [theme.templates.user.chromium-colors]
@@ -28,12 +28,6 @@ hook_async = true
 input_path = "templates/vivaldi-live/palette.css"
 output_path = "$XDG_CONFIG_HOME/vivaldi-mods/noctalia-palette.css"
 post_hook = "bash '{{ config_dir }}/templates/vivaldi-live/apply.sh'"
-hook_async = false
-
-[theme.templates.user.brave-ntp]
-input_path = "templates/brave-ntp/ntp-prefs.json"
-output_path = "$XDG_DATA_HOME/nlzos/brave-ntp-prefs.json"
-post_hook = "bash '{{ config_dir }}/templates/brave-ntp/apply.sh'"
 hook_async = false
 
 [theme.templates.user.qtengine]

@@ -194,15 +194,13 @@ template and UI mod described under "Vivaldi".
 
 ### Brave Origin
 
-The community `brave-origin` Noctalia template paints the chrome UI and
-generates an NTP background image, but Brave uses its own background pref
-when the image toggle is off. The `brave-ntp` template sets
-`brave.new_tab_page.background` to the palette surface color, keeps the
-search box and clock, and hides stats, rewards, news, VPN, and Together
-widgets. Its hook writes `Preferences` only while Brave Origin is stopped;
-when it is running, the write is deferred until it exits, so the next launch
-uses the new color. The watcher logs to
-`~/.local/state/noctalia/brave-ntp/apply.log`.
+Brave Origin uses `BrowserThemeColor` for its browser UI. The installer
+also force-installs the nlzOS extension that replaces Brave's stock new-tab
+page and widgets with a plain page. The `chromium-colors` hook publishes
+Noctalia's exact surface color to `nlzos-newtab-color.json` before the
+browser policy refresh. The extension listens for managed storage changes,
+so open new tabs update without navigation or a browser restart. Nothing
+writes Brave's profile preferences.
 
 Static privacy policies disable Rewards, Wallet, VPN, Leo, News, Talk, P3A,
 stats, and Web Discovery. The installer prepares

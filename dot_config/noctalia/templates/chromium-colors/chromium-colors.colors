@@ -1,3 +1,4 @@
 {
-  "BrowserThemeColor": "{{colors.secondary.default.hex}}"
+  "BrowserThemeColor": "{{colors.secondary.default.hex}}",
+  "NewTabSurfaceColor": "{{colors.surface.default.hex}}"
 }
