@@ -10,8 +10,9 @@ Use them on nlzOS or another distribution without running the nlzOS
 installer. Install the tools you want through your own distribution; these
 dotfiles do not install system packages or enable services on their own.
 
-Related repositories: [nlzOS](https://github.com/noeltz/nlzOS) and
-[nlzOS-packages](https://github.com/noeltz/nlzOS-packages).
+Related repositories: [nlzOS](https://github.com/noeltz/nlzOS),
+[nlzOS-packages](https://github.com/noeltz/nlzOS-packages), and
+[nlzOS-cc](https://github.com/noeltz/nlzOS-cc).
 
 ## Quick start
 
