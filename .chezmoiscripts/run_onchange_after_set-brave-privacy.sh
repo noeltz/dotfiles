@@ -1,6 +1,7 @@
 #!/bin/sh
 # Write Brave's static privacy policies. The nlzOS installer prepares the file
-# as the desktop user, so this hook needs no elevation.
+# as the desktop user, so this hook needs no elevation. The policy text is the
+# whole decision input and lives in this file, so run_onchange_ keys on it.
 set -eu
 
 [ "$(uname -s)" = Linux ] || exit 0

@@ -1,0 +1,51 @@
+#!/bin/sh
+# Reapply Noctalia theme templates after a dotfiles apply so newly added templates
+# and config changes render against the current palette (wallpaper, builtin, or custom).
+# The palette is runtime state Noctalia owns; what decides the rendered result here is
+# the Noctalia configuration plus every registered template input and its post hook, so
+# those digests are the run_onchange_ key. Adding an input file means adding a line.
+# dot_config/noctalia/nlz-noctalia.toml {{ include "dot_config/noctalia/nlz-noctalia.toml" | sha256sum }}
+# dot_config/noctalia/nlz-templates.toml {{ include "dot_config/noctalia/nlz-templates.toml" | sha256sum }}
+# dot_config/noctalia/templates/chromium-colors/chromium-colors.colors {{ include "dot_config/noctalia/templates/chromium-colors/chromium-colors.colors" | sha256sum }}
+# dot_config/noctalia/templates/chromium-colors/apply.sh {{ include "dot_config/noctalia/templates/chromium-colors/apply.sh" | sha256sum }}
+# dot_config/noctalia/templates/vivaldi-live/palette.css {{ include "dot_config/noctalia/templates/vivaldi-live/palette.css" | sha256sum }}
+# dot_config/noctalia/templates/vivaldi-live/apply.sh {{ include "dot_config/noctalia/templates/vivaldi-live/apply.sh" | sha256sum }}
+# dot_config/noctalia/templates/qtengine/qtengine.colors {{ include "dot_config/noctalia/templates/qtengine/qtengine.colors" | sha256sum }}
+# dot_config/noctalia/templates/qtengine/apply.sh {{ include "dot_config/noctalia/templates/qtengine/apply.sh" | sha256sum }}
+# dot_config/noctalia/templates/gtk-accent/accent.colors {{ include "dot_config/noctalia/templates/gtk-accent/accent.colors" | sha256sum }}
+# dot_config/noctalia/templates/gtk-accent/apply.sh {{ include "dot_config/noctalia/templates/gtk-accent/apply.sh" | sha256sum }}
+# dot_config/noctalia/templates/gtk4-live/palette.colors {{ include "dot_config/noctalia/templates/gtk4-live/palette.colors" | sha256sum }}
+# dot_config/noctalia/templates/gtk4-live/apply.sh {{ include "dot_config/noctalia/templates/gtk4-live/apply.sh" | sha256sum }}
+# dot_config/noctalia/templates/gtk4-live/flatpaks {{ include "dot_config/noctalia/templates/gtk4-live/flatpaks" | sha256sum }}
+# dot_config/noctalia/templates/kwrite/noctalia.theme {{ include "dot_config/noctalia/templates/kwrite/noctalia.theme" | sha256sum }}
+set -eu
+
+[ "$(uname -s)" = Linux ] || exit 0
+command -v noctalia >/dev/null || exit 0
+
+# `sudo -H -u` strips WAYLAND_DISPLAY/XDG_RUNTIME_DIR, which noctalia msg needs to
+# reach the running instance; recover them from the process environment.
+pid=$(pgrep -x noctalia 2>/dev/null | head -n1)
+if [ -z "$pid" ]; then
+    echo 'noctalia: not running, theme reapply skipped' >&2
+    exit 0
+fi
+if [ -r "/proc/$pid/environ" ]; then
+    dump=$(tr '\0' '\n' < "/proc/$pid/environ")
+    XDG_RUNTIME_DIR=$(printf '%s\n' "$dump" | sed -n 's/^XDG_RUNTIME_DIR=//p' | head -n1)
+    WAYLAND_DISPLAY=$(printf '%s\n' "$dump" | sed -n 's/^WAYLAND_DISPLAY=//p' | head -n1)
+    export XDG_RUNTIME_DIR WAYLAND_DISPLAY
+fi
+if ! noctalia msg color-scheme-get >/dev/null 2>&1; then
+    echo 'noctalia: cannot reach running instance, theme reapply skipped' >&2
+    exit 0
+fi
+if ! noctalia msg config-reload >/dev/null 2>&1; then
+    echo 'noctalia: config reload failed, theme reapply skipped' >&2
+    exit 0
+fi
+if ! noctalia msg templates-apply >/dev/null 2>&1; then
+    echo 'noctalia: theme templates could not be reapplied' >&2
+    exit 0
+fi
+echo 'noctalia: theme templates reapplied' >&2

@@ -72,6 +72,24 @@ survive an explicit dotfiles reapply.
 
 To update shell plugins, run `~/.local/bin/nlzos-zsh-setup` again.
 
+## Hooks
+
+Hooks are chezmoi scripts in `.chezmoiscripts/` (`run_*` prefixes); personal
+hooks live under `.chezmoiscripts/personal/`. They run on change rather than
+on every apply.
+
+| Class | When it runs | Hooks and reason |
+|---|---|---|
+| `run_once_` | Once, keyed on the script's own content; editing the script runs it again | GTK and KDE file-chooser defaults, Nerdwand Mono install: one-time preference and install actions |
+| `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Brave privacy policies, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
+| `run_after_` (always) | Every apply | Desktop font hook only: its trigger is external state, Nerdwand Mono becoming available to Fontconfig, and the body is a cheap no-op when nothing needs changing |
+
+The Noctalia and tilemod hooks hash the managed files that decide their
+result: `nlz-noctalia.toml`, `nlz-templates.toml`, every registered template
+input and its post hook, and `tilemod_config.toml`. Each hook checks its own
+prerequisites and skips when one is missing, so a missing tool never fails
+the apply.
+
 ## What's included
 
 | Area | What you get |
@@ -112,10 +130,12 @@ managed keys win where they overlap. Back it up outside the Noctalia config
 directory and move intentional differences to `zz-local.toml`. Chezmoi does
 not remove the old file.
 
-While Noctalia is running, applying the dotfiles reapplies the theme
-templates from the current palette (`config-reload`, then `templates-apply`),
-so template or theme-config edits take effect without a manual reapply. If
-Noctalia is not running during the apply, reapply the palette in Noctalia.
+While Noctalia is running, an apply that changes the template inputs or the
+Noctalia configuration reapplies the theme templates from the current palette
+(`config-reload`, then `templates-apply`), so those edits take effect without
+a manual reapply. The hook is keyed on those files, so an unrelated apply
+leaves the running shell alone. If Noctalia is not running during the apply,
+reapply the palette in Noctalia.
 
 ### Live QtEngine colors
 
@@ -124,8 +144,9 @@ without a catalog download. No opt-in is needed. Deployment does not install
 or start Noctalia or QtEngine. At runtime, the hook requires QtEngine
 selected in the session and `jq`. Back up any existing
 `~/.config/qtengine/config.json` before applying. While Noctalia is running,
-the apply hook reapplies the templates, so no manual reapply is needed; if
-Noctalia was not running during the apply, reapply the palette in Noctalia.
+an apply that changes the template inputs or the Noctalia configuration
+reapplies the templates, so no manual reapply is needed; if Noctalia was not
+running during the apply, reapply the palette in Noctalia.
 Verify `NoctaliaQtEngine.colors` exists in the XDG data `color-schemes`
 directory before opening Qt apps. The template updates only
 QtEngine's scheme selection and refreshes its config after rendering so
@@ -188,7 +209,7 @@ desktop defaults.
 ### KWrite editor colors
 
 Noctalia generates a separate `Noctalia` theme for KWrite's text area and
-syntax highlighting. The apply hook regenerates it from the current palette
+syntax highlighting. The theme reapply regenerates it from the current palette
 while Noctalia is running; if Noctalia was not running during the apply,
 reapply the palette in Noctalia. In **Settings > Configure KWrite > Color
 Themes**, choose **Noctalia** as the default theme instead of Automatic
@@ -453,8 +474,9 @@ A second personal hook checks `pass-cli info` and, if there is no usable
 session, offers browser login from an interactive terminal. Open the URL
 shown by the CLI and enter any Pass-specific password at its prompt. The
 hook uses no stored credentials or tokens, and skips login without a
-terminal. Declining or a failed login does not stop the apply. To retry
-outside chezmoi, run `pass-cli login`, then `pass-cli info`.
+terminal. Declining or a failed login does not stop the apply. It runs on
+change, not on every apply, so declining is not re-prompted each time. To
+retry outside chezmoi, run `pass-cli login`, then `pass-cli info`.
 
 If `gh` and `git` are available, the next personal hook also sets up GitHub.
 It reuses an existing `github.com` login or reads the `password` field of
@@ -464,13 +486,16 @@ it can fall back to its local config if the system credential store is
 unavailable. The hook skips if `GH_TOKEN` or `GITHUB_TOKEN` is already set.
 After verifying authentication, it updates global Git `user.name` and
 `user.email` from the account, using GitHub's ID-based noreply address.
-Failures do not stop the apply; the next personal apply can retry.
+Failures do not stop the apply. Like the login hook it runs on change, so a
+retry is `gh auth login` by hand or an edit to the hook.
 
 ## How the nlzOS installer uses this repo
 
 The [nlzOS post-installer](https://github.com/noeltz/nlzOS) uses the latest
 default branch. It applies the same public CLI and desktop defaults and
-applicable hooks once per installer run, even on a CLI-only install. It
+applicable hooks once per installer run, even on a CLI-only install, because
+bootstrap uses a temporary chezmoi state; every hook is therefore eligible
+there rather than only the ones an ordinary apply would re-run. It
 overwrites managed files without deleting unrelated files, then discards
 the temporary checkout and state. It skips users who already have a source
 directory. Personal additions are never applied by bootstrap. The installer

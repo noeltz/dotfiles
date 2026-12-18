@@ -1,4 +1,7 @@
 #!/bin/sh
+# Install or update the upstream niri_tilemod plugin. The plugin itself is fetched at
+# run time and its hash is recorded in state, so this file is the whole decision input
+# and run_onchange_ keys on it.
 set -eu
 
 [ "$(uname -s)" = Linux ] || exit 0

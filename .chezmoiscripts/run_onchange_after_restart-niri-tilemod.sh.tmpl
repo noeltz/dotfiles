@@ -1,5 +1,8 @@
 #!/bin/sh
 # Restart niri_tilemod after a dotfiles apply so tilemod_config.toml edits take effect.
+# The tilemod configuration is the only reason to restart, so its digest is the
+# run_onchange_ key.
+# dot_config/niri/tilemod_config.toml {{ include "dot_config/niri/tilemod_config.toml" | sha256sum }}
 set -eu
 
 [ "$(uname -s)" = Linux ] || exit 0

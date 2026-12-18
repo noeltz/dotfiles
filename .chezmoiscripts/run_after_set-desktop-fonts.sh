@@ -1,4 +1,7 @@
 #!/bin/sh
+# Always run: the trigger is external state, Nerdwand Mono becoming available to
+# fontconfig, which no managed file describes, and the body is a cheap no-op when
+# nothing needs changing.
 set -eu
 
 [ "$(uname -s)" = Linux ] || exit 0
