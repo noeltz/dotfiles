@@ -1,0 +1,6 @@
+{{- $personal := false -}}
+{{- if and (stdinIsATTY) (ne (env "DOTFILES_PROFILE") "bootstrap") -}}
+{{- $personal = promptBool "Enable personal workflows (Proton Pass, GitHub)" false -}}
+{{- end -}}
+[data]
+personal = {{ $personal }}

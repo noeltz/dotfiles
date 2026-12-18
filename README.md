@@ -22,7 +22,10 @@ If you don't already have a source checkout, run:
 chezmoi init https://github.com/noeltz/dotfiles.git
 ```
 
-This connects the source without applying it.
+This connects the source without applying it. While creating the chezmoi
+configuration, `chezmoi init` asks whether to enable personal workflows and
+defaults to no. The answer is stored in the `[data]` table; an existing
+configuration is not changed.
 
 > [!WARNING]
 > Review `chezmoi diff` and back up any local edits before the first apply.
@@ -38,8 +41,10 @@ prerequisites; integrations such as managed browser policies still need
 system files that a standalone chezmoi apply does not provision.
 
 Personal workflows are public source files that deploy only in ordinary
-chezmoi use with explicit opt-in. Run `chezmoi edit-config` and add this
-setting to the existing `[data]` table (or create it if absent):
+chezmoi use with explicit opt-in. `chezmoi init` asks once when it creates
+the configuration. To change the choice later, run `chezmoi edit-config`
+and add this setting to the existing `[data]` table (or create it if
+absent):
 
 ```toml
 [data]
