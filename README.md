@@ -287,11 +287,11 @@ stay outside the repo.
 ## File associations
 
 Chezmoi manages the entire `~/.config/mimeapps.list` from
-`dot_config/mimeapps.list`. It prefers Brave Origin for web links and HTML
+`dot_config/mimeapps.list`. It prefers Vivaldi for web links and HTML
 (Firefox is the fallback), KWrite for text and source files, Okular for PDF
 and supported ebooks, Dolphin for folders, Gwenview for images, Ark for
 archives, Audacious for audio, and Haruna for video with mpv as an
-alternative. `Mod+B` also launches Brave Origin.
+alternative. `Mod+B` also launches Vivaldi.
 
 Back up any existing `mimeapps.list` before the first apply and inspect
 `chezmoi diff`. Port any preferences you want to keep into the source file,
