@@ -46,8 +46,8 @@ binds {
 // ===========
 // move window
 // ===========
-    Mod+Shift+Left  hotkey-overlay-title="Move window left" { move-column-left; }
-    Mod+Shift+Right hotkey-overlay-title="Move window right"   { move-column-right; }
+    Mod+Shift+Left  hotkey-overlay-title="Move window left" { move-column-left-or-to-monitor-left; }
+    Mod+Shift+Right hotkey-overlay-title="Move window right"   { move-column-right-or-to-monitor-right; }
     Mod+Shift+Down  hotkey-overlay-title="Move window down"    { move-window-down; }
     Mod+Shift+Up    hotkey-overlay-title="Move window up"   { move-window-up; }
 
