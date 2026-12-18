@@ -134,3 +134,9 @@ include "./conf.d/binds.kdl"
 ////////////////
 
 include optional=true "./noctalia.kdl"
+
+  ////////////////////
+ /// NWG-DISPLAYS ///
+////////////////////
+
+include optional=true "./monitor.kdl"
