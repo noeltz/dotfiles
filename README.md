@@ -82,7 +82,7 @@ on every apply.
 |---|---|---|
 | `run_once_` | Once, keyed on the script's own content; editing the script runs it again | GTK and KDE file-chooser defaults, Nerdwand Mono install: one-time preference and install actions |
 | `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Running-browser policy refresh, cursor theme, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
-| `run_after_` (always) | Every apply | Desktop font hook only: its trigger is external state, Nerdwand Mono becoming available to Fontconfig, and the body is a cheap no-op when nothing needs changing |
+| `run_after_` (always) | Every apply | Desktop fonts and wallpapers: their trigger is external state no managed file describes (the font becoming available, a new wallpaper release), and the body is a cheap no-op when nothing needs changing |
 
 The Noctalia and tilemod hooks hash the managed files that decide their
 result: `nlz-noctalia.toml`, `nlz-templates.toml`, every registered template
@@ -307,6 +307,24 @@ Shell, prompt, Kitty and Fastfetch settings can be used independently of
 Niri and Noctalia. Review the desktop-wide environment file before applying
 it on other desktops. Generated themes, machine-specific state and secrets
 stay outside the repo.
+
+## Wallpapers
+
+`~/Pictures/Wallpapers` is kept in step with the release set from
+[noeltz/wallpapers](https://github.com/noeltz/wallpapers). The hook runs on every
+apply because a new release is external state that no managed file describes,
+but the check is one HTTPS redirect: the archive is downloaded only when the
+release tag differs from the one recorded in
+`~/.local/state/nlzos-wallpapers/release`, or when the directory no longer
+holds a wallpaper at all. A repeat apply costs about a third of a second.
+
+Files are added or overwritten by name and never deleted, so personal
+wallpapers survive, and the release's own directory layout is flattened.
+Nothing is selected: the bundled `default-bg.jpg` stays the default until you
+pick another in Noctalia. A failed download or a missing `curl`/`unzip` warns
+and leaves the current set alone rather than failing the apply. To force a
+re-fetch, remove the state file; `DOTFILES_PROFILE=bootstrap` runs the same
+hook, so a fresh install gets the set in one pass.
 
 ## Cursor
 
