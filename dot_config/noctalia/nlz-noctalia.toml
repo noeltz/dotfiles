@@ -46,7 +46,7 @@ radius_top_right = 0
 reserve_space = true
 shadow = false
 start = [ "active_window", "spacer_top", "launcher", "clock" ]
-thickness = 34
+thickness = 32
 widget_spacing = 4
 
     [[bar.default.capsule_group]]
@@ -82,12 +82,8 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 [desktop_widgets]
 enabled = false
 
-[widget.workspaces]
-active_pill_size = 1.5
-capsule = false
-empty_color = "on_primary_container"
-pill_scale = 0.75
-show_labels = false
+[widget.active_window]
+colorize_icons = true
 
 [widget.clock]
 anchor = true
@@ -107,6 +103,17 @@ hide_when_no_media = true
 
 [widget.network]
 show_label = false
+
+[widget.spacer_top]
+length = 10
+type = "spacer"
+
+[widget.workspaces]
+active_pill_size = 1.5
+capsule = false
+empty_color = "on_primary_container"
+pill_scale = 0.75
+show_labels = false
 
 [widget.spacer_top]
 length = 10
