@@ -82,7 +82,7 @@ on every apply.
 |---|---|---|
 | `run_once_` | Once, keyed on the script's own content; editing the script runs it again | GTK and KDE file-chooser defaults, Nerdwand Mono install: one-time preference and install actions |
 | `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Running-browser policy refresh, cursor theme, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
-| `run_after_` (always) | Every apply | Desktop fonts and wallpapers: their trigger is external state no managed file describes (the font becoming available, a new wallpaper release), and the body is a cheap no-op when nothing needs changing |
+| `run_after_` (always) | Every apply | Desktop fonts, wallpapers and the personal GitHub setup: their trigger is external state no managed file describes (the font becoming available, a new wallpaper release, a `gh` login or git credential helper left missing by a skipped run), and the body is a cheap no-op when nothing needs changing |
 
 The Noctalia and tilemod hooks hash the managed files that decide their
 result: `nlz-noctalia.toml`, `nlz-templates.toml`, every registered template
@@ -524,16 +524,24 @@ terminal. Declining or a failed login does not stop the apply. It runs on
 change, not on every apply, so declining is not re-prompted each time. To
 retry outside chezmoi, run `pass-cli login`, then `pass-cli info`.
 
-If `gh` and `git` are available, the next personal hook also sets up GitHub.
-It reuses an existing `github.com` login or reads the `password` field of
+If `gh` and `git` are available, the next personal hook sets up GitHub. It
+reuses an existing `github.com` login or reads the `password` field of
 `personal` → `github-pat` from an authenticated Proton Pass session and
 passes the token to `gh` over stdin. `gh` controls where the login is saved;
 it can fall back to its local config if the system credential store is
-unavailable. The hook skips if `GH_TOKEN` or `GITHUB_TOKEN` is already set.
-After verifying authentication, it updates global Git `user.name` and
-`user.email` from the account, using GitHub's ID-based noreply address.
-Failures do not stop the apply. Like the login hook it runs on change, so a
-retry is `gh auth login` by hand or an edit to the hook.
+unavailable. The hook skips if `GH_TOKEN` or `GITHUB_TOKEN` is already set, and
+in that case git gets no helper from here.
+
+Authenticating `gh` does not configure `git`. The hook therefore also runs
+`gh auth setup-git`, which installs `credential.https://github.com.helper`, the
+link that lets `git push` over HTTPS use the stored token. Without it git falls
+back to its own prompt for a username and password, and GitHub rejects password
+authentication for git operations. It then updates global Git `user.name` and
+`user.email` from the account, using GitHub's ID-based noreply address. This
+hook runs on every apply, because `gh` being logged in and `git` having a
+helper are two separate pieces of state and a skipped run can leave either
+missing; it is silent and does not rewrite the config when both are already
+right. Failures do not stop the apply.
 
 ## How the nlzOS installer uses this repo
 
