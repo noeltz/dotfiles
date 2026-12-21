@@ -32,7 +32,7 @@ window-rule {
 window-rule {
     match is-floating=true
     opacity 1.0
-    geometry-corner-radius 2
+    geometry-corner-radius 0
     border {
         width 2
     }
@@ -40,7 +40,7 @@ window-rule {
 
 window-rule {
     match app-id=r#"kitty"#
-    default-column-width { proportion 0.6; }
+    default-column-width { proportion 0.5; }
 }
 
 window-rule {
