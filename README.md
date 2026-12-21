@@ -81,7 +81,7 @@ on every apply.
 | Class | When it runs | Hooks and reason |
 |---|---|---|
 | `run_once_` | Once, keyed on the script's own content; editing the script runs it again | GTK and KDE file-chooser defaults, Nerdwand Mono install: one-time preference and install actions |
-| `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Running-browser policy refresh, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
+| `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Running-browser policy refresh, cursor theme, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
 | `run_after_` (always) | Every apply | Desktop font hook only: its trigger is external state, Nerdwand Mono becoming available to Fontconfig, and the body is a cheap no-op when nothing needs changing |
 
 The Noctalia and tilemod hooks hash the managed files that decide their
@@ -307,6 +307,30 @@ Shell, prompt, Kitty and Fastfetch settings can be used independently of
 Niri and Noctalia. Review the desktop-wide environment file before applying
 it on other desktops. Generated themes, machine-specific state and secrets
 stay outside the repo.
+
+## Cursor
+
+Breeze Dark (`breeze_cursors`) is the pointer everywhere, at size 24. It is a
+static choice, not derived from the palette: switching between light and dark
+changes the colour scheme, GTK theme and palette, and leaves the cursor alone.
+The installed light variant is `Breeze_Light`; changing it is a one-line edit in
+`conf.d/miscellaneous.kdl` plus the environment file.
+
+Wayland has no global cursor setting, so the same name appears in every place
+something reads it:
+
+| Reader | Set in |
+|---|---|
+| Niri's own cursor, and processes Niri spawns | `conf.d/miscellaneous.kdl`: `cursor { xcursor-theme ... }` and `environment { XCURSOR_THEME ... }` |
+| Apps started by the systemd user session | `environment.d/60-nlzos.conf` (`XCURSOR_THEME`, `XCURSOR_SIZE`) |
+| GTK4 and libadwaita, including flatpak apps through the settings portal | the `set-cursor-theme` hook: `org.gnome.desktop.interface cursor-theme` and `cursor-size` |
+| GTK3 | the same hook, in the existing `gtk-3.0/settings.ini` cursor keys |
+| X11 and XWayland clients | `~/.icons/default/index.theme`, which inherits `breeze_cursors` |
+| Flatpak sandboxes | the same hook: `flatpak override --user` with the two environment variables and `/usr/share/icons:ro`, because the sandbox sees neither the theme directory nor the session environment |
+
+`XCURSOR_THEME` is fixed when the session starts, so a change to it takes
+effect at the next login; the compositor picks up `xcursor-theme` on reload,
+and running applications keep the cursor they loaded until they restart.
 
 ## File associations
 

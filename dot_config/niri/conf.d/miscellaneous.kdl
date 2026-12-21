@@ -10,6 +10,11 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 environment {
     // GDK_BACKEND "wayland,x11";
 
+    // The compositor and every process it spawns read these; systemd-started
+    // apps get them from ~/.config/environment.d/60-nlzos.conf instead.
+    XCURSOR_THEME "breeze_cursors"
+    XCURSOR_SIZE "24"
+
     // QT_QPA_PLATFORM "wayland;xcb"
     // QT_QPA_PLATFORMTHEME "qt6ct"
     // QT_AUTO_SCREEN_SCALE_FACTOR "1"
@@ -39,7 +44,9 @@ environment {
 }
 
 cursor {
-    xcursor-theme "Bibata-Modern-Ice"
+    // Breeze Dark. The installed light variant is Breeze_Light; nothing here
+    // follows the light/dark colour scheme, so the pointer stays the same.
+    xcursor-theme "breeze_cursors"
     xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 10000
