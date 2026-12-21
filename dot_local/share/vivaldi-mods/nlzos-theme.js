@@ -19,7 +19,10 @@
     "use strict";
 
     const MODS_CSS_URL = "chrome://vivaldi-data/css-mods/css";
-    const POLL_MS = 1000;
+    // A wallpaper change settles within a few seconds; an idle window stops
+    // waking once per second once consecutive polls see the same payload.
+    const POLL_FAST_MS = 1000;
+    const POLL_IDLE_MS = 5000;
     const ZIP_VAR = "--nlz-zip";
     // Community-template theme identity; import updates this entry in place.
     const THEME_ID = "c9d015eb-e046-45f4-8e7a-d6118a07696b";
@@ -199,8 +202,27 @@
     }
 
     // The first tick imports even matching colors, so a theme that drifted
-    // (manual edit, stale Preferences) self-heals on window start.
-    setInterval(tick, POLL_MS);
+    // (manual edit, stale Preferences) self-heals on window start. Each tick
+    // schedules the next one, so the delay only has to describe idle windows.
+    let pollDelay = POLL_FAST_MS;
+    let idlePolls = 0;
+
+    async function poll() {
+        const before = lastZip;
+        try {
+            await tick();
+        } catch (error) {
+            // One failed tick must not stop the poller: the next round retries.
+        }
+        if (lastZip !== before) {
+            idlePolls = 0;
+            pollDelay = POLL_FAST_MS;
+        } else if (++idlePolls > 1) {
+            pollDelay = POLL_IDLE_MS;
+        }
+        setTimeout(poll, pollDelay);
+    }
+
     setInterval(acceptThemePreview, 500);
-    tick();
+    poll();
 })();

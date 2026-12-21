@@ -83,6 +83,21 @@ wait_for_motion() {
     return 1
 }
 
+# The setting is borrowed, so the value in effect before the pulse is kept on
+# disk: the hook can be killed outright between request and restore, and
+# re-reading dconf next run would then adopt the borrowed value as the user's.
+original_file=$state/original
+if [[ -e $original_file ]]; then
+    saved=$(<"$original_file")
+    if [[ -z $saved || $saved == unset ]]; then
+        gsettings reset "$schema" "$key"
+    else
+        gsettings set "$schema" "$key" "$saved"
+    fi || { warn 'could not restore reduced-motion from an interrupted run'; exit 0; }
+    rm -f -- "$original_file"
+    warn 'a previous run was interrupted; restored the reduced-motion preference'
+fi
+
 current=$(gsettings get "$schema" "$key" 2>/dev/null) || exit 0
 [[ $current == "'no-preference'" ]] || exit 0
 wait_for_motion 0 || { warn 'Settings portal does not expose the expected reduced-motion value'; exit 0; }
@@ -92,18 +107,22 @@ original=$(dconf read "$key_path")
 restore() {
     local current
     current=$(gsettings get "$schema" "$key") || return 1
-    [[ $current == "'reduce'" ]] || return 0
-    if [[ -z $original ]]; then
-        gsettings reset "$schema" "$key"
-    else
-        gsettings set "$schema" "$key" "$original"
+    if [[ $current == "'reduce'" ]]; then
+        if [[ -z $original ]]; then
+            gsettings reset "$schema" "$key"
+        else
+            gsettings set "$schema" "$key" "$original"
+        fi || return 1
     fi
+    rm -f -- "$original_file"
 }
 trap 'restore || warn "could not restore reduced-motion preference"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 
+# No dconf entry means "unset", which an empty line could not express.
+printf '%s\n' "${original:-unset}" >"$state/original"
 gsettings set "$schema" "$key" reduce
 if ! wait_for_motion 1; then
     warn 'Settings portal did not acknowledge the reload pulse'

@@ -81,7 +81,7 @@ on every apply.
 | Class | When it runs | Hooks and reason |
 |---|---|---|
 | `run_once_` | Once, keyed on the script's own content; editing the script runs it again | GTK and KDE file-chooser defaults, Nerdwand Mono install: one-time preference and install actions |
-| `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Brave privacy policies, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
+| `run_onchange_` | When the rendered script changes, so for a `.tmpl` script when a file it hashes changes | Running-browser policy refresh, Noctalia theme reapply, niri_tilemod install and restart: re-running adds nothing until their decision input changes |
 | `run_after_` (always) | Every apply | Desktop font hook only: its trigger is external state, Nerdwand Mono becoming available to Fontconfig, and the body is a cheap no-op when nothing needs changing |
 
 The Noctalia and tilemod hooks hash the managed files that decide their
@@ -168,7 +168,10 @@ GTK3 and non-libadwaita GTK4 applications follow the palette through
 Noctalia's builtin `gtk3` and `gtk4` templates, which write
 `~/.config/gtk-3.0/noctalia.css` and `~/.config/gtk-4.0/noctalia.css` and make
 `gtk.css` import them. GTK reads those files when an application starts, so a
-running GTK application keeps its colors until it restarts.
+running GTK application keeps its colors until it restarts, unless the
+`gtk4-live` template's hook can pulse it: that hook briefly borrows the
+reduced-motion preference so GTK 4.22+ reparses the imports, and persisting
+the previous value lets the next run repair a pulse that was killed halfway.
 
 libadwaita applications take their accent from the settings portal instead,
 which exposes `org.gnome.desktop.interface accent-color` as one of nine fixed
@@ -246,9 +249,9 @@ so open new tabs update without navigation or a browser restart. Nothing
 writes Brave's profile preferences.
 
 Static privacy policies disable Rewards, Wallet, VPN, Leo, News, Talk, P3A,
-stats, and Web Discovery. The installer prepares
-`/etc/brave/policies/managed/brave-privacy.json`; the dotfiles hook fills
-it. Check `brave://policy` for the active set.
+stats, and Web Discovery. The nlzOS installer writes
+`/etc/brave/policies/managed/brave-privacy.json` as root and owns it; the
+dotfiles never write it. Check `brave://policy` for the active set.
 
 ## Niri
 
@@ -353,8 +356,9 @@ that is what the stack drives:
 - Its hook packs the same colors into a Vivaldi theme archive and embeds it
   base64 as `--nlz-zip` in `noctalia-import.css`, next to the palette.
 - `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
-  `window.html` by the nlzOS installer, polls the served CSS-mods file every
-  second and calls `vivaldi.themePrivate.import` when the embedded zip
+  `window.html` by the nlzOS installer, polls the served CSS-mods file, once
+  a second while the payload changes and every five seconds once it settles,
+  and calls `vivaldi.themePrivate.import` when the embedded zip
   changed, plus twice at every window start (the startup pair beats
   Vivaldi's own store load). Vivaldi asks to confirm an imported theme
   update with a modal **Theme Preview** that reverts the colors when it

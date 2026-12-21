@@ -12,10 +12,13 @@ unchanged `templates-apply` runs do not.
 GTK 4.22+ reparses user CSS imports when its reduced-motion CSS media
 preference changes. The hook temporarily requests reduced motion, waits
 for the Settings portal to report it, then restores the previous dconf
-setting. It never turns reduced motion off for someone who already chose
-it. It does not change the GTK theme, icons, contrast or light/dark mode.
-Applications may briefly suppress animations. The portal acknowledgement
-confirms publication, not that every running application handled it.
+setting. That value is written to the hook's runtime state before the
+request, so a run killed before it restores is repaired on its next start
+instead of adopting `reduce` as the user's choice. It never turns reduced
+motion off for someone who already chose it. It does not change the GTK
+theme, icons, contrast or light/dark mode. Applications may briefly
+suppress animations. The portal acknowledgement confirms publication, not
+that every running application handled it.
 
 This does not cover GTK3 or runtimes without the relevant GTK4 and portal
 support. To verify manually, keep Impression open in one light/dark mode,
