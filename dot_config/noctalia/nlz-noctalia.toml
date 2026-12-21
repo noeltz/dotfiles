@@ -21,38 +21,45 @@ transition = [ "fade" ]
     path = "~/Pictures/Wallpapers/default-bg.jpg"
 
 [bar.default]
-position = "left"
-thickness = 34
-margin_ends = 0
-margin_edge = 0
-padding = 4
-widget_spacing = 4
-background_opacity = 1.0
-compositor_blur = false
-border_width = 0
-shadow = false
-radius = 2
-capsule = true
-capsule_radius = 2.0
-concave_edge_corners = false
 auto_hide = false
-reserve_space = true
+background_opacity = 1.0
+border_width = 0
+capsule = true
+capsule_fill = "primary"
+capsule_padding = 8.0
+capsule_radius = 0
+capsule_thickness = 1.0
+center = [ "media", "workspaces" ]
+compositor_blur = false
+concave_edge_corners = false
+end = [ "tray", "group:g1", "control-center" ]
 font_family = "Nerdwand Mono"
-start = ["launcher", "workspaces", "active_window"]
-center = ["media", "clock"]
-end = [ "tray", "clipboard", "group:g1", "control-center" ]
+margin_edge = 0
+margin_ends = 0
+padding = 4
+position = "left"
+radius = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+reserve_space = true
+shadow = false
+start = [ "active_window", "spacer_top", "launcher", "clock" ]
+thickness = 34
+widget_spacing = 4
 
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
     border_width = 1.0
     enabled = true
-    fill = "surface_container"
+    fill = "surface_container_highest"
     id = "g1"
-    members = [ "notifications", "network", "bluetooth", "battery" ]
+    members = [ "clipboard", "notifications", "network", "bluetooth", "battery" ]
     opacity = 1.0
-    padding = 6.0
-    radius = 2.0
+    padding = 10.0
+    radius = 0.0
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -76,20 +83,31 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 enabled = false
 
 [widget.workspaces]
-active_pill_size = 1.0
+active_pill_size = 1.5
+capsule = false
 empty_color = "on_primary_container"
+pill_scale = 0.75
 show_labels = false
 
 [widget.clock]
 anchor = true
 capsule = false
-font_scale = 1.1
+font_scale = 1.0
+font_weight = 380
 
 [widget.control-center]
-glyph = "settings"
+capsule_fill = "secondary_container"
+glyph = "adjustments-horizontal"
+
+[widget.launcher]
+enabled = false
 
 [widget.media]
 hide_when_no_media = true
 
 [widget.network]
 show_label = false
+
+[widget.spacer_top]
+length = 10
+type = "spacer"
