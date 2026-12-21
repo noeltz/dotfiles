@@ -114,7 +114,3 @@ capsule = false
 empty_color = "on_primary_container"
 pill_scale = 0.75
 show_labels = false
-
-[widget.spacer_top]
-length = 10
-type = "spacer"
