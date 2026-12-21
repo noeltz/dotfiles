@@ -78,4 +78,6 @@ window-rule {
     match app-id=r#"^org\.kde\.kompare$"#
     match app-id=r#"^org\.kde\.kwrite"#
     open-floating true
+    default-column-width { proportion 0.33; }
+    default-window-height { proportion 0.33; }
 }
