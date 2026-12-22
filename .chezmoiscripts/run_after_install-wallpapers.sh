@@ -9,6 +9,22 @@
 # failed download leaves the current set alone instead of failing the apply.
 set -eu
 
+# Optional artwork must never stop the rest of chezmoi apply.
+tmp=
+marker=
+finish() {
+    status=$?
+    trap - EXIT
+    set +e
+    [ -z "$tmp" ] || rm -rf -- "$tmp"
+    [ -z "$marker" ] || rm -f -- "$marker"
+    if [ "$status" -ne 0 ]; then
+        echo 'wallpapers: refresh incomplete; will retry on the next apply' >&2
+    fi
+    exit 0
+}
+trap finish EXIT
+
 [ "$(uname -s)" = Linux ] || exit 0
 for tool in curl unzip find install mktemp; do
     command -v "$tool" >/dev/null || exit 0
@@ -50,7 +66,6 @@ if [ "$tag" = "$recorded" ] && has_wallpaper; then
 fi
 
 tmp=$(mktemp -d)
-trap 'rm -rf -- "$tmp"' EXIT
 
 echo "wallpapers: fetching $tag" >&2
 if ! curl_https -o "$tmp/wallpapers.zip" "$release/download/wallpapers.zip"; then
@@ -78,5 +93,8 @@ find "$tmp/extracted" -type f \
     -exec install -m 0644 -t "$destination" -- {} +
 
 mkdir -p -- "${state%/*}"
-printf '%s\n' "$tag" >"$state"
+marker=$(mktemp "$state.XXXXXXXX")
+printf '%s\n' "$tag" >"$marker"
+mv -fT -- "$marker" "$state"
+marker=
 echo "wallpapers: installed $tag into $destination" >&2

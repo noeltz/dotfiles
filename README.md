@@ -321,8 +321,10 @@ holds a wallpaper at all. A repeat apply costs about a third of a second.
 Files are added or overwritten by name and never deleted, so personal
 wallpapers survive, and the release's own directory layout is flattened.
 Nothing is selected: the bundled `default-bg.jpg` stays the default until you
-pick another in Noctalia. A failed download or a missing `curl`/`unzip` warns
-and leaves the current set alone rather than failing the apply. To force a
+pick another in Noctalia. Missing tools skip the refresh. Download, extraction
+and filesystem failures warn without stopping the apply. A partial copy can
+leave some new images in place, but the release marker is replaced atomically
+only after the whole copy succeeds. To force a
 re-fetch, remove the state file; `DOTFILES_PROFILE=bootstrap` runs the same
 hook, so a fresh install gets the set in one pass.
 
@@ -397,7 +399,8 @@ that is what the stack drives:
   `~/.config/vivaldi-mods/noctalia-palette.css` (custom properties).
 - Its hook packs the same colors into a Vivaldi theme archive and embeds it
   base64 as `--nlz-zip` in `noctalia-import.css`, next to the palette.
-- `~/.local/share/vivaldi-mods/nlzos-theme.js`, injected into Vivaldi's
+- `~/.local/share/vivaldi-mods/nlzos-theme.js`, copied by the installer's
+  root service from the user's staging directory and injected into Vivaldi's
   `window.html` by the nlzOS installer, polls the served CSS-mods file, once
   a second while the payload changes and every five seconds once it settles,
   and calls `vivaldi.themePrivate.import` when the embedded zip
